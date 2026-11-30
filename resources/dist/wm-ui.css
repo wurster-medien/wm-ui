@@ -69,9 +69,10 @@ tr:has(> td .wm-row-open):hover > td,
     color: var(--primary-400);
 }
 
-/* Knöpfe für den ganzen Kunden rechts im Gruppenkopf (CustomerGroup). */
+/* Knöpfe für den ganzen Kunden rechts im Gruppenkopf (CustomerGroup), mit Luft darüber und darunter. */
 .fi-ta-group-header:has(.wm-group-actions) {
     position: relative;
+    min-height: 3.5rem;
 }
 
 .wm-group-actions {
