@@ -1287,6 +1287,28 @@ svg.wm-totals-bar { display: block; width: 100%; clip-path: inset(0 round 9999px
 .dark .is-margin-gray { --wm-margin-bg: rgb(255 255 255 / 0.08); --wm-margin-text: var(--gray-300); }
 
 /*
+ * Zusammenfassung vor einem verbindlichen Schritt (v0.2.78, Rechnung ausstellen, Simon 1.12.2026: „erschlägt einen, keine
+ * Struktur, alles gleich monoton“): oben ein getönter Kasten mit dem Wichtigsten (wer links, Betrag groß rechts), darunter
+ * Kacheln mit Kennzeile (.wm-totals-label samt Ton), Wert und grauer Unterzeile, nebeneinander, solange Platz ist.
+ */
+.wm-recap { display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; }
+.wm-recap-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1.25rem; border: 1px solid var(--primary-200); border-radius: 0.75rem; background: var(--primary-50); }
+.wm-recap-hero > div { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.wm-recap-hero > div:last-child { align-items: flex-end; text-align: right; margin-left: auto; }
+.wm-recap-title { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+.wm-recap-amount { font-size: 1.875rem; font-weight: 700; line-height: 1.1; color: var(--primary-700); font-variant-numeric: tabular-nums; }
+.wm-recap-sub { color: var(--gray-600); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.wm-recap-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; }
+.wm-recap-tile { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.875rem 1rem; border: 1px solid var(--gray-200); border-radius: 0.75rem; }
+.wm-recap-tile.is-tone-danger { border-color: var(--danger-300); background: var(--danger-50); }
+.wm-recap-value { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dark .wm-recap-hero { border-color: rgb(255 255 255 / 0.1); background: rgb(255 255 255 / 0.04); }
+.dark .wm-recap-amount { color: var(--primary-300); }
+.dark .wm-recap-sub { color: var(--gray-400); }
+.dark .wm-recap-tile { border-color: rgb(255 255 255 / 0.1); }
+.dark .wm-recap-tile.is-tone-danger { border-color: rgb(239 68 68 / 0.4); background: rgb(239 68 68 / 0.08); }
+
+/*
  * Kompakte Zeilen im Angebots-Editor (Faktura A2): Eine Position ist eine Zeile. Ziehgriff und Pfeile links, Felder in der Mitte,
  * Löschen rechts; die Kopfzeile des Repeaters wird zur Randspalte der Zeile. Spaltenköpfe (.wm-line-head) stehen im selben
  * Raster über der Liste, erst ab sm; darunter stehen die Beschriftungen an den Feldern und die Felder stapeln sich. Ab sm sind
