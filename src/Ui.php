@@ -8,7 +8,6 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Pages\BasePage;
 use Filament\Panel;
-use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
 use Filament\Tables\Contracts\HasTable;
@@ -60,9 +59,11 @@ final class Ui
 
         /**
          * Filter und Spaltenauswahl wirken sofort, ohne Knopf „Filter anwenden“. Filter stehen ohne Filter-Icon direkt in
-         * der Werkzeugleiste (ToolbarFilters) und bleiben wie Sortierung und Gruppierung in der Sitzung. Filter nicht in
-         * Relation-Managern: Deren Schlüssel gilt für die Klasse, Filterwerte eines Datensatzes passten sonst beim
-         * nächsten nicht. Aktionen je Zeile erscheinen als Buttons statt als Links, Icon-Buttons bleiben.
+         * der Werkzeugleiste (ToolbarFilters). Sortierung und Gruppierung bleiben in der Sitzung, Filter nicht mehr (v0.2.80,
+         * Simon 1.12.2026: „im Dashboard gibt es offene Posten, in der Liste nicht“): Seitenleiste und Links ohne Filter
+         * holten still den Stand vom letzten Besuch zurück (eine Firma, eine andere Art). Filter stehen in der Adresse,
+         * Zurück im Browser behält sie; ohne Filter in der Adresse gelten die Standardwerte der Tabelle.
+         * Aktionen je Zeile erscheinen als Buttons statt als Links, Icon-Buttons bleiben.
          */
         Table::configureUsing(fn (Table $table): Table => $table
             ->modifyUngroupedRecordActionsUsing(fn (Action $action): Action => $action->isLink() ? $action->button() : $action)
@@ -71,7 +72,6 @@ final class Ui
             ->hiddenFilterIndicators()
             ->groupingDirectionSettingHidden()
             ->deferColumnManager(false)
-            ->persistFiltersInSession(fn (Table $table): bool => ! $table->getLivewire() instanceof RelationManager)
             ->persistSortInSession()
             ->persistGroupInSession()
             ->emptyStateActions([

@@ -33,6 +33,9 @@ use Throwable;
  */
 class ToolbarFilters
 {
+    /** Höchstzahl der Einträge einer Auswahl über eine Verknüpfung in der Leiste (das Menü sucht ab neun Einträgen beim Tippen). */
+    public const int OPTIONS_LIMIT = 5000;
+
     /** Render-Hook TablesRenderHook::TOOLBAR_GROUPING_SELECTOR_AFTER, leer für Tabellen mit sichtbarem Filterlayout. */
     public static function render(): string
     {
@@ -189,7 +192,7 @@ class ToolbarFilters
         }
 
         if ($filter instanceof SelectFilter) {
-            $options = $filter->getOptions();
+            $options = $filter->queriesRelationships() ? self::relationshipOptions($filter) : $filter->getOptions();
 
             if (! $filter->isMultiple()) {
                 return $base + ['type' => 'select', ...self::placeholder($filter, $options, $state), 'options' => $options];
@@ -231,6 +234,29 @@ class ToolbarFilters
         }
 
         return $base + ['type' => 'dates', 'fields' => $dates];
+    }
+
+    /**
+     * Einträge einer Auswahl über eine Verknüpfung (->relationship(), z. B. Firma) aus der Abfrage der Verknüpfung, die auch der Filter
+     * nimmt (v0.2.80, Simon 1.12.2026: im Feld „Firma“ stand „Alle“, obwohl nach einer Firma gefiltert war). getOptions() liefert dafür
+     * nichts, Filament lädt sie nur in sein eigenes Auswahlfeld; die Leiste hat kein Nachladen, deshalb alle bis OPTIONS_LIMIT.
+     * „__empty“ ist SelectFilter::EMPTY_RELATIONSHIP_OPTION_KEY (dort protected).
+     *
+     * @return array<int|string, string>
+     */
+    private static function relationshipOptions(SelectFilter $filter): array
+    {
+        $query = $filter->getRelationshipQuery();
+
+        if ($query === null) {
+            return [];
+        }
+
+        $key = $filter->getRelationshipKey($query) ?? $query->getModel()->getQualifiedKeyName();
+        $title = $query->qualifyColumn((string) $filter->getRelationshipTitleAttribute());
+        $options = $query->limit(self::OPTIONS_LIMIT)->pluck($title, $key)->map(fn (mixed $label): string => (string) $label)->all();
+
+        return $filter->hasEmptyRelationshipOption() ? ['__empty' => $filter->getEmptyRelationshipOptionLabel()] + $options : $options;
     }
 
     /**
