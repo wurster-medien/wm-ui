@@ -1301,6 +1301,9 @@ svg.wm-totals-bar { display: block; width: 100%; clip-path: inset(0 round 9999px
 .wm-recap-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; }
 .wm-recap-tile { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.875rem 1rem; border: 1px solid var(--gray-200); border-radius: 0.75rem; }
 .wm-recap-tile.is-tone-danger { border-color: var(--danger-300); background: var(--danger-50); }
+/* Kopf einer Ansicht (v0.2.79, Rechnung im Admin): Stand als Abzeichen über dem Namen, Kacheln in der Seitenspalte zu zweit. */
+.wm-recap-hero .fi-badge { align-self: flex-start; }
+.wm-recap-tiles.is-pair { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
 .wm-recap-value { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .dark .wm-recap-hero { border-color: rgb(255 255 255 / 0.1); background: rgb(255 255 255 / 0.04); }
 .dark .wm-recap-amount { color: var(--primary-300); }
@@ -2104,13 +2107,14 @@ button.wm-calendar-line:hover { background: color-mix(in oklab, var(--wmc, var(-
 /*
  * Ansicht eines Datensatzes mit Seitenspalte (Auftrag und Angebot im Admin, Simon 18.11.2026, Entwurf B): links der Inhalt
  * (.wm-detail-main, z. B. Positionen), rechts die Angaben (.wm-detail-aside, läuft mit .wm-sticky-aside beim Scrollen mit). Unter
- * 80rem untereinander, die Angaben dann zuerst.
+ * 80rem untereinander, die Angaben dann zuerst. Seitenspalte ein Drittel wie in den Editoren (v0.2.79, Simon 1.12.2026: „die
+ * Seitenleiste ist schmäler als beim Bearbeiten“, vorher fest 22rem).
  */
 .wm-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; font-size: 0.875rem; }
 .wm-detail-main, .wm-detail-aside { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
 .wm-detail-aside { order: -1; }
 @media (min-width: 80rem) {
-    .wm-detail { grid-template-columns: minmax(0, 1fr) 22rem; }
+    .wm-detail { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
     .wm-detail-aside { order: 0; }
 }
 /* Untereinander läuft die Spalte nicht mit (sie steht dann oben und würde den Inhalt beim Scrollen verdecken). */
