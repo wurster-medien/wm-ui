@@ -127,7 +127,7 @@
 }
 
 /*
- * Aktiver Reiter deutlicher (Simon, 6.11.2026: „aktueller Reiter überall mehr kenntlich machen“): getönt in der
+ * Aktiver Reiter deutlicher, damit man überall sieht, wo man ist: getönt in der
  * Hauptfarbe mit Rahmen wie die Soft-Buttons und fette Schrift statt nur grau hinterlegt, für alle Reiter (fi-tabs).
  */
 .fi-tabs-item.fi-active,
@@ -146,7 +146,7 @@
 }
 
 /*
- * Umschalter der Bereiche (wm-area-switcher, „Kundenbetreuung | Agentur“, Simon 13.11.2026): auf dem Desktop in der
+ * Umschalter der Bereiche (wm-area-switcher, „Kundenbetreuung | Agentur“): auf dem Desktop in der
  * Kopfzeile neben dem Logo (wm-area-switcher-topbar, erst ab xl, darunter ist die Kopfzeile mit Suche, Knöpfen und Uhr
  * voll), sonst oben in der Seitenleiste (wm-area-switcher-sidebar, am Handy in der aufklappbaren). Flach, damit die
  * Kopfzeile ihre Höhe behält (angeheftete Tabellenköpfe).
@@ -168,7 +168,7 @@
     margin-inline-start: 1.5rem;
 }
 
-@media (max-width: 79.999rem) {
+@media (width < 80rem) {
     .wm-area-switcher-topbar.fi-tabs {
         display: none;
     }
@@ -185,19 +185,19 @@
     padding-inline: 0.5rem;
 }
 
-@media (min-width: 80rem) {
+@media (width >= 80rem) {
     .wm-area-switcher-sidebar.fi-tabs {
         display: none;
     }
 }
 
-/* Alle Seiten: Abstand zwischen Überschrift und Inhalt kleiner (Filament 2rem → 1.25rem; Simon, 17.11.2026). */
+/* Alle Seiten: Abstand zwischen Überschrift und Inhalt kleiner (Filament 2rem → 1.25rem). */
 .fi-page-header-main-ctn {
     row-gap: 1.25rem;
 }
 
 /*
- * Mitlaufende Formular-Knöpfe (v0.2.58, Simon 19.11.2026: „er springt unten … rechts anordnen“): Filament schaltet die Leiste per
+ * Mitlaufende Formular-Knöpfe, rechts unten: Filament schaltet die Leiste per
  * Skript zwischen fest am Bildschirmrand und ihrem Platz um, beim Ankommen am Ende sprang sie. Hier reines CSS-Sticky: die Knöpfe
  * kleben rechts unten und laufen am Ende des Formulars ohne Sprung an ihren Platz; der Kasten sieht in beiden Lagen gleich aus.
  * Erkannt an Filaments Beobachter-Attribut, das nur Leisten mit stickyFormActions tragen; sticky ist die Fußzeile des Formulars
@@ -256,7 +256,7 @@
 }
 
 /*
- * Die ganze Zeile öffnet dasselbe Ziel wie ihr Titel (Simon, 9.11.2026: „warum nicht ganze Zeile, wie sonst?“): Tabellenzeilen
+ * Die ganze Zeile öffnet dasselbe Ziel wie ihr Titel, wie man es von anderen Anwendungen kennt: Tabellenzeilen
  * und Elemente mit data-wm-row, die ein .wm-row-open enthalten. Den Klick leitet wm-ui.js weiter, Knöpfe und Links behalten
  * ihr Ziel. Ohne Recht ist der Titel nur Text, dann ist auch die Zeile nicht klickbar.
  */
@@ -305,9 +305,9 @@ tr:has(> td .wm-row-open):hover > td,
 }
 
 /*
- * Beträge im Gruppenkopf (v0.2.81, Simon 3.12.2026: Summe netto und brutto, „unter dem Namen sieht es gequetscht aus“): rechts vor den
- * Knöpfen, oben der Hauptbetrag, darunter grau der zweite; die Knöpfe nehmen dann eine feste Breite, damit die Beträge aller Gruppen
- * untereinander stehen. Am Handy ohne Beträge, dort fehlt der Platz neben dem Namen.
+ * Beträge im Gruppenkopf (Summe netto und brutto; unter dem Namen wäre es zu gedrängt): rechts vor den Knöpfen, oben der
+ * Hauptbetrag, darunter grau der zweite; die Knöpfe nehmen dann eine feste Breite, damit die Beträge aller Gruppen untereinander
+ * stehen. Am Handy ohne Beträge, dort fehlt der Platz neben dem Namen.
  */
 .wm-group-amounts {
     display: none;
@@ -342,20 +342,20 @@ tr:has(> td .wm-row-open):hover > td,
     gap: 0.5rem;
 }
 
-@media (min-width: 48rem) {
+@media (width >= 48rem) {
     .wm-group-amounts {
         display: block;
     }
 }
 
-@media (min-width: 64rem) {
+@media (width >= 64rem) {
     .wm-group-actions:has(.wm-group-amounts) .wm-group-buttons {
         min-width: 21rem;
     }
 }
 
 /*
- * Summe unter einer gruppierten Tabelle (v0.2.82, Simon 3.12.2026: Gesamtsumme der Posten): Fußzeile im Aufbau des Gruppenkopfs,
+ * Summe unter einer gruppierten Tabelle (Gesamtsumme der Posten): Fußzeile im Aufbau des Gruppenkopfs,
  * abgesetzt durch Linie und Grund, Überschrift kräftiger; die Beträge stehen bündig unter denen der Gruppen, auch am Handy.
  */
 tr:has(> .wm-table-total-cell) > td {
@@ -368,7 +368,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
     background-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
 }
 
-/* v0.2.83 (Simon 3.12.2026: „Gesamt geht unter“): die Gruppenköpfe haben selbst grauen Grund, darum kräftiger abgesetzt. */
+/* Die Gruppenköpfe haben selbst grauen Grund, darum ist die Summe kräftiger abgesetzt. */
 .wm-table-total-cell {
     padding-inline: 0.75rem 1.5rem;
 }
@@ -396,10 +396,19 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
 }
 
 /*
+ * Spalten springen nicht beim Aufklappen einer Gruppe: Zugeklappte Gruppen zählen für die Breiten nicht mit. Tabellen mit
+ * ->extraAttributes(['class' => 'wm-ta-steady-columns']) geben allen Spalten außer der ersten eine feste Breite (->width()), hier
+ * bekommt die Spalte der Aktionen ihre, so nimmt die erste Spalte immer den Rest.
+ */
+.wm-ta-steady-columns .fi-ta-actions-header-cell {
+    width: 9.5rem;
+}
+
+/*
  * Werkzeugleiste der Tabellen: Suche und Spaltenauswahl bleiben oben rechts, Sammelaktionen, „Gruppieren nach“ und
  * Filter (ToolbarFilters) stehen links und brechen bei Platzmangel um. Mit Kopfzeile höchstens zwei Zeilen.
  */
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .fi-ta-ctn .fi-ta-header-toolbar {
         flex-wrap: nowrap;
         align-items: flex-start;
@@ -452,13 +461,13 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
     order: 2;
 }
 
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .wm-filters-toggle {
         display: none;
     }
 }
 
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .fi-ta-ctn .fi-ta-header-toolbar > :nth-child(2) {
         flex: 1 1 100%;
     }
@@ -530,7 +539,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
     overflow-x: auto;
 }
 
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .wm-ta-heading-tabs .fi-tabs {
         flex-wrap: wrap;
         overflow-x: visible;
@@ -582,7 +591,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
 }
 
 /* Am Handy steht die Suche in voller Breite unter der Überschrift, die Aktionen darunter. */
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .fi-ta-header-ctn:has(> .fi-ta-header) > .fi-ta-header-toolbar > :nth-child(2) {
         flex: 1 1 100%;
         margin-inline-start: 0;
@@ -598,7 +607,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
     }
 }
 
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .fi-ta-header-ctn:has(> .fi-ta-header) {
         padding-inline: 1.5rem;
     }
@@ -614,7 +623,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
  * Am Handy stehen „Filter“ und Suche in einer Zeile, die Zahl der Einträge daneben, wenn sie passt, sonst darunter. Dafür
  * zählen Knopf, Zahl und Klappe direkt zur Leiste, die Klappe steht zuletzt in voller Breite.
  */
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .fi-ta-ctn .fi-ta-header-toolbar:has(.wm-filters) {
         gap: 0.5rem 0.75rem;
     }
@@ -668,9 +677,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
 /* Wo die Karten schmal sind (kurz nach dem Sprung auf 2, 3 bzw. 4 Spalten, MediaGallery), Buttons ohne Icon.
      Keine Container-Query: Mit container-type an einem Vorfahren setzt Filaments Dropdown (Floating UI) das Menü
      an die falsche Stelle. */
-@media (min-width: 1024px) and (max-width: 1079px),
-    (min-width: 1280px) and (max-width: 1399px),
-    (min-width: 1536px) and (max-width: 1759px) {
+@media (64rem <= width < 67.5rem), (80rem <= width < 87.5rem), (96rem <= width < 110rem) {
     .fi-ta-content-grid .fi-ta-actions .fi-btn > .fi-icon {
         display: none;
     }
@@ -684,7 +691,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
  * Tabellen mit ->stackedOnMobile(): am Handy je Zeile eine Karte, Beschriftung links neben dem Wert statt darüber, leere
  * Werte fallen weg. Zellen mit Ui::PLAIN_CELL stehen ohne Beschriftung (Titel einer Karte).
  */
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .fi-ta-table-stacked-on-mobile > tbody > tr {
         padding-block: 0.75rem;
     }
@@ -736,13 +743,13 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
  * RowClick::opensOnPhone: Am Handy liegt die Aktion unsichtbar über der ganzen Karte, Knöpfe, Häkchen und Links darüber.
  * Beschreibungen stehen dann nur im Fenster, am Rechner gibt es den Knopf nicht.
  */
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .wm-row-phone-open {
         display: none;
     }
 }
 
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .wm-row-not-on-phone {
         display: none;
     }
@@ -794,14 +801,11 @@ thead.wm-sticky-box-head {
 
 .dark thead:is(.wm-sticky-page, .wm-sticky-box-head) {
     background-color: var(--wm-thead-bg, var(--gray-900));
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.1);
 }
 
 thead.wm-sticky-box-head {
     top: 0;
-}
-
-.dark thead:is(.wm-sticky-page, .wm-sticky-box-head) {
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.1);
 }
 
 .dark .fi-ta-table > thead:is(.wm-sticky-page, .wm-sticky-box-head) > tr {
@@ -1033,7 +1037,7 @@ thead.wm-sticky-box-head {
 /*
  * Auswahlfelder mit Menü statt der Liste des Browsers (wm-ui.js): Das <select> nimmt keine Klicks mehr an, das Feld drum
  * herum öffnet das Menü. Aussehen wie Filaments Dropdowns, gewählter Eintrag in der Hauptfarbe mit Haken vorne,
- * die übrigen um dieselbe Breite eingerückt (Simon, 18.11.2026: „Haken vorne, wie sonst auch, und mit Space, wenn nicht aktiv“).
+ * die übrigen um dieselbe Breite eingerückt.
  */
 .wm-selects .fi-input-wrp-content-ctn > select.fi-select-input:not([multiple]) {
     pointer-events: none;
@@ -1178,7 +1182,7 @@ thead.wm-sticky-box-head {
 }
 
 /*
- * Kompakte Zeilen im Angebots-Editor (Faktura A2): Eine Position ist eine Zeile. Ziehgriff und Pfeile links, Felder in der Mitte,
+ * Kompakte Zeilen im Angebots-Editor: Eine Position ist eine Zeile. Ziehgriff und Pfeile links, Felder in der Mitte,
  * Löschen rechts; die Kopfzeile des Repeaters wird zur Randspalte der Zeile. Spaltenköpfe (.wm-line-head) stehen im selben
  * Raster über der Liste, erst ab sm; darunter stehen die Beschriftungen an den Feldern und die Felder stapeln sich. Ab sm sind
  * die Beschriftungen nur optisch verborgen (Screenreader lesen sie). Nur direkte Kinder des Repeaters und der Zeile, damit ein
@@ -1212,6 +1216,7 @@ thead.wm-sticky-box-head {
     gap: 0.125rem;
     padding-top: 0.25rem;
 }
+/* Rechte Randspalte: Auswählen zum Löschen und Löschen nebeneinander, bündig rechts. */
 .wm-offer-lines
     > .fi-fo-repeater-items
     > .fi-fo-repeater-item
@@ -1221,6 +1226,8 @@ thead.wm-sticky-box-head {
     grid-row: 1;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
     padding-top: 0.25rem;
 }
 .wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-item-has-header > .fi-fo-repeater-item-content {
@@ -1234,15 +1241,6 @@ thead.wm-sticky-box-head {
     font-variant-numeric: tabular-nums;
     font-weight: 600;
     padding-top: 0.5rem;
-}
-/* Rechte Randspalte: Auswählen zum Löschen und Löschen nebeneinander, bündig rechts (v0.2.64, Simon 25.11.2026). */
-.wm-offer-lines
-    > .fi-fo-repeater-items
-    > .fi-fo-repeater-item
-    > .fi-fo-repeater-item-header
-    > .fi-fo-repeater-item-header-end-actions {
-    justify-content: flex-end;
-    gap: 0.25rem;
 }
 /* Zeile „Seitenumbruch“: gestrichelte Linie über die Breite mit der Beschriftung in der Mitte, auf Höhe der Pfeile. */
 .wm-line-page-break {
@@ -1271,7 +1269,7 @@ thead.wm-sticky-box-head {
 .wm-line-head {
     display: none;
 }
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .wm-line-head {
         display: block;
         padding: 0 calc(var(--wm-line-pad) + 1px + var(--wm-line-end) + var(--wm-line-gap)) 0.25rem
@@ -1297,12 +1295,12 @@ thead.wm-sticky-box-head {
     }
 }
 /*
- * Ab xl sind die zwölf Spalten des Rasters nicht mehr gleich breit (Simon, 15.11.2026: Bezeichnung bei 1280 px zu schmal): die
+ * Ab xl sind die zwölf Spalten des Rasters nicht mehr gleich breit (die Bezeichnung war bei 80rem zu schmal): die
  * drei der Bezeichnung bekommen den Platz, Menge und Einzelpreis brauchen für ihre Zahlen weniger. Kopf und Zeilen teilen die
  * Aufteilung, die Spannen der Felder (3, 2, 2, 3, 2) bleiben im Formular. Darunter bleibt es gleichmäßig, sonst werden die
  * Zahlenfelder zu eng.
  */
-@media (min-width: 1280px) {
+@media (width >= 80rem) {
     .wm-line > .fi-grid.fi-grid.fi-grid,
     .wm-line-head.fi-grid.fi-grid.fi-grid,
     .wm-line-head > .fi-grid.fi-grid.fi-grid {
@@ -1317,10 +1315,12 @@ thead.wm-sticky-box-head {
 }
 
 /*
- * „Dazwischen einfügen“ im Zeilen-Editor (Faktura, Filaments Repeater mit addBetweenAction; Simon, 13.11.2026): in Ruhe nur der
- * Abstand zwischen den Zeilen. Zeigt die Maus auf die Fuge (1rem, gap-4 der Liste; die Fläche dafür ist 2rem hoch und reicht in den Innenabstand beider Zeilen, Simon: „trifft sie schwer mit der Maus“), erscheint dort eine Linie in Teal mit rundem
- * Plus in der Mitte, das das Menü öffnet; mit Fokus oder offenem Menü bleibt beides stehen und liegt über den unsichtbaren Plus der übrigen Fugen. Ohne Maus (Handy, Tablet) steht das Plus
- * immer da. Der Eintrag selbst braucht keinen Platz: die Zeile darunter rückt um den Abstand auf, den er in der Liste kostet.
+ * „Dazwischen einfügen“ im Zeilen-Editor (Filaments Repeater mit addBetweenAction): in Ruhe nur der Abstand zwischen den Zeilen.
+ * Zeigt die Maus auf die Fuge (1rem, gap-4 der Liste; die Fläche dafür ist 2rem hoch und reicht in den Innenabstand beider
+ * Zeilen, sonst trifft man sie schwer mit der Maus), erscheint dort eine Linie in Teal mit rundem Plus in der Mitte, das das Menü
+ * öffnet; mit Fokus oder offenem Menü bleibt beides stehen und liegt über den unsichtbaren Plus der übrigen Fugen. Ohne Maus
+ * (Handy, Tablet) steht das Plus immer da. Der Eintrag selbst braucht keinen Platz: die Zeile darunter rückt um den Abstand auf,
+ * den er in der Liste kostet.
  */
 .wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-add-between-items-ctn {
     position: relative;
@@ -1395,7 +1395,7 @@ thead.wm-sticky-box-head {
 }
 
 /*
- * Platzhalter mit „{“ (Simon, 25.11.2026: statt „Platzhalter: …“ unter Betreff und Text in Versand- und Vorlagen-Dialogen):
+ * Platzhalter mit „{“ (statt „Platzhalter: …“ unter Betreff und Text in Versand- und Vorlagen-Dialogen):
  * Menü wie beim „@“ (.wm-select-panel), rechts je Eintrag der Platzhalter selbst (.wm-select-detail).
  */
 .wm-select-option > .wm-select-detail {
@@ -1415,7 +1415,7 @@ thead.wm-sticky-box-head {
 }
 
 /*
- * Spamfilter (v0.2.69, Kundenbereich, SpamFilterFields::slider): Griffe beschriften sich selbst, „Spam-Ordner ab …“ über
+ * Spamfilter (Kundenbereich, SpamFilterFields::slider): Griffe beschriften sich selbst, „Spam-Ordner ab …“ über
  * dem Regler, „Abweisen ab …“ darunter, damit sie sich nie überdecken; Bereiche farbig (Posteingang grau, Spam-Ordner gelb,
  * abgewiesen rot). Darüber der Orientierungsbalken (.wm-spam-scale, Lage und Farbe je Zone kommen aus den Werten).
  */
@@ -1436,7 +1436,10 @@ thead.wm-sticky-box-head {
     bottom: auto;
     top: 120%;
 }
-/* Volle Breite: Filament stellt aboveContent in eine Flex-Zeile, ohne eigenen Inhalt in der Breite (früher die Hinweisliste) schrumpfte der Balken auf 0. */
+/*
+ * Volle Breite: Filament stellt aboveContent in eine Flex-Zeile, ohne eigenen Inhalt in der Breite (früher die Hinweisliste)
+ * schrumpfte der Balken auf 0.
+ */
 .wm-spam-scale {
     flex: 1 1 100%;
     width: 100%;
@@ -1510,7 +1513,7 @@ thead.wm-sticky-box-head {
 /* ======================================== bausteine.css ======================================== */
 
 /*
- * Kennzahlen-Kacheln (wm-stat, Kundenübersicht in Admin und Portal), aus dem Pilot der Faktura übernommen.
+ * Kennzahlen-Kacheln (wm-stat, Kundenübersicht in Admin und Portal).
  */
 .wm-stats {
     display: grid;
@@ -1558,11 +1561,11 @@ a.wm-stat:hover {
 }
 
 /*
- * Vorgangsleiste (wm-steps, Faktura Modul 22 „Geführter Vorgang“, Simon 17.11.2026: „möglichst intuitiv“): Stufen mit Punkt und Linie,
- * Stand als Klasse am <li> (is-done, is-here, is-attention, is-next, is-open, is-skipped, is-restricted), Zeichen und Wort im Text,
- * Farbe nie allein. Am Rechner nebeneinander, am Handy untereinander mit senkrechter Linie. Die Linie ragt in die Spalte der nächsten
- * Stufe und liegt deshalb mit z-index über deren Hover-Fläche (sonst verschwand beim Hover die halbe Linie); der nächste Punkt deckt ihr
- * Ende ab. Die aktuelle Stufe ohne Ring um den Punkt (Simon, 18.11.2026): gefüllter Punkt mit Zahl und fetter Name.
+ * Vorgangsleiste (wm-steps, geführter Vorgang, soll ohne Erklärung verständlich sein): Stufen mit Punkt und Linie, Stand als
+ * Klasse am <li> (is-done, is-here, is-attention, is-next, is-open, is-skipped, is-restricted), Zeichen und Wort im Text, Farbe
+ * nie allein. Am Rechner nebeneinander, am Handy untereinander mit senkrechter Linie. Die Linie ragt in die Spalte der nächsten
+ * Stufe und liegt deshalb mit z-index über deren Hover-Fläche (sonst verschwand beim Hover die halbe Linie); der nächste Punkt
+ * deckt ihr Ende ab. Die aktuelle Stufe ohne Ring um den Punkt: gefüllter Punkt mit Zahl und fetter Name.
  */
 .wm-steps-list {
     display: grid;
@@ -1719,7 +1722,7 @@ a.wm-step-box:focus-visible {
 .wm-step-more {
     margin-top: -0.125rem;
 }
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .wm-steps-list {
         grid-auto-flow: row;
         gap: 0;
@@ -1769,8 +1772,9 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Möglichkeiten zum Weitermachen (wm-choices, Kasten „Weiter“, Faktura Modul 22): große Karten zum Anklicken mit Symbol, Titel und einem Satz.
- * Genau eine mit is-main (Hauptweg, gefüllt), gesperrte mit is-locked (grau, Grund im Text, Ausweg als kleiner Knopf darunter).
+ * Möglichkeiten zum Weitermachen (wm-choices, Kasten „Weiter“ im geführten Vorgang): große Karten zum Anklicken mit Symbol, Titel
+ * und einem Satz. Genau eine mit is-main (Hauptweg, gefüllt), gesperrte mit is-locked (grau, Grund im Text, Ausweg als kleiner
+ * Knopf darunter).
  */
 .wm-choices {
     display: grid;
@@ -1881,7 +1885,7 @@ a.wm-step-box:focus-visible {
 }
 
 /* ==========================================================================
-   Listen in Kästen (Faktura C1, C2, A2): Budget, Fremdleistungen und verknüpfte Angebote teilen sich dieses Muster.
+   Listen in Kästen: Budget, Fremdleistungen und verknüpfte Angebote teilen sich dieses Muster.
    Zeilen mit Trennlinie (.wm-list-item, mit .is-stacked untereinander statt nebeneinander), Hauptspalte, Kopfzeile,
    Text, gedämpfte Zeile, Fehlerzeile, Knopfreihe und Summenzeile.
    ========================================================================== */
@@ -1967,7 +1971,7 @@ a.wm-step-box:focus-visible {
 }
 
 /* ==========================================================================
-   Budget am Projekt (Faktura C1, Kasten "Budget" im Admin: ProjectBudgetBox)
+   Budget am Projekt (Kasten „Budget“ im Admin: ProjectBudgetBox)
    ========================================================================== */
 .wm-budget-meter {
     flex: 2 1 16rem;
@@ -2048,7 +2052,7 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Summen und Kalkulation im Angebots-Editor (Faktura A2, Kundenbereich): Blöcke mit Überschrift, Zeilen mit Bezeichnung links
+ * Summen und Kalkulation im Angebots-Editor (Kundenbereich): Blöcke mit Überschrift, Zeilen mit Bezeichnung links
  * und Betrag rechts, gedämpfte Zeilen für die Umsatzsteuer, Warnung, Hinweis.
  */
 .wm-totals {
@@ -2092,7 +2096,7 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Gegliederter Summen-Kasten (Angebot, Vorlage, Rechnung; Simon 17.11.2026: "unstrukturiert und unübersichtlich"): Blöcke durch
+ * Gegliederter Summen-Kasten (Angebot, Vorlage, Rechnung), damit die Zahlen auf einen Blick erfassbar sind: Blöcke durch
  * Linien getrennt, Überschriften als kleine Kennzeile, die Hauptzahl größer, Summenzeile mit Linie darüber, Interna als getönter
  * Kasten, der Speicherstand als Fußzeile. Nur mit .is-divided, die übrigen .wm-totals bleiben wie sie sind.
  */
@@ -2104,6 +2108,9 @@ a.wm-step-box:focus-visible {
     border-top: 1px solid var(--gray-200);
 }
 .wm-totals-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
     margin-bottom: 0.125rem;
     font-size: 0.75rem;
     font-weight: 600;
@@ -2154,7 +2161,7 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Mitlaufende Spalte neben dem Inhalt (Summen im Angebots-, Vorlagen- und Rechnungs-Editor, Simon 17.11.2026): Die Spalte bleibt
+ * Mitlaufende Spalte neben dem Inhalt (Summen im Angebots-, Vorlagen- und Rechnungs-Editor): Die Spalte bleibt
  * beim Scrollen unter der Kopfzeile stehen (--wm-thead-top setzt wm-ui.js). Ist sie höher als das Fenster, scrollt sie in sich.
  * Untereinander (schmale Fenster) wirkt sie nicht, weil die Spalte dann nur so hoch wie ihr Inhalt ist.
  */
@@ -2171,7 +2178,7 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * PDF neben den Feldern (Eingangsrechnung, 20.11.2026): füllt die Fensterhöhe unter der Kopfzeile, mindestens 30rem.
+ * PDF neben den Feldern (Eingangsrechnung): füllt die Fensterhöhe unter der Kopfzeile, mindestens 30rem.
  */
 .wm-pdf-frame {
     display: block;
@@ -2179,17 +2186,12 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Farben und Symbole im gegliederten Summen-Kasten (Simon, 17.11.2026: "mehr mit Farben, evtl. Icons, damit man es noch schneller
- * erfassen kann"): Jeder Block hat einen Ton (.is-tone-primary einmalig, -info laufend, -gray Zwischensummen und erstes Jahr,
- * -warning Kalkulation), der Symbol der Kennzeile und die Hauptzahl färbt. Die Kalkulation zeigt einen Balken aus Arbeitskosten,
- * Fremdkosten und Deckungsbeitrag (Breite über --w), Punkte an den Zeilen als Legende und den Deckungsbeitrag als Pille in der
- * Ampelfarbe (.is-margin-success|warning|danger|gray am Kasten).
+ * Farben und Symbole im gegliederten Summen-Kasten, damit man ihn schneller erfasst: Jeder Block hat einen Ton (.is-tone-primary
+ * einmalig, -info laufend, -gray Zwischensummen und erstes Jahr, -warning Kalkulation), der Symbol der Kennzeile und die
+ * Hauptzahl färbt. Die Kalkulation zeigt einen Balken aus Arbeitskosten, Fremdkosten und Deckungsbeitrag (Breite über --w),
+ * Punkte an den Zeilen als Legende und den Deckungsbeitrag als Pille in der Ampelfarbe (.is-margin-success|warning|danger|gray am
+ * Kasten).
  */
-.wm-totals-label {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-}
 .wm-totals-label > .fi-icon {
     width: 1rem;
     height: 1rem;
@@ -2257,7 +2259,7 @@ a.wm-step-box:focus-visible {
 .wm-totals-bar > span {
     width: var(--w, 0);
 }
-/* Anteilsbalken <x-share-bar> (v0.2.56): SVG mit den Breiten als Attribute, Farben über fill der Klasse je Abschnitt. */
+/* Anteilsbalken <x-share-bar>: SVG mit den Breiten als Attribute, Farben über fill der Klasse je Abschnitt. */
 .wm-share-bar {
     display: block;
     width: 100%;
@@ -2328,9 +2330,9 @@ svg.wm-totals-bar {
 }
 
 /*
- * Zusammenfassung vor einem verbindlichen Schritt (v0.2.78, Rechnung ausstellen, Simon 1.12.2026: „erschlägt einen, keine
- * Struktur, alles gleich monoton“): oben ein getönter Kasten mit dem Wichtigsten (wer links, Betrag groß rechts), darunter
- * Kacheln mit Kennzeile (.wm-totals-label samt Ton), Wert und grauer Unterzeile, nebeneinander, solange Platz ist.
+ * Zusammenfassung vor einem verbindlichen Schritt (z. B. Rechnung ausstellen), gegliedert statt einer gleichförmigen Liste: oben
+ * ein getönter Kasten mit dem Wichtigsten (wer links, Betrag groß rechts), darunter Kacheln mit Kennzeile (.wm-totals-label samt
+ * Ton), Wert und grauer Unterzeile, nebeneinander, solange Platz ist.
  */
 .wm-recap {
     display: flex;
@@ -2394,7 +2396,7 @@ svg.wm-totals-bar {
     border-color: var(--danger-300);
     background: var(--danger-50);
 }
-/* Kopf einer Ansicht (v0.2.79, Rechnung im Admin): Stand als Abzeichen über dem Namen, Kacheln in der Seitenspalte zu zweit. */
+/* Kopf einer Ansicht (z. B. Rechnung im Admin): Stand als Abzeichen über dem Namen, Kacheln in der Seitenspalte zu zweit. */
 .wm-recap-hero .fi-badge {
     align-self: flex-start;
 }
@@ -2424,7 +2426,7 @@ svg.wm-totals-bar {
     background: rgb(239 68 68 / 0.08);
 }
 
-/* Blättern durch Zeiträume (<x-period-nav>) und Umschalter für Ansichten (<x-view-toggle>), aus dem Social Hub übernommen (v0.2.42). */
+/* Blättern durch Zeiträume (<x-period-nav>) und Umschalter für Ansichten (<x-view-toggle>). */
 .wm-period-nav {
     display: flex;
     flex-wrap: wrap;
@@ -2513,10 +2515,9 @@ svg.wm-totals-bar {
 }
 
 /*
- * Ansicht eines Datensatzes mit Seitenspalte (Auftrag und Angebot im Admin, Simon 18.11.2026, Entwurf B): links der Inhalt
+ * Ansicht eines Datensatzes mit Seitenspalte (Auftrag und Angebot im Admin): links der Inhalt
  * (.wm-detail-main, z. B. Positionen), rechts die Angaben (.wm-detail-aside, läuft mit .wm-sticky-aside beim Scrollen mit). Unter
- * 80rem untereinander, die Angaben dann zuerst. Seitenspalte ein Drittel wie in den Editoren (v0.2.79, Simon 1.12.2026: „die
- * Seitenleiste ist schmäler als beim Bearbeiten“, vorher fest 22rem).
+ * 80rem untereinander, die Angaben dann zuerst. Seitenspalte ein Drittel, so breit wie in den Editoren.
  */
 .wm-detail {
     display: grid;
@@ -2535,7 +2536,7 @@ svg.wm-totals-bar {
 .wm-detail-aside {
     order: -1;
 }
-@media (min-width: 80rem) {
+@media (width >= 80rem) {
     .wm-detail {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
@@ -2544,7 +2545,7 @@ svg.wm-totals-bar {
     }
 }
 /* Untereinander läuft die Spalte nicht mit (sie steht dann oben und würde den Inhalt beim Scrollen verdecken). */
-@media (max-width: 79.99rem) {
+@media (width < 80rem) {
     .wm-detail-aside.wm-sticky-aside {
         position: static;
         max-height: none;
@@ -2689,16 +2690,16 @@ svg.wm-totals-bar {
 .dark .wm-lines :is(.is-pos, tr.is-sub td, tr.is-note td, .wm-lines-note) {
     color: var(--gray-400);
 }
-@media (max-width: 640px) {
+@media (width < 40rem) {
     .wm-lines .is-wide {
         display: none;
     }
 }
 
 /*
- * .wm-lines als Auswertung (v0.2.61, Simon 20.11.2026: „die Seiten sehen nicht schön aus“): breite Tabellen scrollen waagerecht in
- * .wm-lines-scroll, .is-fluid lässt Betragsspalten so breit wie ihr Inhalt (viele Spalten), die Summenzeile steht im tfoot, Knöpfe je
- * Zeile rechts in .is-actions, Minusbeträge rot (.is-negative), Balken mit Mindestbreite.
+ * .wm-lines als Auswertung: breite Tabellen scrollen waagerecht in .wm-lines-scroll, .is-fluid lässt Betragsspalten so breit wie
+ * ihr Inhalt (viele Spalten), die Summenzeile steht im tfoot, Knöpfe je Zeile rechts in .is-actions, Minusbeträge rot
+ * (.is-negative), Balken mit Mindestbreite.
  */
 .wm-lines-scroll {
     max-width: 100%;
@@ -2794,7 +2795,7 @@ svg.wm-totals-bar {
 
 /*
  * Balken unten in der Mitte, wenn der Server gerade aktualisiert wird oder ein Fehler keine Filament-Meldung zeigen kann
- * (wm-ui.js, Simon 25.11.2026: statt der Wartungsseite über der offenen Seite). Dunkel in beiden Designs wie ein Toast,
+ * (wm-ui.js, statt der Wartungsseite über der offenen Seite). Dunkel in beiden Designs wie ein Toast,
  * am Handy über die ganze Breite.
  */
 .wm-server-banner {
@@ -2868,7 +2869,7 @@ svg.wm-totals-bar {
         animation-duration: 2.4s;
     }
 }
-@media (max-width: 40rem) {
+@media (width < 40rem) {
     .wm-server-banner {
         left: 1rem;
         right: 1rem;
@@ -2879,7 +2880,7 @@ svg.wm-totals-bar {
 }
 
 /*
- * Notizen des Teams mit „@“-Erwähnung (Simon, 25.11.2026; Kundenbereich: Kasten „Notizen“ am Projekt): Feld oben, darunter
+ * Notizen des Teams mit „@“-Erwähnung (Kundenbereich: Kasten „Notizen“ am Projekt): Feld oben, darunter
  * die Notizen mit Person und Zeit, Erwähnungen hervorgehoben (.wm-mention, auch anderswo im Text nutzbar). Das Menü beim
  * Tippen von „@“ nimmt die Stile der Auswahlfelder (.wm-select-panel).
  */
@@ -2905,13 +2906,14 @@ svg.wm-totals-bar {
     display: flex;
     flex-direction: column;
 }
-.wm-note {
+/* Eine Notiz im Verlauf; .wm-note allein ist die graue Erklärung unter einem Block (oben). */
+.wm-notes-list > .wm-note {
     padding: 0.625rem 0;
     border-top: 1px solid rgb(3 7 18 / 0.06);
     font-size: 0.875rem;
     line-height: 1.25rem;
 }
-.dark .wm-note {
+.dark .wm-notes-list > .wm-note {
     border-top-color: rgb(255 255 255 / 0.08);
 }
 .wm-note-head {
@@ -2961,7 +2963,7 @@ svg.wm-totals-bar {
 /* ======================================== zeiterfassung.css ======================================== */
 
 /*
- * Zeiterfassung oben rechts (wm-time, Uhr mit Fenster), aus dem Pilot der Faktura übernommen.
+ * Zeiterfassung oben rechts (wm-time, Uhr mit Fenster).
  */
 .wm-time {
     position: relative;
@@ -3135,9 +3137,9 @@ svg.wm-totals-bar {
 }
 .wm-time-option {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.5rem;
-    padding: 0.375rem 0.25rem;
+    padding: 0.375rem;
     border-radius: 0.5rem;
     text-align: left;
 }
@@ -3195,7 +3197,7 @@ svg.wm-totals-bar {
     gap: 0.5rem;
 }
 /* Wofür: Kopf mit Leistung rechts, Liste in Abschnitten (Diese Seite, Bei Kunde, Fällig, Zuletzt bzw. je Art), Symbol der
-   Art grau, rechts beim Zeigen „Starten“/„Wechseln“/„Zuordnen“ (Simon, 25.11.2026: „es fehlt Struktur und Führung“). */
+   Art grau, rechts beim Zeigen „Starten“/„Wechseln“/„Zuordnen“. */
 .wm-time-choose-head {
     display: flex;
     align-items: center;
@@ -3226,10 +3228,6 @@ svg.wm-totals-bar {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-.wm-time-option {
-    align-items: center;
-    padding: 0.375rem 0.375rem;
 }
 .wm-time-option > .fi-icon.wm-time-kind {
     color: var(--gray-400);
@@ -3332,7 +3330,7 @@ svg.wm-totals-bar {
     background: color-mix(in srgb, var(--primary-400) 15%, transparent);
     color: var(--primary-300);
 }
-@media (max-width: 40rem) {
+@media (width < 40rem) {
     .wm-time-trigger:not(.is-running) {
         padding: 0 0.5rem;
         border-radius: 9999px;
@@ -3351,10 +3349,10 @@ svg.wm-totals-bar {
 /* ======================================== ressourcen.css ======================================== */
 
 /* ==========================================================================
-   Ressourcen und Zeitplan (Faktura C3, Seite "Ressourcen" im Admin): Raster mit einer Namensspalte und zwölf Wochen.
+   Ressourcen und Zeitplan (Seite „Ressourcen“ im Admin): Raster mit einer Namensspalte und zwölf Wochen.
    Zeilen (.wm-resource-line) teilen sich die Spalten der Kopfzeile (.wm-resource-head); Zellen zeigen geplant gegen Kapazität,
-   überplant rot. Im Zeitplan stehen Phasen als Balken (.wm-resource-bar), Beginn und Länge über .wm-resource-from-N (Woche 1 bis 12)
-   und .wm-resource-span-N.
+   überplant rot. Im Zeitplan stehen Phasen als Balken (.wm-resource-bar), Beginn und Länge über .wm-resource-from-N
+   (Woche 1 bis 12) und .wm-resource-span-N.
    ========================================================================== */
 .wm-resource {
     overflow-x: auto;
@@ -3525,13 +3523,13 @@ svg.wm-totals-bar {
 /* ======================================== kalender.css ======================================== */
 
 /* ==========================================================================
-   Kalender (Faktura K2, Seite "Kalender" im Admin): Auswahl als Chips über dem Raster, Zeitraster für Tag und Woche, Monatsraster.
+   Kalender (Seite „Kalender“ im Admin): Auswahl als Chips über dem Raster, Zeitraster für Tag und Woche, Monatsraster.
    Das Raster scrollt in sich (.wm-calendar-frame), die Seite nie waagrecht; die Zeitachse bleibt links stehen. Im Zeitraster ist
    eine Zeile eine Viertelstunde (0,75 rem, eine Stunde 3 rem); sichtbar sind N volle Stunden (.wm-calendar-rows-N am Tag,
    .wm-calendar-hours-N an der Zeitachse). Ein Termin ist ein Block im Raster des Tages: Beginn über .wm-calendar-from-N (N =
    Viertelstunden seit der ersten sichtbaren Stunde), Länge über .wm-calendar-span-N, waagrechte Lage und Breite über
    .wm-calendar-x-N und .wm-calendar-w-N (60 Spalten, damit 1 bis 6 Spuren aufgehen). Farbe je Kalender über benannte Töne
-   .wm-calendar-c-blue, -green, -orange, -pink, -red, -yellow, -violet, -teal, -brown, -gray (Simon, 17.11.2026), ohne Wahl grau (.wm-calendar-c-res).
+   .wm-calendar-c-blue, -green, -orange, -pink, -red, -yellow, -violet, -teal, -brown, -gray, ohne Wahl grau (.wm-calendar-c-res).
    ========================================================================== */
 .wm-calendar-layout {
     display: block;
@@ -3540,6 +3538,7 @@ svg.wm-totals-bar {
     max-width: calc(100% + 0.5rem);
     margin-inline: -0.25rem;
     padding-inline: 0.25rem;
+    overflow-x: clip;
     contain: inline-size;
 }
 .wm-calendar-main {
@@ -3897,12 +3896,12 @@ button.wm-calendar-chip:hover {
     font-size: 0.6875rem;
     color: var(--gray-600);
 }
-@container (min-width: 6rem) {
+@container (width >= 6rem) {
     .wm-calendar-event.is-tall .wm-calendar-event-sub {
         display: block;
     }
 }
-@container (max-width: 5.5rem) {
+@container (width < 5.5rem) {
     .wm-calendar-event .wm-calendar-event-time {
         display: none;
     }
@@ -3993,6 +3992,9 @@ button.wm-calendar-chip:hover {
     text-decoration: underline;
 }
 .wm-calendar-cell.is-weekend {
+    background: var(--gray-100);
+}
+.wm-calendar-cell.is-weekend.is-muted {
     background: var(--gray-50);
 }
 .wm-calendar-cell.is-muted {
@@ -4015,6 +4017,9 @@ button.wm-calendar-chip:hover {
     color: var(--primary-300);
 }
 .dark .wm-calendar-cell.is-weekend {
+    background: rgb(255 255 255 / 0.07);
+}
+.dark .wm-calendar-cell.is-weekend.is-muted {
     background: rgb(255 255 255 / 0.03);
 }
 .dark .wm-calendar-cell.is-muted {
@@ -4067,7 +4072,10 @@ button.wm-calendar-chip:hover {
     border-color: rgb(255 255 255 / 0.1);
     color: var(--gray-300);
 }
-/* Lage der Termine im Zeitraster: Beginn und Länge in Viertelstunden, Spalte und Breite in 60stel, sichtbare Stunden, Spalten je Person */
+/*
+ * Lage der Termine im Zeitraster: Beginn und Länge in Viertelstunden, Spalte und Breite in 60stel, sichtbare Stunden, Spalten je
+ * Person
+ */
 .wm-calendar-from-0 { grid-row-start: 1; }
 .wm-calendar-from-1 { grid-row-start: 2; }
 .wm-calendar-from-2 { grid-row-start: 3; }
@@ -4509,7 +4517,7 @@ button.wm-calendar-chip:hover {
 .wm-calendar-cols-40 { min-width: calc(3.5rem + 40 * 7.5rem); }
 .wm-calendar-cols-40 .wm-calendar-row { grid-template-columns: 3.5rem repeat(40, minmax(7.5rem, 1fr)); }
 
-/* Kalender, Nachtrag (K2c): Sammelblock für viele Spuren, Seite am Handy nicht breiter als der Bildschirm */
+/* Sammelblock für viele Spuren, Seite am Handy nicht breiter als der Bildschirm */
 a.wm-calendar-summary {
     text-decoration: none;
 }
@@ -4538,11 +4546,8 @@ a.wm-calendar-summary:hover {
 :where(.fi-page:has(.wm-calendar-layout)) :where(div, section, form, header) {
     min-width: 0;
 }
-.wm-calendar-layout {
-    overflow-x: clip;
-}
 
-/* Kalender (K2d): Sammelblock als Liste mit allen Titeln, Feiertage in eigener Optik (Bernstein mit Stern, keine Personenfarbe) */
+/* Sammelblock als Liste mit allen Titeln, Feiertage in eigener Optik (Bernstein mit Stern, keine Personenfarbe) */
 .wm-calendar-summary {
     display: flex;
     flex-direction: column;
@@ -4631,7 +4636,7 @@ button.wm-calendar-line:hover {
     color: #fde047;
 }
 
-/* Kalender: Rückmeldung, wo ein Klick einen Termin anlegt (Faktura K8, Simon 17.11.2026: „es fehlt ein optisches Feedback“). */
+/* Rückmeldung, wo ein Klick einen Termin anlegt. */
 .wm-calendar-col.is-creatable,
 .wm-calendar-allday-cell.is-creatable,
 .wm-calendar-cell.is-creatable {
@@ -4692,8 +4697,8 @@ button.wm-calendar-line:hover {
     color: var(--primary-300);
 }
 
-/* Kalender (Faktura K2e, 17.11.2026): Besprechung mehrerer Personen als ein Eintrag mit Punkten aller Beteiligten, weitere Kalender
-   einer Person als kleinerer Unterpunkt, größere Schrift ab 1600 px, Wochenende im Monat deutlicher, keine Lücke über der Auswahl. */
+/* Besprechung mehrerer Personen als ein Eintrag mit Punkten aller Beteiligten, weitere Kalender einer Person als kleinerer
+   Unterpunkt. */
 .wm-calendar-dots-inline {
     display: inline-flex;
     align-items: center;
@@ -4717,27 +4722,8 @@ button.wm-calendar-line:hover {
     width: 0.5rem;
     height: 0.5rem;
 }
-/* Abstand zur Überschrift kommt einheitlich aus .fi-page-header-main-ctn (unten), keine Krücke mehr. */
-.wm-calendar-cell.is-weekend {
-    background: var(--gray-100);
-}
-.wm-calendar-cell.is-weekend.is-muted {
-    background: var(--gray-50);
-}
-.dark .wm-calendar-cell.is-weekend {
-    background: rgb(255 255 255 / 0.07);
-}
-.dark .wm-calendar-cell.is-weekend.is-muted {
-    background: rgb(255 255 255 / 0.03);
-}
-.wm-calendar-cell.is-weekend.is-today {
-    background: var(--primary-50);
-}
-.dark .wm-calendar-cell.is-weekend.is-today {
-    background: rgb(255 255 255 / 0.08);
-}
-/* Große Bildschirme: nur höhere Monatszellen, Schrift wie sonst (Simon, 17.11.2026: „Text zu groß in Kalender-Badges“). */
-@media (min-width: 1600px) {
+/* Große Bildschirme: nur höhere Monatszellen, die Schrift bleibt (größer war sie in den Einträgen zu groß). */
+@media (width >= 100rem) {
     .wm-calendar-cell {
         min-height: 8rem;
     }
@@ -4747,7 +4733,7 @@ button.wm-calendar-line:hover {
     font-style: italic;
 }
 
-/* Kalender: Leiste über dem Raster (Zeitraum, Feiertage, Kalenderwahl) und das Menü „Kalender · n“ (Kundenbereich, K2f, Simon 17.11.2026). */
+/* Leiste über dem Raster (Zeitraum, Feiertage, Kalenderwahl) und das Menü „Kalender · n“. */
 .wm-calendar-bar {
     display: flex;
     flex-wrap: wrap;
@@ -4864,7 +4850,7 @@ button.wm-calendar-line:hover {
 .dark .wm-calendar-menu-item[aria-checked="false"] .wm-calendar-dot {
     background: var(--gray-600);
 }
-@media (max-width: 640px) {
+@media (width < 40rem) {
     .wm-calendar-bar {
         flex-direction: column;
         align-items: stretch;
@@ -4878,12 +4864,11 @@ button.wm-calendar-line:hover {
 /* ======================================== uebersichten.css ======================================== */
 
 /*
- * „Mein Tag“ und Übersicht der Agentur im Kundenbereich (v0.2.60, Simon 20.11.2026; „Mein Tag“ seit v0.2.67 nach Entwurf B3,
- * Simon 25.11.2026: drei gleich hohe Spalten statt Kacheln): Kacheln mit Symbol (.wm-day-stat, Übersicht der Agentur),
- * Karten mit Zeilen (.wm-day-card, -deal), Abzeichen (.wm-day-chip), Termine als Zeile (.wm-day-agenda), Spalten
- * (.wm-day-lane), Projekte als Liste mit Schritten (.wm-day-plist), Personen (.wm-day-people). Töne über data-tone
- * (danger, warning, primary, info, success, gray). Das Raster
- * richtet sich nach der Breite des Inhalts (Container-Query am Widget, darin gibt es keine Filament-Menüs).
+ * „Mein Tag“ und Übersicht der Agentur im Kundenbereich („Mein Tag“ in drei gleich hohen Spalten): Kacheln mit Symbol
+ * (.wm-day-stat, Übersicht der Agentur), Karten mit Zeilen (.wm-day-card, -deal), Abzeichen (.wm-day-chip), Termine als Zeile
+ * (.wm-day-agenda), Spalten (.wm-day-lane), Projekte als Liste mit Schritten (.wm-day-plist), Personen (.wm-day-people). Töne
+ * über data-tone (danger, warning, primary, info, success, gray). Das Raster richtet sich nach der Breite des Inhalts
+ * (Container-Query am Widget, darin gibt es keine Filament-Menüs).
  */
 .wm-day {
     container: wm-day / inline-size;
@@ -5266,7 +5251,9 @@ button.wm-calendar-line:hover {
     margin-left: auto;
 }
 
-/* Balken aus Abschnitten: <svg class="wm-day-bar" viewBox="0 0 100 6" preserveAspectRatio="none"> mit <rect x width> in Prozent. */
+/*
+ * Balken aus Abschnitten: <svg class="wm-day-bar" viewBox="0 0 100 6" preserveAspectRatio="none"> mit <rect x width> in Prozent.
+ */
 .wm-day-bar {
     display: block;
     width: 100%;
@@ -5320,7 +5307,7 @@ button.wm-calendar-line:hover {
     color: var(--wm-day-muted);
 }
 
-/* „Mein Tag“ (v0.2.67): Termine als Zeile, drei Spalten gleich hoch in einer Zeile, Zeilen mit Kreis zum Abhaken bzw. Symbol. */
+/* „Mein Tag“: Termine als Zeile, drei Spalten gleich hoch in einer Zeile, Zeilen mit Kreis zum Abhaken bzw. Symbol. */
 .wm-day-agenda {
     display: flex;
     flex-wrap: wrap;
@@ -5492,7 +5479,10 @@ button.wm-calendar-line:hover {
     background: transparent;
 }
 
-/* Projekte als Liste: Gruppen „Wir sind dran“ und „Beim Kunden“, Art als Punkt, Schritte als <svg class="wm-day-steps"> mit <rect data-state>. */
+/*
+ * Projekte als Liste: Gruppen „Wir sind dran“ und „Beim Kunden“, Art als Punkt, Schritte als <svg class="wm-day-steps"> mit <rect
+ * data-state>.
+ */
 .wm-day-plist {
     margin-bottom: 1rem;
 }
@@ -5692,10 +5682,10 @@ button.wm-calendar-line:hover {
 }
 
 /*
- * Stammdaten der Kundenansicht (v0.2.73, Simon 26.11.2026, Entwurf 28 A): Visitenkarte (.wm-master-card) mit Avatar, Name,
+ * Stammdaten der Kundenansicht: Visitenkarte (.wm-master-card) mit Avatar, Name,
  * Abzeichen und Kontakt als Zeile mit Symbolen, darunter Kacheln (.wm-master-tile) mit Symbol, Titel und „Ändern“ im Kopf,
  * einer großen Zeile (.wm-master-big, Punkt als <i data-tone>) und Angaben als .wm-desk-line. Steht in .wm-day.
- * Abstände (v0.2.74, Simon 26.11.2026: „abstände zwischen bereichen einheitlich“): zwischen Karte, Kacheln und weiteren Kästen
+ * Abstände einheitlich: zwischen Karte, Kacheln und weiteren Kästen
  * 1,5 rem wie Filament zwischen Kästen eines Schemas (darunter die Ansprechpartner), ohne Rand außen.
  */
 .wm-master {
@@ -5873,7 +5863,7 @@ button.wm-calendar-line:hover {
 .wm-master-tile a.wm-desk-line:hover {
     background: var(--wm-day-soft);
 }
-@container wm-day (max-width: 36rem) {
+@container wm-day (width < 36rem) {
     .wm-master-card {
         flex-direction: column;
         gap: 0.75rem;
@@ -5881,14 +5871,14 @@ button.wm-calendar-line:hover {
     }
 }
 
-@container wm-day (max-width: 74rem) {
+@container wm-day (width < 74rem) {
     .wm-day-side {
         grid-column: 1 / -1;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
     }
 }
-@container wm-day (max-width: 46rem) {
+@container wm-day (width < 46rem) {
     .wm-day-side {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -5923,7 +5913,7 @@ button.wm-calendar-line:hover {
         white-space: normal;
     }
 }
-@container wm-day (max-width: 56rem) {
+@container wm-day (width < 56rem) {
     .wm-desk-grid {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -5934,7 +5924,7 @@ button.wm-calendar-line:hover {
 }
 
 /*
- * Teamkalender (v0.2.69, Kundenbereich, Widget TeamCalendar): ohne Legende lesbar. Abwesend gefüllt, halber Tag halb
+ * Teamkalender (Kundenbereich, Widget TeamCalendar): ohne Legende lesbar. Abwesend gefüllt, halber Tag halb
  * gefüllt, beantragt gestrichelt; Wochenende und Feiertag als graue Spalte, der Kopf eines Feiertags gelb wie im Kalender.
  */
 .fi-ta-cell.wm-team-cal-free,
@@ -5977,7 +5967,7 @@ button.wm-calendar-line:hover {
 .dark .wm-team-cal-mark:not(.is-half):not(.is-requested) {
     background: var(--primary-400);
 }
-/* Wochenende und Feiertag: dieselbe Abwesenheit blass, der Tag zählt nicht (Simon, 25.11.2026). */
+/* Wochenende und Feiertag: dieselbe Abwesenheit blass, der Tag zählt nicht. */
 .wm-team-cal-free .wm-team-cal-mark {
     opacity: 0.35;
 }

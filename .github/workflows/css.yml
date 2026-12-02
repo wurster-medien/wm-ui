@@ -1,0 +1,17 @@
+# Prüft die Regeln für das CSS (CLAUDE.md, „CSS“) und ob resources/dist/wm-ui.css zu den Quellen passt.
+name: CSS
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: php bin/css.php --check

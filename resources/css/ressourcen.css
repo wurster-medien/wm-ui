@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Ressourcen und Zeitplan (Faktura C3, Seite "Ressourcen" im Admin): Raster mit einer Namensspalte und zwölf Wochen.
+   Ressourcen und Zeitplan (Seite „Ressourcen“ im Admin): Raster mit einer Namensspalte und zwölf Wochen.
    Zeilen (.wm-resource-line) teilen sich die Spalten der Kopfzeile (.wm-resource-head); Zellen zeigen geplant gegen Kapazität,
-   überplant rot. Im Zeitplan stehen Phasen als Balken (.wm-resource-bar), Beginn und Länge über .wm-resource-from-N (Woche 1 bis 12)
-   und .wm-resource-span-N.
+   überplant rot. Im Zeitplan stehen Phasen als Balken (.wm-resource-bar), Beginn und Länge über .wm-resource-from-N
+   (Woche 1 bis 12) und .wm-resource-span-N.
    ========================================================================== */
 .wm-resource {
     overflow-x: auto;

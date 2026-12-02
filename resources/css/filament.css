@@ -118,7 +118,7 @@
 }
 
 /*
- * Aktiver Reiter deutlicher (Simon, 6.11.2026: „aktueller Reiter überall mehr kenntlich machen“): getönt in der
+ * Aktiver Reiter deutlicher, damit man überall sieht, wo man ist: getönt in der
  * Hauptfarbe mit Rahmen wie die Soft-Buttons und fette Schrift statt nur grau hinterlegt, für alle Reiter (fi-tabs).
  */
 .fi-tabs-item.fi-active,
@@ -137,7 +137,7 @@
 }
 
 /*
- * Umschalter der Bereiche (wm-area-switcher, „Kundenbetreuung | Agentur“, Simon 13.11.2026): auf dem Desktop in der
+ * Umschalter der Bereiche (wm-area-switcher, „Kundenbetreuung | Agentur“): auf dem Desktop in der
  * Kopfzeile neben dem Logo (wm-area-switcher-topbar, erst ab xl, darunter ist die Kopfzeile mit Suche, Knöpfen und Uhr
  * voll), sonst oben in der Seitenleiste (wm-area-switcher-sidebar, am Handy in der aufklappbaren). Flach, damit die
  * Kopfzeile ihre Höhe behält (angeheftete Tabellenköpfe).
@@ -159,7 +159,7 @@
     margin-inline-start: 1.5rem;
 }
 
-@media (max-width: 79.999rem) {
+@media (width < 80rem) {
     .wm-area-switcher-topbar.fi-tabs {
         display: none;
     }
@@ -176,19 +176,19 @@
     padding-inline: 0.5rem;
 }
 
-@media (min-width: 80rem) {
+@media (width >= 80rem) {
     .wm-area-switcher-sidebar.fi-tabs {
         display: none;
     }
 }
 
-/* Alle Seiten: Abstand zwischen Überschrift und Inhalt kleiner (Filament 2rem → 1.25rem; Simon, 17.11.2026). */
+/* Alle Seiten: Abstand zwischen Überschrift und Inhalt kleiner (Filament 2rem → 1.25rem). */
 .fi-page-header-main-ctn {
     row-gap: 1.25rem;
 }
 
 /*
- * Mitlaufende Formular-Knöpfe (v0.2.58, Simon 19.11.2026: „er springt unten … rechts anordnen“): Filament schaltet die Leiste per
+ * Mitlaufende Formular-Knöpfe, rechts unten: Filament schaltet die Leiste per
  * Skript zwischen fest am Bildschirmrand und ihrem Platz um, beim Ankommen am Ende sprang sie. Hier reines CSS-Sticky: die Knöpfe
  * kleben rechts unten und laufen am Ende des Formulars ohne Sprung an ihren Platz; der Kasten sieht in beiden Lagen gleich aus.
  * Erkannt an Filaments Beobachter-Attribut, das nur Leisten mit stickyFormActions tragen; sticky ist die Fußzeile des Formulars

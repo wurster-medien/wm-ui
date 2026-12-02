@@ -1,5 +1,5 @@
 /*
- * Zeiterfassung oben rechts (wm-time, Uhr mit Fenster), aus dem Pilot der Faktura übernommen.
+ * Zeiterfassung oben rechts (wm-time, Uhr mit Fenster).
  */
 .wm-time {
     position: relative;
@@ -173,9 +173,9 @@
 }
 .wm-time-option {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.5rem;
-    padding: 0.375rem 0.25rem;
+    padding: 0.375rem;
     border-radius: 0.5rem;
     text-align: left;
 }
@@ -233,7 +233,7 @@
     gap: 0.5rem;
 }
 /* Wofür: Kopf mit Leistung rechts, Liste in Abschnitten (Diese Seite, Bei Kunde, Fällig, Zuletzt bzw. je Art), Symbol der
-   Art grau, rechts beim Zeigen „Starten“/„Wechseln“/„Zuordnen“ (Simon, 25.11.2026: „es fehlt Struktur und Führung“). */
+   Art grau, rechts beim Zeigen „Starten“/„Wechseln“/„Zuordnen“. */
 .wm-time-choose-head {
     display: flex;
     align-items: center;
@@ -264,10 +264,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-.wm-time-option {
-    align-items: center;
-    padding: 0.375rem 0.375rem;
 }
 .wm-time-option > .fi-icon.wm-time-kind {
     color: var(--gray-400);
@@ -370,7 +366,7 @@
     background: color-mix(in srgb, var(--primary-400) 15%, transparent);
     color: var(--primary-300);
 }
-@media (max-width: 40rem) {
+@media (width < 40rem) {
     .wm-time-trigger:not(.is-running) {
         padding: 0 0.5rem;
         border-radius: 9999px;

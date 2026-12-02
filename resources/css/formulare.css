@@ -217,7 +217,7 @@
 /*
  * Auswahlfelder mit Menü statt der Liste des Browsers (wm-ui.js): Das <select> nimmt keine Klicks mehr an, das Feld drum
  * herum öffnet das Menü. Aussehen wie Filaments Dropdowns, gewählter Eintrag in der Hauptfarbe mit Haken vorne,
- * die übrigen um dieselbe Breite eingerückt (Simon, 18.11.2026: „Haken vorne, wie sonst auch, und mit Space, wenn nicht aktiv“).
+ * die übrigen um dieselbe Breite eingerückt.
  */
 .wm-selects .fi-input-wrp-content-ctn > select.fi-select-input:not([multiple]) {
     pointer-events: none;
@@ -362,7 +362,7 @@
 }
 
 /*
- * Kompakte Zeilen im Angebots-Editor (Faktura A2): Eine Position ist eine Zeile. Ziehgriff und Pfeile links, Felder in der Mitte,
+ * Kompakte Zeilen im Angebots-Editor: Eine Position ist eine Zeile. Ziehgriff und Pfeile links, Felder in der Mitte,
  * Löschen rechts; die Kopfzeile des Repeaters wird zur Randspalte der Zeile. Spaltenköpfe (.wm-line-head) stehen im selben
  * Raster über der Liste, erst ab sm; darunter stehen die Beschriftungen an den Feldern und die Felder stapeln sich. Ab sm sind
  * die Beschriftungen nur optisch verborgen (Screenreader lesen sie). Nur direkte Kinder des Repeaters und der Zeile, damit ein
@@ -396,6 +396,7 @@
     gap: 0.125rem;
     padding-top: 0.25rem;
 }
+/* Rechte Randspalte: Auswählen zum Löschen und Löschen nebeneinander, bündig rechts. */
 .wm-offer-lines
     > .fi-fo-repeater-items
     > .fi-fo-repeater-item
@@ -405,6 +406,8 @@
     grid-row: 1;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
     padding-top: 0.25rem;
 }
 .wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-item-has-header > .fi-fo-repeater-item-content {
@@ -418,15 +421,6 @@
     font-variant-numeric: tabular-nums;
     font-weight: 600;
     padding-top: 0.5rem;
-}
-/* Rechte Randspalte: Auswählen zum Löschen und Löschen nebeneinander, bündig rechts (v0.2.64, Simon 25.11.2026). */
-.wm-offer-lines
-    > .fi-fo-repeater-items
-    > .fi-fo-repeater-item
-    > .fi-fo-repeater-item-header
-    > .fi-fo-repeater-item-header-end-actions {
-    justify-content: flex-end;
-    gap: 0.25rem;
 }
 /* Zeile „Seitenumbruch“: gestrichelte Linie über die Breite mit der Beschriftung in der Mitte, auf Höhe der Pfeile. */
 .wm-line-page-break {
@@ -455,7 +449,7 @@
 .wm-line-head {
     display: none;
 }
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .wm-line-head {
         display: block;
         padding: 0 calc(var(--wm-line-pad) + 1px + var(--wm-line-end) + var(--wm-line-gap)) 0.25rem
@@ -481,12 +475,12 @@
     }
 }
 /*
- * Ab xl sind die zwölf Spalten des Rasters nicht mehr gleich breit (Simon, 15.11.2026: Bezeichnung bei 1280 px zu schmal): die
+ * Ab xl sind die zwölf Spalten des Rasters nicht mehr gleich breit (die Bezeichnung war bei 80rem zu schmal): die
  * drei der Bezeichnung bekommen den Platz, Menge und Einzelpreis brauchen für ihre Zahlen weniger. Kopf und Zeilen teilen die
  * Aufteilung, die Spannen der Felder (3, 2, 2, 3, 2) bleiben im Formular. Darunter bleibt es gleichmäßig, sonst werden die
  * Zahlenfelder zu eng.
  */
-@media (min-width: 1280px) {
+@media (width >= 80rem) {
     .wm-line > .fi-grid.fi-grid.fi-grid,
     .wm-line-head.fi-grid.fi-grid.fi-grid,
     .wm-line-head > .fi-grid.fi-grid.fi-grid {
@@ -501,10 +495,12 @@
 }
 
 /*
- * „Dazwischen einfügen“ im Zeilen-Editor (Faktura, Filaments Repeater mit addBetweenAction; Simon, 13.11.2026): in Ruhe nur der
- * Abstand zwischen den Zeilen. Zeigt die Maus auf die Fuge (1rem, gap-4 der Liste; die Fläche dafür ist 2rem hoch und reicht in den Innenabstand beider Zeilen, Simon: „trifft sie schwer mit der Maus“), erscheint dort eine Linie in Teal mit rundem
- * Plus in der Mitte, das das Menü öffnet; mit Fokus oder offenem Menü bleibt beides stehen und liegt über den unsichtbaren Plus der übrigen Fugen. Ohne Maus (Handy, Tablet) steht das Plus
- * immer da. Der Eintrag selbst braucht keinen Platz: die Zeile darunter rückt um den Abstand auf, den er in der Liste kostet.
+ * „Dazwischen einfügen“ im Zeilen-Editor (Filaments Repeater mit addBetweenAction): in Ruhe nur der Abstand zwischen den Zeilen.
+ * Zeigt die Maus auf die Fuge (1rem, gap-4 der Liste; die Fläche dafür ist 2rem hoch und reicht in den Innenabstand beider
+ * Zeilen, sonst trifft man sie schwer mit der Maus), erscheint dort eine Linie in Teal mit rundem Plus in der Mitte, das das Menü
+ * öffnet; mit Fokus oder offenem Menü bleibt beides stehen und liegt über den unsichtbaren Plus der übrigen Fugen. Ohne Maus
+ * (Handy, Tablet) steht das Plus immer da. Der Eintrag selbst braucht keinen Platz: die Zeile darunter rückt um den Abstand auf,
+ * den er in der Liste kostet.
  */
 .wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-add-between-items-ctn {
     position: relative;
@@ -579,7 +575,7 @@
 }
 
 /*
- * Platzhalter mit „{“ (Simon, 25.11.2026: statt „Platzhalter: …“ unter Betreff und Text in Versand- und Vorlagen-Dialogen):
+ * Platzhalter mit „{“ (statt „Platzhalter: …“ unter Betreff und Text in Versand- und Vorlagen-Dialogen):
  * Menü wie beim „@“ (.wm-select-panel), rechts je Eintrag der Platzhalter selbst (.wm-select-detail).
  */
 .wm-select-option > .wm-select-detail {
@@ -599,7 +595,7 @@
 }
 
 /*
- * Spamfilter (v0.2.69, Kundenbereich, SpamFilterFields::slider): Griffe beschriften sich selbst, „Spam-Ordner ab …“ über
+ * Spamfilter (Kundenbereich, SpamFilterFields::slider): Griffe beschriften sich selbst, „Spam-Ordner ab …“ über
  * dem Regler, „Abweisen ab …“ darunter, damit sie sich nie überdecken; Bereiche farbig (Posteingang grau, Spam-Ordner gelb,
  * abgewiesen rot). Darüber der Orientierungsbalken (.wm-spam-scale, Lage und Farbe je Zone kommen aus den Werten).
  */
@@ -620,7 +616,10 @@
     bottom: auto;
     top: 120%;
 }
-/* Volle Breite: Filament stellt aboveContent in eine Flex-Zeile, ohne eigenen Inhalt in der Breite (früher die Hinweisliste) schrumpfte der Balken auf 0. */
+/*
+ * Volle Breite: Filament stellt aboveContent in eine Flex-Zeile, ohne eigenen Inhalt in der Breite (früher die Hinweisliste)
+ * schrumpfte der Balken auf 0.
+ */
 .wm-spam-scale {
     flex: 1 1 100%;
     width: 100%;

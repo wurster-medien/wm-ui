@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Kalender (Faktura K2, Seite "Kalender" im Admin): Auswahl als Chips über dem Raster, Zeitraster für Tag und Woche, Monatsraster.
+   Kalender (Seite „Kalender“ im Admin): Auswahl als Chips über dem Raster, Zeitraster für Tag und Woche, Monatsraster.
    Das Raster scrollt in sich (.wm-calendar-frame), die Seite nie waagrecht; die Zeitachse bleibt links stehen. Im Zeitraster ist
    eine Zeile eine Viertelstunde (0,75 rem, eine Stunde 3 rem); sichtbar sind N volle Stunden (.wm-calendar-rows-N am Tag,
    .wm-calendar-hours-N an der Zeitachse). Ein Termin ist ein Block im Raster des Tages: Beginn über .wm-calendar-from-N (N =
    Viertelstunden seit der ersten sichtbaren Stunde), Länge über .wm-calendar-span-N, waagrechte Lage und Breite über
    .wm-calendar-x-N und .wm-calendar-w-N (60 Spalten, damit 1 bis 6 Spuren aufgehen). Farbe je Kalender über benannte Töne
-   .wm-calendar-c-blue, -green, -orange, -pink, -red, -yellow, -violet, -teal, -brown, -gray (Simon, 17.11.2026), ohne Wahl grau (.wm-calendar-c-res).
+   .wm-calendar-c-blue, -green, -orange, -pink, -red, -yellow, -violet, -teal, -brown, -gray, ohne Wahl grau (.wm-calendar-c-res).
    ========================================================================== */
 .wm-calendar-layout {
     display: block;
@@ -14,6 +14,7 @@
     max-width: calc(100% + 0.5rem);
     margin-inline: -0.25rem;
     padding-inline: 0.25rem;
+    overflow-x: clip;
     contain: inline-size;
 }
 .wm-calendar-main {
@@ -371,12 +372,12 @@ button.wm-calendar-chip:hover {
     font-size: 0.6875rem;
     color: var(--gray-600);
 }
-@container (min-width: 6rem) {
+@container (width >= 6rem) {
     .wm-calendar-event.is-tall .wm-calendar-event-sub {
         display: block;
     }
 }
-@container (max-width: 5.5rem) {
+@container (width < 5.5rem) {
     .wm-calendar-event .wm-calendar-event-time {
         display: none;
     }
@@ -467,6 +468,9 @@ button.wm-calendar-chip:hover {
     text-decoration: underline;
 }
 .wm-calendar-cell.is-weekend {
+    background: var(--gray-100);
+}
+.wm-calendar-cell.is-weekend.is-muted {
     background: var(--gray-50);
 }
 .wm-calendar-cell.is-muted {
@@ -489,6 +493,9 @@ button.wm-calendar-chip:hover {
     color: var(--primary-300);
 }
 .dark .wm-calendar-cell.is-weekend {
+    background: rgb(255 255 255 / 0.07);
+}
+.dark .wm-calendar-cell.is-weekend.is-muted {
     background: rgb(255 255 255 / 0.03);
 }
 .dark .wm-calendar-cell.is-muted {
@@ -541,10 +548,13 @@ button.wm-calendar-chip:hover {
     border-color: rgb(255 255 255 / 0.1);
     color: var(--gray-300);
 }
-/* Lage der Termine im Zeitraster: Beginn und Länge in Viertelstunden, Spalte und Breite in 60stel, sichtbare Stunden, Spalten je Person */
+/*
+ * Lage der Termine im Zeitraster: Beginn und Länge in Viertelstunden, Spalte und Breite in 60stel, sichtbare Stunden, Spalten je
+ * Person
+ */
 /* erzeugt: kalender-raster */
 
-/* Kalender, Nachtrag (K2c): Sammelblock für viele Spuren, Seite am Handy nicht breiter als der Bildschirm */
+/* Sammelblock für viele Spuren, Seite am Handy nicht breiter als der Bildschirm */
 a.wm-calendar-summary {
     text-decoration: none;
 }
@@ -573,11 +583,8 @@ a.wm-calendar-summary:hover {
 :where(.fi-page:has(.wm-calendar-layout)) :where(div, section, form, header) {
     min-width: 0;
 }
-.wm-calendar-layout {
-    overflow-x: clip;
-}
 
-/* Kalender (K2d): Sammelblock als Liste mit allen Titeln, Feiertage in eigener Optik (Bernstein mit Stern, keine Personenfarbe) */
+/* Sammelblock als Liste mit allen Titeln, Feiertage in eigener Optik (Bernstein mit Stern, keine Personenfarbe) */
 .wm-calendar-summary {
     display: flex;
     flex-direction: column;
@@ -666,7 +673,7 @@ button.wm-calendar-line:hover {
     color: #fde047;
 }
 
-/* Kalender: Rückmeldung, wo ein Klick einen Termin anlegt (Faktura K8, Simon 17.11.2026: „es fehlt ein optisches Feedback“). */
+/* Rückmeldung, wo ein Klick einen Termin anlegt. */
 .wm-calendar-col.is-creatable,
 .wm-calendar-allday-cell.is-creatable,
 .wm-calendar-cell.is-creatable {
@@ -727,8 +734,8 @@ button.wm-calendar-line:hover {
     color: var(--primary-300);
 }
 
-/* Kalender (Faktura K2e, 17.11.2026): Besprechung mehrerer Personen als ein Eintrag mit Punkten aller Beteiligten, weitere Kalender
-   einer Person als kleinerer Unterpunkt, größere Schrift ab 1600 px, Wochenende im Monat deutlicher, keine Lücke über der Auswahl. */
+/* Besprechung mehrerer Personen als ein Eintrag mit Punkten aller Beteiligten, weitere Kalender einer Person als kleinerer
+   Unterpunkt. */
 .wm-calendar-dots-inline {
     display: inline-flex;
     align-items: center;
@@ -752,27 +759,8 @@ button.wm-calendar-line:hover {
     width: 0.5rem;
     height: 0.5rem;
 }
-/* Abstand zur Überschrift kommt einheitlich aus .fi-page-header-main-ctn (unten), keine Krücke mehr. */
-.wm-calendar-cell.is-weekend {
-    background: var(--gray-100);
-}
-.wm-calendar-cell.is-weekend.is-muted {
-    background: var(--gray-50);
-}
-.dark .wm-calendar-cell.is-weekend {
-    background: rgb(255 255 255 / 0.07);
-}
-.dark .wm-calendar-cell.is-weekend.is-muted {
-    background: rgb(255 255 255 / 0.03);
-}
-.wm-calendar-cell.is-weekend.is-today {
-    background: var(--primary-50);
-}
-.dark .wm-calendar-cell.is-weekend.is-today {
-    background: rgb(255 255 255 / 0.08);
-}
-/* Große Bildschirme: nur höhere Monatszellen, Schrift wie sonst (Simon, 17.11.2026: „Text zu groß in Kalender-Badges“). */
-@media (min-width: 1600px) {
+/* Große Bildschirme: nur höhere Monatszellen, die Schrift bleibt (größer war sie in den Einträgen zu groß). */
+@media (width >= 100rem) {
     .wm-calendar-cell {
         min-height: 8rem;
     }
@@ -782,7 +770,7 @@ button.wm-calendar-line:hover {
     font-style: italic;
 }
 
-/* Kalender: Leiste über dem Raster (Zeitraum, Feiertage, Kalenderwahl) und das Menü „Kalender · n“ (Kundenbereich, K2f, Simon 17.11.2026). */
+/* Leiste über dem Raster (Zeitraum, Feiertage, Kalenderwahl) und das Menü „Kalender · n“. */
 .wm-calendar-bar {
     display: flex;
     flex-wrap: wrap;
@@ -899,7 +887,7 @@ button.wm-calendar-line:hover {
 .dark .wm-calendar-menu-item[aria-checked="false"] .wm-calendar-dot {
     background: var(--gray-600);
 }
-@media (max-width: 640px) {
+@media (width < 40rem) {
     .wm-calendar-bar {
         flex-direction: column;
         align-items: stretch;

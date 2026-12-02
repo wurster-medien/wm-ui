@@ -19,5 +19,9 @@
             ]
         }
     },
+    "scripts": {
+        "css": "php bin/css.php",
+        "css:check": "php bin/css.php --check"
+    },
     "minimum-stability": "stable"
 }

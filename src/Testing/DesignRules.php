@@ -79,7 +79,7 @@ final class DesignRules
 
     /**
      * Ratsche gegen neue eigene Stile in Ansichten: Blade-Dateien mit einem style-Element, die nicht in der Erlaubnisliste
-     * stehen (Pfade relativ zu $viewsPath, mit Schrägstrichen); veraltete Einträge melden sich ebenfalls. Erkannt: `style=`, `:style=`, `@style(`. Stile gehören nach resources/dist/wm-ui.css.
+     * stehen (Pfade relativ zu $viewsPath, mit Schrägstrichen); veraltete Einträge melden sich ebenfalls. Erkannt: `style=`, `:style=`, `@style(`. Stile gehören in wm-ui nach resources/css (CLAUDE.md dort).
      *
      * @param  list<string>  $allowlist
      * @return list<string>
@@ -92,7 +92,7 @@ final class DesignRules
             $path = str_replace('\\', '/', $file->getRelativePathname());
 
             if (preg_match('/<style[\s>]/i', $file->getContents()) === 1 && ! in_array($path, $allowlist, true)) {
-                $problems[] = "{$path}: eigenes style-Element, Stil gehört ins Paket (resources/dist/wm-ui.css)";
+                $problems[] = "{$path}: eigenes style-Element, Stil gehört ins Paket wm-ui (resources/css)";
             }
         }
 
@@ -103,8 +103,8 @@ final class DesignRules
 
     /**
      * Ratsche gegen style-Attribute in Ansichten: Blade-Dateien mit `style="` bzw. `:style=`, die nicht in der
-     * Erlaubnisliste stehen (Pfade relativ zu $viewsPath, mit Schrägstrichen). Stile gehören als Klassen nach
-     * resources/dist/wm-ui.css.
+     * Erlaubnisliste stehen (Pfade relativ zu $viewsPath, mit Schrägstrichen). Stile gehören als Klassen
+     * in wm-ui nach resources/css.
      *
      * @param  list<string>  $allowlist
      * @return list<string>
@@ -124,7 +124,7 @@ final class DesignRules
             $found[] = $path;
 
             if (! in_array($path, $allowlist, true)) {
-                $problems[] = "{$path}: eigenes style-Attribut, Stil gehört als Klasse ins Paket (resources/dist/wm-ui.css)";
+                $problems[] = "{$path}: eigenes style-Attribut, Stil gehört als Klasse ins Paket wm-ui (resources/css)";
             }
         }
 

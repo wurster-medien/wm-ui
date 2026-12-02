@@ -14,7 +14,7 @@
 }
 
 /*
- * Die ganze Zeile öffnet dasselbe Ziel wie ihr Titel (Simon, 9.11.2026: „warum nicht ganze Zeile, wie sonst?“): Tabellenzeilen
+ * Die ganze Zeile öffnet dasselbe Ziel wie ihr Titel, wie man es von anderen Anwendungen kennt: Tabellenzeilen
  * und Elemente mit data-wm-row, die ein .wm-row-open enthalten. Den Klick leitet wm-ui.js weiter, Knöpfe und Links behalten
  * ihr Ziel. Ohne Recht ist der Titel nur Text, dann ist auch die Zeile nicht klickbar.
  */
@@ -63,9 +63,9 @@ tr:has(> td .wm-row-open):hover > td,
 }
 
 /*
- * Beträge im Gruppenkopf (v0.2.81, Simon 3.12.2026: Summe netto und brutto, „unter dem Namen sieht es gequetscht aus“): rechts vor den
- * Knöpfen, oben der Hauptbetrag, darunter grau der zweite; die Knöpfe nehmen dann eine feste Breite, damit die Beträge aller Gruppen
- * untereinander stehen. Am Handy ohne Beträge, dort fehlt der Platz neben dem Namen.
+ * Beträge im Gruppenkopf (Summe netto und brutto; unter dem Namen wäre es zu gedrängt): rechts vor den Knöpfen, oben der
+ * Hauptbetrag, darunter grau der zweite; die Knöpfe nehmen dann eine feste Breite, damit die Beträge aller Gruppen untereinander
+ * stehen. Am Handy ohne Beträge, dort fehlt der Platz neben dem Namen.
  */
 .wm-group-amounts {
     display: none;
@@ -100,20 +100,20 @@ tr:has(> td .wm-row-open):hover > td,
     gap: 0.5rem;
 }
 
-@media (min-width: 48rem) {
+@media (width >= 48rem) {
     .wm-group-amounts {
         display: block;
     }
 }
 
-@media (min-width: 64rem) {
+@media (width >= 64rem) {
     .wm-group-actions:has(.wm-group-amounts) .wm-group-buttons {
         min-width: 21rem;
     }
 }
 
 /*
- * Summe unter einer gruppierten Tabelle (v0.2.82, Simon 3.12.2026: Gesamtsumme der Posten): Fußzeile im Aufbau des Gruppenkopfs,
+ * Summe unter einer gruppierten Tabelle (Gesamtsumme der Posten): Fußzeile im Aufbau des Gruppenkopfs,
  * abgesetzt durch Linie und Grund, Überschrift kräftiger; die Beträge stehen bündig unter denen der Gruppen, auch am Handy.
  */
 tr:has(> .wm-table-total-cell) > td {
@@ -126,7 +126,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
     background-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
 }
 
-/* v0.2.83 (Simon 3.12.2026: „Gesamt geht unter“): die Gruppenköpfe haben selbst grauen Grund, darum kräftiger abgesetzt. */
+/* Die Gruppenköpfe haben selbst grauen Grund, darum ist die Summe kräftiger abgesetzt. */
 .wm-table-total-cell {
     padding-inline: 0.75rem 1.5rem;
 }
@@ -154,10 +154,19 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
 }
 
 /*
+ * Spalten springen nicht beim Aufklappen einer Gruppe: Zugeklappte Gruppen zählen für die Breiten nicht mit. Tabellen mit
+ * ->extraAttributes(['class' => 'wm-ta-steady-columns']) geben allen Spalten außer der ersten eine feste Breite (->width()), hier
+ * bekommt die Spalte der Aktionen ihre, so nimmt die erste Spalte immer den Rest.
+ */
+.wm-ta-steady-columns .fi-ta-actions-header-cell {
+    width: 9.5rem;
+}
+
+/*
  * Werkzeugleiste der Tabellen: Suche und Spaltenauswahl bleiben oben rechts, Sammelaktionen, „Gruppieren nach“ und
  * Filter (ToolbarFilters) stehen links und brechen bei Platzmangel um. Mit Kopfzeile höchstens zwei Zeilen.
  */
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .fi-ta-ctn .fi-ta-header-toolbar {
         flex-wrap: nowrap;
         align-items: flex-start;
@@ -210,13 +219,13 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
     order: 2;
 }
 
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .wm-filters-toggle {
         display: none;
     }
 }
 
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .fi-ta-ctn .fi-ta-header-toolbar > :nth-child(2) {
         flex: 1 1 100%;
     }
@@ -288,7 +297,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
     overflow-x: auto;
 }
 
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .wm-ta-heading-tabs .fi-tabs {
         flex-wrap: wrap;
         overflow-x: visible;
@@ -340,7 +349,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
 }
 
 /* Am Handy steht die Suche in voller Breite unter der Überschrift, die Aktionen darunter. */
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .fi-ta-header-ctn:has(> .fi-ta-header) > .fi-ta-header-toolbar > :nth-child(2) {
         flex: 1 1 100%;
         margin-inline-start: 0;
@@ -356,7 +365,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
     }
 }
 
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .fi-ta-header-ctn:has(> .fi-ta-header) {
         padding-inline: 1.5rem;
     }
@@ -372,7 +381,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
  * Am Handy stehen „Filter“ und Suche in einer Zeile, die Zahl der Einträge daneben, wenn sie passt, sonst darunter. Dafür
  * zählen Knopf, Zahl und Klappe direkt zur Leiste, die Klappe steht zuletzt in voller Breite.
  */
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .fi-ta-ctn .fi-ta-header-toolbar:has(.wm-filters) {
         gap: 0.5rem 0.75rem;
     }
@@ -426,9 +435,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
 /* Wo die Karten schmal sind (kurz nach dem Sprung auf 2, 3 bzw. 4 Spalten, MediaGallery), Buttons ohne Icon.
      Keine Container-Query: Mit container-type an einem Vorfahren setzt Filaments Dropdown (Floating UI) das Menü
      an die falsche Stelle. */
-@media (min-width: 1024px) and (max-width: 1079px),
-    (min-width: 1280px) and (max-width: 1399px),
-    (min-width: 1536px) and (max-width: 1759px) {
+@media (64rem <= width < 67.5rem), (80rem <= width < 87.5rem), (96rem <= width < 110rem) {
     .fi-ta-content-grid .fi-ta-actions .fi-btn > .fi-icon {
         display: none;
     }
@@ -442,7 +449,7 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
  * Tabellen mit ->stackedOnMobile(): am Handy je Zeile eine Karte, Beschriftung links neben dem Wert statt darüber, leere
  * Werte fallen weg. Zellen mit Ui::PLAIN_CELL stehen ohne Beschriftung (Titel einer Karte).
  */
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .fi-ta-table-stacked-on-mobile > tbody > tr {
         padding-block: 0.75rem;
     }
@@ -494,13 +501,13 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
  * RowClick::opensOnPhone: Am Handy liegt die Aktion unsichtbar über der ganzen Karte, Knöpfe, Häkchen und Links darüber.
  * Beschreibungen stehen dann nur im Fenster, am Rechner gibt es den Knopf nicht.
  */
-@media (min-width: 640px) {
+@media (width >= 40rem) {
     .wm-row-phone-open {
         display: none;
     }
 }
 
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .wm-row-not-on-phone {
         display: none;
     }
@@ -552,14 +559,11 @@ thead.wm-sticky-box-head {
 
 .dark thead:is(.wm-sticky-page, .wm-sticky-box-head) {
     background-color: var(--wm-thead-bg, var(--gray-900));
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.1);
 }
 
 thead.wm-sticky-box-head {
     top: 0;
-}
-
-.dark thead:is(.wm-sticky-page, .wm-sticky-box-head) {
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.1);
 }
 
 .dark .fi-ta-table > thead:is(.wm-sticky-page, .wm-sticky-box-head) > tr {

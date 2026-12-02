@@ -1,5 +1,5 @@
 /*
- * Kennzahlen-Kacheln (wm-stat, Kundenübersicht in Admin und Portal), aus dem Pilot der Faktura übernommen.
+ * Kennzahlen-Kacheln (wm-stat, Kundenübersicht in Admin und Portal).
  */
 .wm-stats {
     display: grid;
@@ -47,11 +47,11 @@ a.wm-stat:hover {
 }
 
 /*
- * Vorgangsleiste (wm-steps, Faktura Modul 22 „Geführter Vorgang“, Simon 17.11.2026: „möglichst intuitiv“): Stufen mit Punkt und Linie,
- * Stand als Klasse am <li> (is-done, is-here, is-attention, is-next, is-open, is-skipped, is-restricted), Zeichen und Wort im Text,
- * Farbe nie allein. Am Rechner nebeneinander, am Handy untereinander mit senkrechter Linie. Die Linie ragt in die Spalte der nächsten
- * Stufe und liegt deshalb mit z-index über deren Hover-Fläche (sonst verschwand beim Hover die halbe Linie); der nächste Punkt deckt ihr
- * Ende ab. Die aktuelle Stufe ohne Ring um den Punkt (Simon, 18.11.2026): gefüllter Punkt mit Zahl und fetter Name.
+ * Vorgangsleiste (wm-steps, geführter Vorgang, soll ohne Erklärung verständlich sein): Stufen mit Punkt und Linie, Stand als
+ * Klasse am <li> (is-done, is-here, is-attention, is-next, is-open, is-skipped, is-restricted), Zeichen und Wort im Text, Farbe
+ * nie allein. Am Rechner nebeneinander, am Handy untereinander mit senkrechter Linie. Die Linie ragt in die Spalte der nächsten
+ * Stufe und liegt deshalb mit z-index über deren Hover-Fläche (sonst verschwand beim Hover die halbe Linie); der nächste Punkt
+ * deckt ihr Ende ab. Die aktuelle Stufe ohne Ring um den Punkt: gefüllter Punkt mit Zahl und fetter Name.
  */
 .wm-steps-list {
     display: grid;
@@ -208,7 +208,7 @@ a.wm-step-box:focus-visible {
 .wm-step-more {
     margin-top: -0.125rem;
 }
-@media (max-width: 639px) {
+@media (width < 40rem) {
     .wm-steps-list {
         grid-auto-flow: row;
         gap: 0;
@@ -258,8 +258,9 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Möglichkeiten zum Weitermachen (wm-choices, Kasten „Weiter“, Faktura Modul 22): große Karten zum Anklicken mit Symbol, Titel und einem Satz.
- * Genau eine mit is-main (Hauptweg, gefüllt), gesperrte mit is-locked (grau, Grund im Text, Ausweg als kleiner Knopf darunter).
+ * Möglichkeiten zum Weitermachen (wm-choices, Kasten „Weiter“ im geführten Vorgang): große Karten zum Anklicken mit Symbol, Titel
+ * und einem Satz. Genau eine mit is-main (Hauptweg, gefüllt), gesperrte mit is-locked (grau, Grund im Text, Ausweg als kleiner
+ * Knopf darunter).
  */
 .wm-choices {
     display: grid;
@@ -370,7 +371,7 @@ a.wm-step-box:focus-visible {
 }
 
 /* ==========================================================================
-   Listen in Kästen (Faktura C1, C2, A2): Budget, Fremdleistungen und verknüpfte Angebote teilen sich dieses Muster.
+   Listen in Kästen: Budget, Fremdleistungen und verknüpfte Angebote teilen sich dieses Muster.
    Zeilen mit Trennlinie (.wm-list-item, mit .is-stacked untereinander statt nebeneinander), Hauptspalte, Kopfzeile,
    Text, gedämpfte Zeile, Fehlerzeile, Knopfreihe und Summenzeile.
    ========================================================================== */
@@ -456,7 +457,7 @@ a.wm-step-box:focus-visible {
 }
 
 /* ==========================================================================
-   Budget am Projekt (Faktura C1, Kasten "Budget" im Admin: ProjectBudgetBox)
+   Budget am Projekt (Kasten „Budget“ im Admin: ProjectBudgetBox)
    ========================================================================== */
 .wm-budget-meter {
     flex: 2 1 16rem;
@@ -537,7 +538,7 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Summen und Kalkulation im Angebots-Editor (Faktura A2, Kundenbereich): Blöcke mit Überschrift, Zeilen mit Bezeichnung links
+ * Summen und Kalkulation im Angebots-Editor (Kundenbereich): Blöcke mit Überschrift, Zeilen mit Bezeichnung links
  * und Betrag rechts, gedämpfte Zeilen für die Umsatzsteuer, Warnung, Hinweis.
  */
 .wm-totals {
@@ -581,7 +582,7 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Gegliederter Summen-Kasten (Angebot, Vorlage, Rechnung; Simon 17.11.2026: "unstrukturiert und unübersichtlich"): Blöcke durch
+ * Gegliederter Summen-Kasten (Angebot, Vorlage, Rechnung), damit die Zahlen auf einen Blick erfassbar sind: Blöcke durch
  * Linien getrennt, Überschriften als kleine Kennzeile, die Hauptzahl größer, Summenzeile mit Linie darüber, Interna als getönter
  * Kasten, der Speicherstand als Fußzeile. Nur mit .is-divided, die übrigen .wm-totals bleiben wie sie sind.
  */
@@ -593,6 +594,9 @@ a.wm-step-box:focus-visible {
     border-top: 1px solid var(--gray-200);
 }
 .wm-totals-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
     margin-bottom: 0.125rem;
     font-size: 0.75rem;
     font-weight: 600;
@@ -643,7 +647,7 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Mitlaufende Spalte neben dem Inhalt (Summen im Angebots-, Vorlagen- und Rechnungs-Editor, Simon 17.11.2026): Die Spalte bleibt
+ * Mitlaufende Spalte neben dem Inhalt (Summen im Angebots-, Vorlagen- und Rechnungs-Editor): Die Spalte bleibt
  * beim Scrollen unter der Kopfzeile stehen (--wm-thead-top setzt wm-ui.js). Ist sie höher als das Fenster, scrollt sie in sich.
  * Untereinander (schmale Fenster) wirkt sie nicht, weil die Spalte dann nur so hoch wie ihr Inhalt ist.
  */
@@ -660,7 +664,7 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * PDF neben den Feldern (Eingangsrechnung, 20.11.2026): füllt die Fensterhöhe unter der Kopfzeile, mindestens 30rem.
+ * PDF neben den Feldern (Eingangsrechnung): füllt die Fensterhöhe unter der Kopfzeile, mindestens 30rem.
  */
 .wm-pdf-frame {
     display: block;
@@ -668,17 +672,12 @@ a.wm-step-box:focus-visible {
 }
 
 /*
- * Farben und Symbole im gegliederten Summen-Kasten (Simon, 17.11.2026: "mehr mit Farben, evtl. Icons, damit man es noch schneller
- * erfassen kann"): Jeder Block hat einen Ton (.is-tone-primary einmalig, -info laufend, -gray Zwischensummen und erstes Jahr,
- * -warning Kalkulation), der Symbol der Kennzeile und die Hauptzahl färbt. Die Kalkulation zeigt einen Balken aus Arbeitskosten,
- * Fremdkosten und Deckungsbeitrag (Breite über --w), Punkte an den Zeilen als Legende und den Deckungsbeitrag als Pille in der
- * Ampelfarbe (.is-margin-success|warning|danger|gray am Kasten).
+ * Farben und Symbole im gegliederten Summen-Kasten, damit man ihn schneller erfasst: Jeder Block hat einen Ton (.is-tone-primary
+ * einmalig, -info laufend, -gray Zwischensummen und erstes Jahr, -warning Kalkulation), der Symbol der Kennzeile und die
+ * Hauptzahl färbt. Die Kalkulation zeigt einen Balken aus Arbeitskosten, Fremdkosten und Deckungsbeitrag (Breite über --w),
+ * Punkte an den Zeilen als Legende und den Deckungsbeitrag als Pille in der Ampelfarbe (.is-margin-success|warning|danger|gray am
+ * Kasten).
  */
-.wm-totals-label {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-}
 .wm-totals-label > .fi-icon {
     width: 1rem;
     height: 1rem;
@@ -746,7 +745,7 @@ a.wm-step-box:focus-visible {
 .wm-totals-bar > span {
     width: var(--w, 0);
 }
-/* Anteilsbalken <x-share-bar> (v0.2.56): SVG mit den Breiten als Attribute, Farben über fill der Klasse je Abschnitt. */
+/* Anteilsbalken <x-share-bar>: SVG mit den Breiten als Attribute, Farben über fill der Klasse je Abschnitt. */
 .wm-share-bar {
     display: block;
     width: 100%;
@@ -817,9 +816,9 @@ svg.wm-totals-bar {
 }
 
 /*
- * Zusammenfassung vor einem verbindlichen Schritt (v0.2.78, Rechnung ausstellen, Simon 1.12.2026: „erschlägt einen, keine
- * Struktur, alles gleich monoton“): oben ein getönter Kasten mit dem Wichtigsten (wer links, Betrag groß rechts), darunter
- * Kacheln mit Kennzeile (.wm-totals-label samt Ton), Wert und grauer Unterzeile, nebeneinander, solange Platz ist.
+ * Zusammenfassung vor einem verbindlichen Schritt (z. B. Rechnung ausstellen), gegliedert statt einer gleichförmigen Liste: oben
+ * ein getönter Kasten mit dem Wichtigsten (wer links, Betrag groß rechts), darunter Kacheln mit Kennzeile (.wm-totals-label samt
+ * Ton), Wert und grauer Unterzeile, nebeneinander, solange Platz ist.
  */
 .wm-recap {
     display: flex;
@@ -883,7 +882,7 @@ svg.wm-totals-bar {
     border-color: var(--danger-300);
     background: var(--danger-50);
 }
-/* Kopf einer Ansicht (v0.2.79, Rechnung im Admin): Stand als Abzeichen über dem Namen, Kacheln in der Seitenspalte zu zweit. */
+/* Kopf einer Ansicht (z. B. Rechnung im Admin): Stand als Abzeichen über dem Namen, Kacheln in der Seitenspalte zu zweit. */
 .wm-recap-hero .fi-badge {
     align-self: flex-start;
 }
@@ -913,7 +912,7 @@ svg.wm-totals-bar {
     background: rgb(239 68 68 / 0.08);
 }
 
-/* Blättern durch Zeiträume (<x-period-nav>) und Umschalter für Ansichten (<x-view-toggle>), aus dem Social Hub übernommen (v0.2.42). */
+/* Blättern durch Zeiträume (<x-period-nav>) und Umschalter für Ansichten (<x-view-toggle>). */
 .wm-period-nav {
     display: flex;
     flex-wrap: wrap;
@@ -1002,10 +1001,9 @@ svg.wm-totals-bar {
 }
 
 /*
- * Ansicht eines Datensatzes mit Seitenspalte (Auftrag und Angebot im Admin, Simon 18.11.2026, Entwurf B): links der Inhalt
+ * Ansicht eines Datensatzes mit Seitenspalte (Auftrag und Angebot im Admin): links der Inhalt
  * (.wm-detail-main, z. B. Positionen), rechts die Angaben (.wm-detail-aside, läuft mit .wm-sticky-aside beim Scrollen mit). Unter
- * 80rem untereinander, die Angaben dann zuerst. Seitenspalte ein Drittel wie in den Editoren (v0.2.79, Simon 1.12.2026: „die
- * Seitenleiste ist schmäler als beim Bearbeiten“, vorher fest 22rem).
+ * 80rem untereinander, die Angaben dann zuerst. Seitenspalte ein Drittel, so breit wie in den Editoren.
  */
 .wm-detail {
     display: grid;
@@ -1024,7 +1022,7 @@ svg.wm-totals-bar {
 .wm-detail-aside {
     order: -1;
 }
-@media (min-width: 80rem) {
+@media (width >= 80rem) {
     .wm-detail {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
@@ -1033,7 +1031,7 @@ svg.wm-totals-bar {
     }
 }
 /* Untereinander läuft die Spalte nicht mit (sie steht dann oben und würde den Inhalt beim Scrollen verdecken). */
-@media (max-width: 79.99rem) {
+@media (width < 80rem) {
     .wm-detail-aside.wm-sticky-aside {
         position: static;
         max-height: none;
@@ -1178,16 +1176,16 @@ svg.wm-totals-bar {
 .dark .wm-lines :is(.is-pos, tr.is-sub td, tr.is-note td, .wm-lines-note) {
     color: var(--gray-400);
 }
-@media (max-width: 640px) {
+@media (width < 40rem) {
     .wm-lines .is-wide {
         display: none;
     }
 }
 
 /*
- * .wm-lines als Auswertung (v0.2.61, Simon 20.11.2026: „die Seiten sehen nicht schön aus“): breite Tabellen scrollen waagerecht in
- * .wm-lines-scroll, .is-fluid lässt Betragsspalten so breit wie ihr Inhalt (viele Spalten), die Summenzeile steht im tfoot, Knöpfe je
- * Zeile rechts in .is-actions, Minusbeträge rot (.is-negative), Balken mit Mindestbreite.
+ * .wm-lines als Auswertung: breite Tabellen scrollen waagerecht in .wm-lines-scroll, .is-fluid lässt Betragsspalten so breit wie
+ * ihr Inhalt (viele Spalten), die Summenzeile steht im tfoot, Knöpfe je Zeile rechts in .is-actions, Minusbeträge rot
+ * (.is-negative), Balken mit Mindestbreite.
  */
 .wm-lines-scroll {
     max-width: 100%;
@@ -1283,7 +1281,7 @@ svg.wm-totals-bar {
 
 /*
  * Balken unten in der Mitte, wenn der Server gerade aktualisiert wird oder ein Fehler keine Filament-Meldung zeigen kann
- * (wm-ui.js, Simon 25.11.2026: statt der Wartungsseite über der offenen Seite). Dunkel in beiden Designs wie ein Toast,
+ * (wm-ui.js, statt der Wartungsseite über der offenen Seite). Dunkel in beiden Designs wie ein Toast,
  * am Handy über die ganze Breite.
  */
 .wm-server-banner {
@@ -1357,7 +1355,7 @@ svg.wm-totals-bar {
         animation-duration: 2.4s;
     }
 }
-@media (max-width: 40rem) {
+@media (width < 40rem) {
     .wm-server-banner {
         left: 1rem;
         right: 1rem;
@@ -1368,7 +1366,7 @@ svg.wm-totals-bar {
 }
 
 /*
- * Notizen des Teams mit „@“-Erwähnung (Simon, 25.11.2026; Kundenbereich: Kasten „Notizen“ am Projekt): Feld oben, darunter
+ * Notizen des Teams mit „@“-Erwähnung (Kundenbereich: Kasten „Notizen“ am Projekt): Feld oben, darunter
  * die Notizen mit Person und Zeit, Erwähnungen hervorgehoben (.wm-mention, auch anderswo im Text nutzbar). Das Menü beim
  * Tippen von „@“ nimmt die Stile der Auswahlfelder (.wm-select-panel).
  */
@@ -1394,13 +1392,14 @@ svg.wm-totals-bar {
     display: flex;
     flex-direction: column;
 }
-.wm-note {
+/* Eine Notiz im Verlauf; .wm-note allein ist die graue Erklärung unter einem Block (oben). */
+.wm-notes-list > .wm-note {
     padding: 0.625rem 0;
     border-top: 1px solid rgb(3 7 18 / 0.06);
     font-size: 0.875rem;
     line-height: 1.25rem;
 }
-.dark .wm-note {
+.dark .wm-notes-list > .wm-note {
     border-top-color: rgb(255 255 255 / 0.08);
 }
 .wm-note-head {

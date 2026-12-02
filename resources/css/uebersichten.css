@@ -1,10 +1,9 @@
 /*
- * „Mein Tag“ und Übersicht der Agentur im Kundenbereich (v0.2.60, Simon 20.11.2026; „Mein Tag“ seit v0.2.67 nach Entwurf B3,
- * Simon 25.11.2026: drei gleich hohe Spalten statt Kacheln): Kacheln mit Symbol (.wm-day-stat, Übersicht der Agentur),
- * Karten mit Zeilen (.wm-day-card, -deal), Abzeichen (.wm-day-chip), Termine als Zeile (.wm-day-agenda), Spalten
- * (.wm-day-lane), Projekte als Liste mit Schritten (.wm-day-plist), Personen (.wm-day-people). Töne über data-tone
- * (danger, warning, primary, info, success, gray). Das Raster
- * richtet sich nach der Breite des Inhalts (Container-Query am Widget, darin gibt es keine Filament-Menüs).
+ * „Mein Tag“ und Übersicht der Agentur im Kundenbereich („Mein Tag“ in drei gleich hohen Spalten): Kacheln mit Symbol
+ * (.wm-day-stat, Übersicht der Agentur), Karten mit Zeilen (.wm-day-card, -deal), Abzeichen (.wm-day-chip), Termine als Zeile
+ * (.wm-day-agenda), Spalten (.wm-day-lane), Projekte als Liste mit Schritten (.wm-day-plist), Personen (.wm-day-people). Töne
+ * über data-tone (danger, warning, primary, info, success, gray). Das Raster richtet sich nach der Breite des Inhalts
+ * (Container-Query am Widget, darin gibt es keine Filament-Menüs).
  */
 .wm-day {
     container: wm-day / inline-size;
@@ -387,7 +386,9 @@
     margin-left: auto;
 }
 
-/* Balken aus Abschnitten: <svg class="wm-day-bar" viewBox="0 0 100 6" preserveAspectRatio="none"> mit <rect x width> in Prozent. */
+/*
+ * Balken aus Abschnitten: <svg class="wm-day-bar" viewBox="0 0 100 6" preserveAspectRatio="none"> mit <rect x width> in Prozent.
+ */
 .wm-day-bar {
     display: block;
     width: 100%;
@@ -441,7 +442,7 @@
     color: var(--wm-day-muted);
 }
 
-/* „Mein Tag“ (v0.2.67): Termine als Zeile, drei Spalten gleich hoch in einer Zeile, Zeilen mit Kreis zum Abhaken bzw. Symbol. */
+/* „Mein Tag“: Termine als Zeile, drei Spalten gleich hoch in einer Zeile, Zeilen mit Kreis zum Abhaken bzw. Symbol. */
 .wm-day-agenda {
     display: flex;
     flex-wrap: wrap;
@@ -613,7 +614,10 @@
     background: transparent;
 }
 
-/* Projekte als Liste: Gruppen „Wir sind dran“ und „Beim Kunden“, Art als Punkt, Schritte als <svg class="wm-day-steps"> mit <rect data-state>. */
+/*
+ * Projekte als Liste: Gruppen „Wir sind dran“ und „Beim Kunden“, Art als Punkt, Schritte als <svg class="wm-day-steps"> mit <rect
+ * data-state>.
+ */
 .wm-day-plist {
     margin-bottom: 1rem;
 }
@@ -813,10 +817,10 @@
 }
 
 /*
- * Stammdaten der Kundenansicht (v0.2.73, Simon 26.11.2026, Entwurf 28 A): Visitenkarte (.wm-master-card) mit Avatar, Name,
+ * Stammdaten der Kundenansicht: Visitenkarte (.wm-master-card) mit Avatar, Name,
  * Abzeichen und Kontakt als Zeile mit Symbolen, darunter Kacheln (.wm-master-tile) mit Symbol, Titel und „Ändern“ im Kopf,
  * einer großen Zeile (.wm-master-big, Punkt als <i data-tone>) und Angaben als .wm-desk-line. Steht in .wm-day.
- * Abstände (v0.2.74, Simon 26.11.2026: „abstände zwischen bereichen einheitlich“): zwischen Karte, Kacheln und weiteren Kästen
+ * Abstände einheitlich: zwischen Karte, Kacheln und weiteren Kästen
  * 1,5 rem wie Filament zwischen Kästen eines Schemas (darunter die Ansprechpartner), ohne Rand außen.
  */
 .wm-master {
@@ -994,7 +998,7 @@
 .wm-master-tile a.wm-desk-line:hover {
     background: var(--wm-day-soft);
 }
-@container wm-day (max-width: 36rem) {
+@container wm-day (width < 36rem) {
     .wm-master-card {
         flex-direction: column;
         gap: 0.75rem;
@@ -1002,14 +1006,14 @@
     }
 }
 
-@container wm-day (max-width: 74rem) {
+@container wm-day (width < 74rem) {
     .wm-day-side {
         grid-column: 1 / -1;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
     }
 }
-@container wm-day (max-width: 46rem) {
+@container wm-day (width < 46rem) {
     .wm-day-side {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1044,7 +1048,7 @@
         white-space: normal;
     }
 }
-@container wm-day (max-width: 56rem) {
+@container wm-day (width < 56rem) {
     .wm-desk-grid {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1055,7 +1059,7 @@
 }
 
 /*
- * Teamkalender (v0.2.69, Kundenbereich, Widget TeamCalendar): ohne Legende lesbar. Abwesend gefüllt, halber Tag halb
+ * Teamkalender (Kundenbereich, Widget TeamCalendar): ohne Legende lesbar. Abwesend gefüllt, halber Tag halb
  * gefüllt, beantragt gestrichelt; Wochenende und Feiertag als graue Spalte, der Kopf eines Feiertags gelb wie im Kalender.
  */
 .fi-ta-cell.wm-team-cal-free,
@@ -1098,7 +1102,7 @@
 .dark .wm-team-cal-mark:not(.is-half):not(.is-requested) {
     background: var(--primary-400);
 }
-/* Wochenende und Feiertag: dieselbe Abwesenheit blass, der Tag zählt nicht (Simon, 25.11.2026). */
+/* Wochenende und Feiertag: dieselbe Abwesenheit blass, der Tag zählt nicht. */
 .wm-team-cal-free .wm-team-cal-mark {
     opacity: 0.35;
 }

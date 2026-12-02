@@ -79,6 +79,12 @@ function generated(): array
     return ['kalender-raster' => $calendar, 'ressourcen-raster' => $resources];
 }
 
+/** Datei lesen, Zeilenenden wie im Repo (Git macht unter Windows sonst CRLF daraus). */
+function read(string $path): string
+{
+    return str_replace("\r\n", "\n", (string) file_get_contents($path));
+}
+
 function build(): string
 {
     $generated = generated();
@@ -93,7 +99,7 @@ function build(): string
         CSS;
 
     foreach (SOURCES as $name) {
-        $css = (string) file_get_contents(SOURCE_DIR."/{$name}.css");
+        $css = read(SOURCE_DIR."/{$name}.css");
         $css = preg_replace_callback(
             '~/\* erzeugt: ([a-z-]+) \*/~',
             fn (array $m): string => isset($generated[$m[1]])
@@ -119,6 +125,38 @@ function code(string $css): string
     );
 }
 
+/**
+ * Breakpoints in rem und in Bereichsschreibweise: „width >= X“ ab X, „width < X“ darunter, ohne Krücken wie 79.99rem.
+ *
+ * @return list<string>
+ */
+function checkQuery(string $at, string $kind, string $condition): array
+{
+    $problems = [];
+    if (preg_match('/\b(min|max)-(width|height)\s*:/', $condition)) {
+        $problems[] = "{$at}: Bereichsschreibweise statt min-/max-width, z. B. (width >= 40rem) oder (width < 40rem)";
+    }
+    if (preg_match('/\d(px|em)\b/', $condition)) {
+        $problems[] = "{$at}: Breakpoints in rem";
+    }
+    if (preg_match('/\d\.9+rem/', $condition)) {
+        $problems[] = "{$at}: keine Krücke mit .99, „width < X“ schließt X schon aus";
+    }
+    if (preg_match('/width\s*<=|>\s*width/', $condition)) {
+        $problems[] = "{$at}: darunter heißt „width < X“, nicht „<=“";
+    }
+    if ($kind === 'media') {
+        preg_match_all('/([\d.]+rem)/', $condition, $values);
+        foreach ($values[1] as $value) {
+            if (! in_array($value, [...BREAKPOINTS, ...ALLOWED_EXTRA], true)) {
+                $problems[] = "{$at}: Breakpoint {$value} ist keine der Stufen (".implode(', ', BREAKPOINTS).'), sonst in bin/css.php mit Grund eintragen';
+            }
+        }
+    }
+
+    return $problems;
+}
+
 /** @return list<string> */
 function check(string $name, string $css): array
 {
@@ -135,26 +173,6 @@ function check(string $name, string $css): array
             $problems[] = "{$at}: eine Deklaration je Zeile, „{“ am Zeilenende";
         }
 
-        if (preg_match('/^@(media|container)\b(.*)$/', $trimmed, $m)) {
-            $condition = $m[2];
-            if (preg_match('/\b(min|max)-(width|height)\s*:/', $condition)) {
-                $problems[] = "{$at}: Bereichsschreibweise statt min-/max-width, z. B. (width >= 40rem) oder (width < 40rem)";
-            }
-            if (preg_match('/\d(px|em)\b/', $condition)) {
-                $problems[] = "{$at}: Breakpoints in rem";
-            }
-            if (preg_match('/\d\.9+rem/', $condition)) {
-                $problems[] = "{$at}: keine Krücke mit .99, „width < X“ schließt X schon aus";
-            }
-            if ($m[1] === 'media') {
-                preg_match_all('/([\d.]+rem)/', $condition, $values);
-                foreach ($values[1] as $value) {
-                    if (! in_array($value, [...BREAKPOINTS, ...ALLOWED_EXTRA], true)) {
-                        $problems[] = "{$at}: Breakpoint {$value} ist keine der Stufen (".implode(', ', BREAKPOINTS).'), sonst in bin/css.php mit Grund eintragen';
-                    }
-                }
-            }
-        }
     }
 
     /** Kommentare erklären das Warum; wer es wann wollte und die Version stehen im Commit. */
@@ -175,6 +193,10 @@ function check(string $name, string $css): array
         $char = $code[$i];
         if ($char === '{') {
             $prelude = trim(preg_replace('/\s+/', ' ', $buffer));
+            if (preg_match('/^@(media|container)\b(.*)$/', $prelude, $m)) {
+                $at = "{$name}.css:".(substr_count(substr($code, 0, $i), "\n") + 1);
+                array_push($problems, ...checkQuery($at, $m[1], $m[2]));
+            }
             $inKeyframes = array_filter($stack, fn (string $s): bool => str_starts_with($s, '@keyframes'));
             if (! str_starts_with($prelude, '@') && $inKeyframes === []) {
                 $key = implode(' | ', array_filter($stack, fn (string $s): bool => str_starts_with($s, '@')))." | {$prelude}";
@@ -213,13 +235,13 @@ foreach (array_diff(SOURCES, $present) as $missing) {
 
 if ($problems === []) {
     foreach (SOURCES as $name) {
-        array_push($problems, ...check($name, (string) file_get_contents(SOURCE_DIR."/{$name}.css")));
+        array_push($problems, ...check($name, read(SOURCE_DIR."/{$name}.css")));
     }
 
     /** Selektoren über Dateien hinweg: dieselbe Regel gehört in eine Datei. */
     $owners = [];
     foreach (SOURCES as $name) {
-        $code = code((string) file_get_contents(SOURCE_DIR."/{$name}.css"));
+        $code = code(read(SOURCE_DIR."/{$name}.css"));
         preg_match_all('/^([^@\s{}][^{};]*)\{\s*$/m', $code, $m);
         foreach (array_unique(array_map(fn (string $s): string => trim(preg_replace('/\s+/', ' ', $s)), $m[1])) as $selector) {
             if (preg_match('/^(from|to|\d+%)$/', $selector)) {
@@ -234,33 +256,24 @@ if ($problems === []) {
 }
 
 if (array_diff(SOURCES, $present) !== []) {
-    fwrite(STDERR, implode("
-", $problems)."
-");
+    fwrite(STDERR, implode("\n", $problems)."\n");
     exit(1);
 }
 
 $built = build();
 
 if ($checkOnly) {
-    if (! is_file(TARGET) || file_get_contents(TARGET) !== $built) {
+    if (! is_file(TARGET) || read(TARGET) !== $built) {
         $problems[] = 'resources/dist/wm-ui.css ist nicht aktuell: php bin/css.php ausführen und mit committen';
     }
 } else {
     file_put_contents(TARGET, $built);
-    echo 'resources/dist/wm-ui.css gebaut ('.substr_count($built, "
-")." Zeilen).
-";
+    echo 'resources/dist/wm-ui.css gebaut ('.substr_count($built, "\n")." Zeilen).\n";
 }
 
 if ($problems !== []) {
-    fwrite(STDERR, implode("
-", $problems)."
-
-".count($problems)." Probleme, Regeln in CLAUDE.md („CSS“).
-");
+    fwrite(STDERR, implode("\n", $problems)."\n\n".count($problems)." Probleme, Regeln in CLAUDE.md („CSS“).\n");
     exit(1);
 }
 
-echo "CSS in Ordnung.
-";
+echo "CSS in Ordnung.\n";
