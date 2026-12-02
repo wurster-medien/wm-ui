@@ -136,6 +136,32 @@ tr:has(> td .wm-row-open):hover > td,
 }
 
 /*
+ * Summe unter einer gruppierten Tabelle (v0.2.82, Simon 3.12.2026: Gesamtsumme der Posten): Fußzeile im Aufbau des Gruppenkopfs,
+ * abgesetzt durch Linie und Grund, Überschrift kräftiger; die Beträge stehen bündig unter denen der Gruppen, auch am Handy.
+ */
+tr:has(> .wm-table-total-cell) > td {
+    border-top: 1px solid var(--gray-200);
+    background-color: var(--gray-50);
+}
+
+tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
+    border-top-color: color-mix(in oklab, var(--color-white, #fff) 10%, transparent);
+    background-color: color-mix(in oklab, var(--color-white, #fff) 5%, transparent);
+}
+
+.wm-table-total-cell {
+    padding-inline: 0.75rem 1.5rem;
+}
+
+.wm-table-total .fi-ta-group-heading {
+    font-weight: 600;
+}
+
+.wm-table-total .wm-group-amounts {
+    display: block;
+}
+
+/*
  * Werkzeugleiste der Tabellen: Suche und Spaltenauswahl bleiben oben rechts, Sammelaktionen, „Gruppieren nach“ und
  * Filter (ToolbarFilters) stehen links und brechen bei Platzmangel um. Mit Kopfzeile höchstens zwei Zeilen.
  */
