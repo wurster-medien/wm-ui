@@ -177,6 +177,15 @@ tr:has(> .wm-table-total-cell) > td:where(.dark, .dark *) {
 }
 
 /*
+ * Spalten springen nicht (v0.2.84, Simon 3.12.2026: „die Spaltenbreite springt beim Aufklappen“): Zugeklappte Gruppen zählen für die
+ * Breiten nicht mit. Tabellen mit ->extraAttributes(['class' => 'wm-ta-steady-columns']) geben allen Spalten außer der ersten eine
+ * feste Breite (->width()), hier bekommt die Spalte der Aktionen ihre, so nimmt die erste Spalte immer den Rest.
+ */
+.wm-ta-steady-columns .fi-ta-actions-header-cell {
+    width: 9.5rem;
+}
+
+/*
  * Werkzeugleiste der Tabellen: Suche und Spaltenauswahl bleiben oben rechts, Sammelaktionen, „Gruppieren nach“ und
  * Filter (ToolbarFilters) stehen links und brechen bei Platzmangel um. Mit Kopfzeile höchstens zwei Zeilen.
  */
