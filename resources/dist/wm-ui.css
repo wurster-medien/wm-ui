@@ -86,6 +86,56 @@ tr:has(> td .wm-row-open):hover > td,
 }
 
 /*
+ * Beträge im Gruppenkopf (v0.2.81, Simon 3.12.2026: Summe netto und brutto, „unter dem Namen sieht es gequetscht aus“): rechts vor den
+ * Knöpfen, oben der Hauptbetrag, darunter grau der zweite; die Knöpfe nehmen dann eine feste Breite, damit die Beträge aller Gruppen
+ * untereinander stehen. Am Handy ohne Beträge, dort fehlt der Platz neben dem Namen.
+ */
+.wm-group-amounts {
+    display: none;
+    text-align: right;
+    line-height: 1.25;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    margin-right: 1rem;
+}
+
+.wm-group-amounts strong {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gray-950);
+}
+
+.wm-group-amounts strong:where(.dark, .dark *) {
+    color: var(--color-white, #fff);
+}
+
+.wm-group-amounts span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+.wm-group-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+    .wm-group-amounts {
+        display: block;
+    }
+}
+
+@media (min-width: 64rem) {
+    .wm-group-actions:has(.wm-group-amounts) .wm-group-buttons {
+        min-width: 21rem;
+    }
+}
+
+/*
  * Werkzeugleiste der Tabellen: Suche und Spaltenauswahl bleiben oben rechts, Sammelaktionen, „Gruppieren nach“ und
  * Filter (ToolbarFilters) stehen links und brechen bei Platzmangel um. Mit Kopfzeile höchstens zwei Zeilen.
  */
