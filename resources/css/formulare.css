@@ -1,0 +1,692 @@
+/* Datumsauswahl und Zeitraum (WmDatePicker, x-date-range-picker). */
+.fi-fo-date-time-picker .fi-fo-date-time-picker-panel-header {
+    gap: 0.25rem;
+}
+
+.fi-fo-date-time-picker .fi-fo-date-time-picker-month-select {
+    padding-inline: 0.375rem;
+}
+
+.fi-fo-date-time-picker [data-wm-date-picker] .fi-fo-date-time-picker-year-input {
+    display: none;
+}
+
+.fi-fo-date-time-picker .fi-fo-date-time-picker-month-select.wm-dp-year {
+    flex-grow: 0;
+    width: auto;
+    padding-inline-end: 1.75rem;
+}
+
+.wm-dp-nav {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.375rem;
+    color: var(--gray-500);
+    cursor: pointer;
+}
+
+.wm-dp-nav svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.wm-dp-nav:hover:not(:disabled) {
+    background: var(--gray-100);
+    color: var(--gray-950);
+}
+
+.wm-dp-nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.dark .wm-dp-nav {
+    color: var(--gray-400);
+}
+
+.dark .wm-dp-nav:hover:not(:disabled) {
+    background: color-mix(in oklab, #fff 10%, transparent);
+    color: #fff;
+}
+
+.fi-fo-date-time-picker
+    .fi-fo-date-time-picker-calendar
+    .fi-fo-date-time-picker-calendar-day.fi-fo-date-time-picker-calendar-day-today {
+    box-shadow: inset 0 0 0 1.5px var(--primary-500);
+    color: var(--primary-700);
+    font-weight: 600;
+}
+
+.fi-fo-date-time-picker .fi-fo-date-time-picker-calendar .fi-fo-date-time-picker-calendar-day.fi-selected {
+    background: color-mix(in oklab, var(--primary-500) 20%, transparent);
+    color: var(--primary-700);
+    font-weight: 600;
+}
+
+.fi-fo-date-time-picker .fi-fo-date-time-picker-calendar .fi-fo-date-time-picker-calendar-day.fi-selected.fi-focused {
+    background: color-mix(in oklab, var(--primary-500) 30%, transparent);
+}
+
+.dark
+    .fi-fo-date-time-picker
+    .fi-fo-date-time-picker-calendar
+    .fi-fo-date-time-picker-calendar-day.fi-fo-date-time-picker-calendar-day-today,
+.dark .fi-fo-date-time-picker .fi-fo-date-time-picker-calendar .fi-fo-date-time-picker-calendar-day.fi-selected {
+    color: var(--primary-300);
+}
+
+.dark
+    .fi-fo-date-time-picker
+    .fi-fo-date-time-picker-calendar
+    .fi-fo-date-time-picker-calendar-day.fi-fo-date-time-picker-calendar-day-today {
+    box-shadow: inset 0 0 0 1.5px var(--primary-400);
+}
+
+.wm-dp-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gray-200);
+}
+
+/* Mit Uhrzeit steht die Leiste unter den Feldern für Stunde und Minute, nicht direkt an ihnen. */
+.fi-fo-date-time-picker-time-inputs + .wm-dp-footer {
+    margin-top: 0.75rem;
+}
+
+.dark .wm-dp-footer {
+    border-top-color: color-mix(in oklab, #fff 10%, transparent);
+}
+
+.wm-dp-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    cursor: pointer;
+    --color: var(--gray-500);
+    --text: var(--gray-700);
+    --dark-text: var(--gray-200);
+    background: color-mix(in oklab, var(--color) 10%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color) 35%, transparent);
+    color: var(--text);
+}
+
+.wm-dp-action:hover {
+    background: color-mix(in oklab, var(--color) 20%, transparent);
+}
+
+.wm-dp-action[data-wm-dp-action="today"] {
+    --color: var(--primary-500);
+    --text: var(--primary-700);
+    --dark-text: var(--primary-300);
+}
+
+.dark .wm-dp-action {
+    color: var(--dark-text);
+}
+
+.wm-dp-nav:focus-visible,
+.wm-dp-action:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 1px;
+}
+
+.wm-dp-action[hidden] {
+    display: none;
+}
+
+/* Zeitraum (x-date-range-picker): durchgehender Bereich zwischen Beginn und Ende. */
+.wm-drp .fi-fo-date-time-picker-trigger {
+    text-align: start;
+}
+
+.wm-drp .wm-drp-text {
+    display: block;
+    white-space: nowrap;
+}
+
+.wm-drp .wm-drp-placeholder {
+    color: var(--gray-400);
+}
+
+.wm-drp-days {
+    margin-inline-start: 0.375rem;
+    color: var(--gray-500);
+    font-size: 0.75rem;
+}
+
+.wm-drp-panel {
+    width: 18rem;
+}
+
+.wm-drp .fi-fo-date-time-picker-calendar,
+.wm-drp .fi-fo-date-time-picker-calendar-header {
+    column-gap: 0;
+}
+
+.wm-drp .fi-fo-date-time-picker-calendar .fi-fo-date-time-picker-calendar-day.wm-drp-in-range {
+    border-radius: 0;
+    background: color-mix(in oklab, var(--primary-500) 10%, transparent);
+}
+
+.wm-drp .fi-fo-date-time-picker-calendar .fi-fo-date-time-picker-calendar-day.wm-drp-range-start {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.wm-drp .fi-fo-date-time-picker-calendar .fi-fo-date-time-picker-calendar-day.wm-drp-range-end {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+}
+
+.fi-fo-date-time-picker
+    .fi-fo-date-time-picker-calendar
+    .fi-fo-date-time-picker-calendar-day.wm-dp-outside:not(.fi-selected) {
+    color: var(--gray-400);
+}
+
+.dark
+    .fi-fo-date-time-picker
+    .fi-fo-date-time-picker-calendar
+    .fi-fo-date-time-picker-calendar-day.wm-dp-outside:not(.fi-selected) {
+    color: var(--gray-500);
+}
+
+.wm-drp-hint {
+    flex: 1;
+    color: var(--gray-500);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+/* Filament ordnet die Tage seit 5.10 in Wochenzeilen an, der Zeitraum zeichnet sie flach: Raster hier selbst setzen. */
+.wm-drp .fi-fo-date-time-picker-calendar {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/*
+ * Auswahlfelder mit Menü statt der Liste des Browsers (wm-ui.js): Das <select> nimmt keine Klicks mehr an, das Feld drum
+ * herum öffnet das Menü. Aussehen wie Filaments Dropdowns, gewählter Eintrag in der Hauptfarbe mit Haken vorne,
+ * die übrigen um dieselbe Breite eingerückt (Simon, 18.11.2026: „Haken vorne, wie sonst auch, und mit Space, wenn nicht aktiv“).
+ */
+.wm-selects .fi-input-wrp-content-ctn > select.fi-select-input:not([multiple]) {
+    pointer-events: none;
+}
+
+.wm-selects .fi-input-wrp:has(> .fi-input-wrp-content-ctn > select.fi-select-input:not([multiple]):not(:disabled)) {
+    cursor: pointer;
+}
+
+.wm-select-panel {
+    position: fixed;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow:
+        0 10px 15px -3px rgb(0 0 0 / 0.1),
+        0 4px 6px -4px rgb(0 0 0 / 0.1),
+        0 0 0 1px rgb(3 7 18 / 0.05);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.dark .wm-select-panel {
+    background: var(--gray-900);
+    box-shadow:
+        0 10px 15px -3px rgb(0 0 0 / 0.4),
+        0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.wm-select-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.25rem;
+}
+
+.wm-select-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.375rem;
+    color: var(--gray-700);
+    cursor: pointer;
+}
+
+.wm-select-option > span {
+    flex: 1;
+    min-width: 0;
+}
+
+.wm-select-option > svg {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    visibility: hidden;
+}
+
+.wm-select-option.wm-selected > svg {
+    visibility: visible;
+}
+
+.wm-select-option.wm-active {
+    background: var(--gray-50);
+}
+
+.wm-select-option.wm-selected {
+    font-weight: 500;
+    color: var(--primary-600);
+}
+
+.wm-select-option.wm-disabled {
+    color: var(--gray-400);
+    cursor: default;
+}
+
+.dark .wm-select-option {
+    color: var(--gray-200);
+}
+
+.dark .wm-select-option.wm-active {
+    background: rgb(255 255 255 / 0.05);
+}
+
+.dark .wm-select-option.wm-selected {
+    color: var(--primary-400);
+}
+
+.dark .wm-select-option.wm-disabled {
+    color: var(--gray-500);
+}
+
+.wm-select-group {
+    padding: 0.5rem 0.625rem 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-500);
+}
+
+.wm-select-empty {
+    padding: 0.5rem 0.625rem;
+    color: var(--gray-500);
+}
+
+.wm-select-search {
+    flex-shrink: 0;
+    padding: 0.5rem 0.875rem;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-950);
+    white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wm-select-search::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 1em;
+    margin-left: 1px;
+    vertical-align: -0.125em;
+    background: currentColor;
+    animation: wm-select-caret 1s steps(1) infinite;
+}
+
+.wm-select-search-empty::before {
+    content: attr(data-placeholder);
+    color: var(--gray-400);
+}
+
+.dark .wm-select-search {
+    border-color: rgb(255 255 255 / 0.1);
+    color: #fff;
+}
+
+@keyframes wm-select-caret {
+    50% {
+        opacity: 0;
+    }
+}
+
+/*
+ * Kompakte Zeilen im Angebots-Editor (Faktura A2): Eine Position ist eine Zeile. Ziehgriff und Pfeile links, Felder in der Mitte,
+ * Löschen rechts; die Kopfzeile des Repeaters wird zur Randspalte der Zeile. Spaltenköpfe (.wm-line-head) stehen im selben
+ * Raster über der Liste, erst ab sm; darunter stehen die Beschriftungen an den Feldern und die Felder stapeln sich. Ab sm sind
+ * die Beschriftungen nur optisch verborgen (Screenreader lesen sie). Nur direkte Kinder des Repeaters und der Zeile, damit ein
+ * Repeater in "Details" (zum Beispiel der Kalkulator) nicht getroffen wird. Die Summe steht rechts, mit tabellarischen Ziffern.
+ */
+:root {
+    --wm-line-start: 6rem;
+    --wm-line-end: 4rem;
+    --wm-line-pad: 0.75rem;
+    --wm-line-gap: 0.5rem;
+}
+.wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-item.fi-fo-repeater-item-has-header {
+    display: grid;
+    grid-template-columns: var(--wm-line-start) minmax(0, 1fr) var(--wm-line-end);
+    align-items: start;
+    column-gap: var(--wm-line-gap);
+    padding: 0.5rem var(--wm-line-pad);
+}
+.wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-item > .fi-fo-repeater-item-header {
+    display: contents;
+}
+.wm-offer-lines
+    > .fi-fo-repeater-items
+    > .fi-fo-repeater-item
+    > .fi-fo-repeater-item-header
+    > .fi-fo-repeater-item-header-start-actions {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    padding-top: 0.25rem;
+}
+.wm-offer-lines
+    > .fi-fo-repeater-items
+    > .fi-fo-repeater-item
+    > .fi-fo-repeater-item-header
+    > .fi-fo-repeater-item-header-end-actions {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    padding-top: 0.25rem;
+}
+.wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-item-has-header > .fi-fo-repeater-item-content {
+    grid-column: 2;
+    grid-row: 1;
+    border-top: 0;
+    padding: 0;
+}
+.wm-line-sum {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    padding-top: 0.5rem;
+}
+/* Rechte Randspalte: Auswählen zum Löschen und Löschen nebeneinander, bündig rechts (v0.2.64, Simon 25.11.2026). */
+.wm-offer-lines
+    > .fi-fo-repeater-items
+    > .fi-fo-repeater-item
+    > .fi-fo-repeater-item-header
+    > .fi-fo-repeater-item-header-end-actions {
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+/* Zeile „Seitenumbruch“: gestrichelte Linie über die Breite mit der Beschriftung in der Mitte, auf Höhe der Pfeile. */
+.wm-line-page-break {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 1.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    white-space: nowrap;
+}
+.wm-line-page-break::before,
+.wm-line-page-break::after {
+    content: "";
+    flex: 1 1 0;
+    border-top: 1px dashed var(--gray-300);
+}
+.dark .wm-line-page-break {
+    color: var(--gray-400);
+}
+.dark .wm-line-page-break::before,
+.dark .wm-line-page-break::after {
+    border-top-color: var(--gray-600);
+}
+.wm-line-head {
+    display: none;
+}
+@media (min-width: 640px) {
+    .wm-line-head {
+        display: block;
+        padding: 0 calc(var(--wm-line-pad) + 1px + var(--wm-line-end) + var(--wm-line-gap)) 0.25rem
+            calc(var(--wm-line-pad) + 1px + var(--wm-line-start) + var(--wm-line-gap));
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--gray-500);
+    }
+    .wm-line-head .wm-line-sum {
+        padding-top: 0;
+        font-weight: 500;
+    }
+    .wm-line > .fi-grid > .fi-grid-col > .fi-sc-component > .fi-fo-field > .fi-fo-field-label-col {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+/*
+ * Ab xl sind die zwölf Spalten des Rasters nicht mehr gleich breit (Simon, 15.11.2026: Bezeichnung bei 1280 px zu schmal): die
+ * drei der Bezeichnung bekommen den Platz, Menge und Einzelpreis brauchen für ihre Zahlen weniger. Kopf und Zeilen teilen die
+ * Aufteilung, die Spannen der Felder (3, 2, 2, 3, 2) bleiben im Formular. Darunter bleibt es gleichmäßig, sonst werden die
+ * Zahlenfelder zu eng.
+ */
+@media (min-width: 1280px) {
+    .wm-line > .fi-grid.fi-grid.fi-grid,
+    .wm-line-head.fi-grid.fi-grid.fi-grid,
+    .wm-line-head > .fi-grid.fi-grid.fi-grid {
+        grid-template-columns: repeat(3, minmax(0, 2.15fr)) repeat(2, minmax(0, 0.75fr)) repeat(
+                2,
+                minmax(0, 1.4fr)
+            ) repeat(3, minmax(0, 0.8fr)) repeat(2, minmax(0, 1fr));
+    }
+}
+.dark .wm-line-head {
+    color: var(--gray-400);
+}
+
+/*
+ * „Dazwischen einfügen“ im Zeilen-Editor (Faktura, Filaments Repeater mit addBetweenAction; Simon, 13.11.2026): in Ruhe nur der
+ * Abstand zwischen den Zeilen. Zeigt die Maus auf die Fuge (1rem, gap-4 der Liste; die Fläche dafür ist 2rem hoch und reicht in den Innenabstand beider Zeilen, Simon: „trifft sie schwer mit der Maus“), erscheint dort eine Linie in Teal mit rundem
+ * Plus in der Mitte, das das Menü öffnet; mit Fokus oder offenem Menü bleibt beides stehen und liegt über den unsichtbaren Plus der übrigen Fugen. Ohne Maus (Handy, Tablet) steht das Plus
+ * immer da. Der Eintrag selbst braucht keinen Platz: die Zeile darunter rückt um den Abstand auf, den er in der Liste kostet.
+ */
+.wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-add-between-items-ctn {
+    position: relative;
+    z-index: 5;
+    height: 0;
+}
+.wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-add-between-items-ctn:is(:hover, :focus-within) {
+    z-index: 6;
+}
+.wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-add-between-items-ctn + .fi-fo-repeater-item {
+    margin-top: -1rem;
+}
+.wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-add-between-items-ctn > .fi-fo-repeater-add-between-items {
+    position: absolute;
+    top: -1.5rem;
+    left: 0;
+    right: 0;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+.wm-offer-lines
+    > .fi-fo-repeater-items
+    > .fi-fo-repeater-add-between-items-ctn
+    > .fi-fo-repeater-add-between-items::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 2px solid var(--primary-500);
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+}
+.wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-add-between-items-ctn .fi-dropdown {
+    position: relative;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+.wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-add-between-items-ctn .fi-dropdown-trigger .fi-icon-btn {
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--primary-500);
+}
+.dark
+    .wm-offer-lines
+    > .fi-fo-repeater-items
+    > .fi-fo-repeater-add-between-items-ctn
+    .fi-dropdown-trigger
+    .fi-icon-btn {
+    background: var(--gray-900);
+}
+.wm-offer-lines
+    > .fi-fo-repeater-items
+    > .fi-fo-repeater-add-between-items-ctn
+    > .fi-fo-repeater-add-between-items:is(:hover, :focus-within)::before,
+.wm-offer-lines
+    > .fi-fo-repeater-items
+    > .fi-fo-repeater-add-between-items-ctn
+    > .fi-fo-repeater-add-between-items:is(:hover, :focus-within)
+    .fi-dropdown {
+    opacity: 1;
+}
+@media (hover: none) {
+    .wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-add-between-items-ctn .fi-dropdown {
+        opacity: 1;
+    }
+}
+
+/*
+ * Platzhalter mit „{“ (Simon, 25.11.2026: statt „Platzhalter: …“ unter Betreff und Text in Versand- und Vorlagen-Dialogen):
+ * Menü wie beim „@“ (.wm-select-panel), rechts je Eintrag der Platzhalter selbst (.wm-select-detail).
+ */
+.wm-select-option > .wm-select-detail {
+    flex-shrink: 0;
+    font-family: var(--mono-font-family, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.75rem;
+    color: var(--gray-400);
+}
+.wm-select-option.wm-active > .wm-select-detail {
+    color: var(--gray-500);
+}
+.dark .wm-select-option > .wm-select-detail {
+    color: var(--gray-500);
+}
+.dark .wm-select-option.wm-active > .wm-select-detail {
+    color: var(--gray-400);
+}
+
+/*
+ * Spamfilter (v0.2.69, Kundenbereich, SpamFilterFields::slider): Griffe beschriften sich selbst, „Spam-Ordner ab …“ über
+ * dem Regler, „Abweisen ab …“ darunter, damit sie sich nie überdecken; Bereiche farbig (Posteingang grau, Spam-Ordner gelb,
+ * abgewiesen rot). Darüber der Orientierungsbalken (.wm-spam-scale, Lage und Farbe je Zone kommen aus den Werten).
+ */
+.fi-fo-slider.wm-spam-slider {
+    margin-bottom: 2.5rem;
+}
+.fi-fo-slider.wm-spam-slider .noUi-connects .noUi-connect:nth-child(1) {
+    background: var(--warning-400);
+}
+.fi-fo-slider.wm-spam-slider .noUi-connects .noUi-connect:nth-child(2) {
+    background: var(--danger-500);
+}
+.fi-fo-slider.wm-spam-slider .noUi-tooltip {
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+.fi-fo-slider.wm-spam-slider .noUi-base > .noUi-origin:last-child .noUi-tooltip {
+    bottom: auto;
+    top: 120%;
+}
+/* Volle Breite: Filament stellt aboveContent in eine Flex-Zeile, ohne eigenen Inhalt in der Breite (früher die Hinweisliste) schrumpfte der Balken auf 0. */
+.wm-spam-scale {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+}
+.fi-sc.fi-inline > :has(> .wm-spam-scale) {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+.wm-spam-scale-bar {
+    position: relative;
+    height: 1.75rem;
+    margin-bottom: 1.75rem;
+}
+.wm-spam-scale-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-inline: 1px solid var(--color-white, #fff);
+    background: color-mix(in oklab, var(--zone) 22%, transparent);
+    color: color-mix(in oklab, var(--zone) 70%, var(--gray-950));
+    font-weight: 500;
+    white-space: nowrap;
+}
+.wm-spam-scale-zone:first-child {
+    border-radius: 0.5rem 0 0 0.5rem;
+}
+.wm-spam-scale-zone:nth-last-child(3) {
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+.wm-spam-scale-zone span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-inline: 0.25rem;
+}
+.wm-spam-scale-mark {
+    position: absolute;
+    top: -0.125rem;
+    bottom: -0.375rem;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--gray-700);
+}
+.wm-spam-scale-mark span {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0.125rem;
+    white-space: nowrap;
+    color: var(--gray-600);
+}
+.dark .wm-spam-scale-zone {
+    border-color: var(--gray-900);
+    color: color-mix(in oklab, var(--zone) 60%, white);
+    background: color-mix(in oklab, var(--zone) 30%, transparent);
+}
+.dark .wm-spam-scale-mark {
+    background: var(--gray-300);
+}
+.dark .wm-spam-scale-mark span {
+    color: var(--gray-400);
+}

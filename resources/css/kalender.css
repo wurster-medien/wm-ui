@@ -1,0 +1,911 @@
+/* ==========================================================================
+   Kalender (Faktura K2, Seite "Kalender" im Admin): Auswahl als Chips über dem Raster, Zeitraster für Tag und Woche, Monatsraster.
+   Das Raster scrollt in sich (.wm-calendar-frame), die Seite nie waagrecht; die Zeitachse bleibt links stehen. Im Zeitraster ist
+   eine Zeile eine Viertelstunde (0,75 rem, eine Stunde 3 rem); sichtbar sind N volle Stunden (.wm-calendar-rows-N am Tag,
+   .wm-calendar-hours-N an der Zeitachse). Ein Termin ist ein Block im Raster des Tages: Beginn über .wm-calendar-from-N (N =
+   Viertelstunden seit der ersten sichtbaren Stunde), Länge über .wm-calendar-span-N, waagrechte Lage und Breite über
+   .wm-calendar-x-N und .wm-calendar-w-N (60 Spalten, damit 1 bis 6 Spuren aufgehen). Farbe je Kalender über benannte Töne
+   .wm-calendar-c-blue, -green, -orange, -pink, -red, -yellow, -violet, -teal, -brown, -gray (Simon, 17.11.2026), ohne Wahl grau (.wm-calendar-c-res).
+   ========================================================================== */
+.wm-calendar-layout {
+    display: block;
+    width: calc(100% + 0.5rem);
+    min-width: 0;
+    max-width: calc(100% + 0.5rem);
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+    contain: inline-size;
+}
+.wm-calendar-main {
+    min-width: 0;
+}
+.wm-calendar-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.8125rem;
+}
+.wm-calendar-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+}
+.wm-calendar-filter-title {
+    margin-right: 0.25rem;
+    font-weight: 600;
+}
+.wm-calendar-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    max-width: 100%;
+    padding: 0.125rem 0.625rem 0.125rem 0.5rem;
+    font: inherit;
+    line-height: 1.5;
+    color: var(--gray-900);
+    background: #fff;
+    border: 1px solid var(--wmc, var(--gray-400));
+    border-radius: 9999px;
+    cursor: pointer;
+}
+.wm-calendar-pick > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.wm-calendar-pick[aria-pressed="false"] {
+    color: var(--gray-500);
+    border-color: var(--gray-300);
+    background: var(--gray-50);
+}
+.wm-calendar-pick[aria-pressed="false"] .wm-calendar-dot {
+    background: var(--gray-300);
+}
+.wm-calendar-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background: var(--wmc, var(--gray-500));
+}
+.wm-calendar-note {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+.wm-calendar-title {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.dark .wm-calendar-note {
+    color: var(--gray-400);
+}
+.dark .wm-calendar-pick {
+    color: var(--gray-100);
+    background: var(--gray-900);
+}
+.dark .wm-calendar-pick[aria-pressed="false"] {
+    color: var(--gray-400);
+    background: rgb(255 255 255 / 0.04);
+    border-color: rgb(255 255 255 / 0.15);
+}
+.dark .wm-calendar-pick[aria-pressed="false"] .wm-calendar-dot {
+    background: var(--gray-600);
+}
+
+.wm-calendar-c-blue {
+    --wmc: #2563eb;
+}
+.wm-calendar-c-green {
+    --wmc: #16a34a;
+}
+.wm-calendar-c-orange {
+    --wmc: #ea580c;
+}
+.wm-calendar-c-pink {
+    --wmc: #db2777;
+}
+.wm-calendar-c-red {
+    --wmc: #dc2626;
+}
+.wm-calendar-c-yellow {
+    --wmc: #ca8a04;
+}
+.wm-calendar-c-violet {
+    --wmc: #7c3aed;
+}
+.wm-calendar-c-teal {
+    --wmc: #0d9488;
+}
+.wm-calendar-c-brown {
+    --wmc: #92400e;
+}
+.wm-calendar-c-gray {
+    --wmc: #52525b;
+}
+.wm-calendar-c-res {
+    --wmc: #71717a;
+}
+.dark .wm-calendar-c-blue {
+    --wmc: #60a5fa;
+}
+.dark .wm-calendar-c-green {
+    --wmc: #4ade80;
+}
+.dark .wm-calendar-c-orange {
+    --wmc: #fb923c;
+}
+.dark .wm-calendar-c-pink {
+    --wmc: #f472b6;
+}
+.dark .wm-calendar-c-red {
+    --wmc: #f87171;
+}
+.dark .wm-calendar-c-yellow {
+    --wmc: #facc15;
+}
+.dark .wm-calendar-c-violet {
+    --wmc: #a78bfa;
+}
+.dark .wm-calendar-c-teal {
+    --wmc: #2dd4bf;
+}
+.dark .wm-calendar-c-brown {
+    --wmc: #d97706;
+}
+.dark .wm-calendar-c-gray {
+    --wmc: #a1a1aa;
+}
+.dark .wm-calendar-c-res {
+    --wmc: #a1a1aa;
+}
+
+.wm-calendar-frame {
+    overflow-x: auto;
+    max-width: 100%;
+    font-size: 0.8125rem;
+    border: 1px solid var(--gray-200);
+    border-radius: 0.5rem;
+    background: #fff;
+}
+.dark .wm-calendar-frame {
+    background: var(--gray-900);
+    border-color: rgb(255 255 255 / 0.1);
+}
+.wm-calendar-days-7 {
+    min-width: 42rem;
+}
+.wm-calendar-row {
+    display: grid;
+}
+.wm-calendar-days-7 .wm-calendar-row {
+    grid-template-columns: 3.5rem repeat(7, minmax(0, 1fr));
+}
+.wm-calendar-gutter,
+.wm-calendar-hours {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: #fff;
+}
+.dark .wm-calendar-gutter,
+.dark .wm-calendar-hours {
+    background: var(--gray-900);
+}
+.wm-calendar-day-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0.375rem 0.25rem;
+    text-align: center;
+    font-weight: 600;
+    border-left: 1px solid var(--gray-100);
+}
+.wm-calendar-day-head .wm-calendar-dot {
+    margin-right: 0.25rem;
+}
+.wm-calendar-person {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+}
+.wm-calendar-person > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.wm-calendar-day-head.is-weekend,
+.wm-calendar-allday-cell.is-weekend,
+.wm-calendar-col.is-weekend {
+    background-color: var(--gray-50);
+}
+.wm-calendar-day-head.is-today {
+    background: var(--primary-50);
+    color: var(--primary-700);
+}
+.wm-calendar-holiday {
+    display: block;
+    width: 100%;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    line-height: 1.25;
+    color: var(--primary-700);
+    overflow-wrap: anywhere;
+}
+.wm-calendar-allday {
+    border-top: 1px solid var(--gray-200);
+}
+.wm-calendar-allday-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    min-height: 1.75rem;
+    padding: 0.125rem;
+    border-left: 1px solid var(--gray-100);
+}
+.wm-calendar-gutter {
+    padding: 0.25rem;
+    font-size: 0.6875rem;
+    color: var(--gray-500);
+    text-align: right;
+}
+.wm-calendar-scroll {
+    --wmc-body: max(20rem, calc(80vh - 7rem));
+    max-height: var(--wmc-body);
+    overflow-y: auto;
+    border-top: 1px solid var(--gray-200);
+}
+.wm-calendar-hours {
+    display: grid;
+}
+.wm-calendar-hour {
+    padding: 0.125rem 0.25rem 0;
+    font-size: 0.6875rem;
+    line-height: 1;
+    color: var(--gray-500);
+    text-align: right;
+}
+.wm-calendar-col {
+    display: grid;
+    grid-template-columns: repeat(60, minmax(0, 1fr));
+    min-width: 0;
+    border-left: 1px solid var(--gray-100);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--wmc-hour, 3rem) - 1px),
+        var(--gray-100) calc(var(--wmc-hour, 3rem) - 1px),
+        var(--gray-100) var(--wmc-hour, 3rem)
+    );
+}
+.wm-calendar-col.is-today {
+    background-color: var(--primary-50);
+}
+.dark .wm-calendar-day-head,
+.dark .wm-calendar-allday-cell,
+.dark .wm-calendar-col {
+    border-color: rgb(255 255 255 / 0.06);
+}
+.dark .wm-calendar-allday,
+.dark .wm-calendar-scroll {
+    border-color: rgb(255 255 255 / 0.1);
+}
+.dark .wm-calendar-col {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--wmc-hour, 3rem) - 1px),
+        rgb(255 255 255 / 0.06) calc(var(--wmc-hour, 3rem) - 1px),
+        rgb(255 255 255 / 0.06) var(--wmc-hour, 3rem)
+    );
+}
+.dark .wm-calendar-gutter,
+.dark .wm-calendar-hour {
+    color: var(--gray-400);
+}
+.dark .wm-calendar-day-head.is-weekend,
+.dark .wm-calendar-allday-cell.is-weekend,
+.dark .wm-calendar-col.is-weekend {
+    background-color: rgb(255 255 255 / 0.03);
+}
+.dark .wm-calendar-day-head.is-today,
+.dark .wm-calendar-col.is-today {
+    background-color: rgb(255 255 255 / 0.08);
+    color: var(--primary-300);
+}
+.dark .wm-calendar-holiday {
+    color: var(--primary-300);
+}
+
+.wm-calendar-event,
+.wm-calendar-chip {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0.0625rem 0.375rem;
+    text-align: left;
+    font: inherit;
+    line-height: 1.25;
+    color: var(--gray-900);
+    background: color-mix(in oklab, var(--wmc, var(--gray-500)) 16%, #fff);
+    border: 0;
+    border-left: 3px solid var(--wmc, var(--gray-500));
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+.wm-calendar-event {
+    container-type: inline-size;
+    margin: 1px 0;
+}
+button.wm-calendar-event,
+button.wm-calendar-chip {
+    cursor: pointer;
+}
+button.wm-calendar-event:hover,
+button.wm-calendar-chip:hover {
+    background: color-mix(in oklab, var(--wmc, var(--gray-500)) 28%, #fff);
+}
+.wm-calendar-event-line {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.wm-calendar-event-time {
+    font-weight: 600;
+    font-size: 0.6875rem;
+    margin-right: 0.125rem;
+}
+.wm-calendar-event-sub {
+    display: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.6875rem;
+    color: var(--gray-600);
+}
+@container (min-width: 6rem) {
+    .wm-calendar-event.is-tall .wm-calendar-event-sub {
+        display: block;
+    }
+}
+@container (max-width: 5.5rem) {
+    .wm-calendar-event .wm-calendar-event-time {
+        display: none;
+    }
+}
+.wm-calendar-event.is-cancelled .wm-calendar-event-line,
+.wm-calendar-chip.is-cancelled .wm-calendar-event-line {
+    text-decoration: line-through;
+    color: var(--gray-500);
+}
+.wm-calendar-event.is-private,
+.wm-calendar-chip.is-private {
+    font-style: italic;
+    background: repeating-linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--wmc, var(--gray-500)) 10%, #fff) 0 0.375rem,
+        color-mix(in oklab, var(--wmc, var(--gray-500)) 18%, #fff) 0.375rem 0.75rem
+    );
+}
+.wm-calendar-event.is-absence,
+.wm-calendar-chip.is-absence {
+    background: var(--gray-100);
+    border-left-color: var(--gray-400);
+    color: var(--gray-700);
+}
+.dark .wm-calendar-event,
+.dark .wm-calendar-chip {
+    color: var(--gray-100);
+    background: color-mix(in oklab, var(--wmc, var(--gray-500)) 32%, var(--gray-900));
+}
+.dark button.wm-calendar-event:hover,
+.dark button.wm-calendar-chip:hover {
+    background: color-mix(in oklab, var(--wmc, var(--gray-500)) 45%, var(--gray-900));
+}
+.dark .wm-calendar-event-sub {
+    color: var(--gray-300);
+}
+.dark .wm-calendar-event.is-private,
+.dark .wm-calendar-chip.is-private {
+    background: repeating-linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--wmc, var(--gray-500)) 20%, var(--gray-900)) 0 0.375rem,
+        color-mix(in oklab, var(--wmc, var(--gray-500)) 32%, var(--gray-900)) 0.375rem 0.75rem
+    );
+}
+.dark .wm-calendar-event.is-absence,
+.dark .wm-calendar-chip.is-absence {
+    background: rgb(255 255 255 / 0.08);
+    color: var(--gray-300);
+}
+
+.wm-calendar-month {
+    min-width: 44rem;
+}
+.wm-calendar-month-head,
+.wm-calendar-month-body {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.wm-calendar-weekday {
+    padding: 0.375rem 0.25rem;
+    text-align: center;
+    font-weight: 600;
+    border-left: 1px solid var(--gray-100);
+}
+.wm-calendar-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    min-height: 6.5rem;
+    padding: 0.25rem;
+    border-top: 1px solid var(--gray-200);
+    border-left: 1px solid var(--gray-100);
+}
+.wm-calendar-cell-head {
+    font-weight: 600;
+}
+.wm-calendar-cell-head a {
+    color: inherit;
+    text-decoration: none;
+}
+.wm-calendar-more {
+    font-size: 0.6875rem;
+    color: var(--primary-700);
+    text-decoration: none;
+}
+.wm-calendar-more:hover {
+    text-decoration: underline;
+}
+.wm-calendar-cell.is-weekend {
+    background: var(--gray-50);
+}
+.wm-calendar-cell.is-muted {
+    color: var(--gray-400);
+}
+.wm-calendar-cell.is-muted .wm-calendar-chip {
+    opacity: 0.55;
+}
+.wm-calendar-cell.is-today {
+    background: var(--primary-50);
+}
+.wm-calendar-cell.is-today .wm-calendar-cell-head {
+    color: var(--primary-700);
+}
+.dark .wm-calendar-weekday,
+.dark .wm-calendar-cell {
+    border-color: rgb(255 255 255 / 0.06);
+}
+.dark .wm-calendar-more {
+    color: var(--primary-300);
+}
+.dark .wm-calendar-cell.is-weekend {
+    background: rgb(255 255 255 / 0.03);
+}
+.dark .wm-calendar-cell.is-muted {
+    color: var(--gray-600);
+}
+.dark .wm-calendar-cell.is-today {
+    background: rgb(255 255 255 / 0.08);
+}
+.dark .wm-calendar-cell.is-today .wm-calendar-cell-head {
+    color: var(--primary-300);
+}
+
+.wm-calendar-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+.wm-calendar-facts dt {
+    color: var(--gray-500);
+}
+.wm-calendar-facts dd {
+    margin: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.wm-calendar-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.dark .wm-calendar-facts dt {
+    color: var(--gray-400);
+}
+/* Text eines Termins aus Outlook im Fenster der Einzelheiten (reiner Text, Links als Inhaltslinks) */
+.wm-calendar-text {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gray-200);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    color: var(--gray-700);
+    max-height: 24rem;
+    overflow-y: auto;
+}
+.dark .wm-calendar-text {
+    border-color: rgb(255 255 255 / 0.1);
+    color: var(--gray-300);
+}
+/* Lage der Termine im Zeitraster: Beginn und Länge in Viertelstunden, Spalte und Breite in 60stel, sichtbare Stunden, Spalten je Person */
+/* erzeugt: kalender-raster */
+
+/* Kalender, Nachtrag (K2c): Sammelblock für viele Spuren, Seite am Handy nicht breiter als der Bildschirm */
+a.wm-calendar-summary {
+    text-decoration: none;
+}
+a.wm-calendar-summary:hover {
+    background: var(--gray-200);
+}
+.wm-calendar-dots {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.1875rem;
+    margin-top: 0.125rem;
+}
+.wm-calendar-event.is-tall .wm-calendar-dots {
+    display: flex;
+}
+.wm-calendar-dots .wm-calendar-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+}
+.dark a.wm-calendar-summary {
+    background: rgb(255 255 255 / 0.1);
+}
+.dark a.wm-calendar-summary:hover {
+    background: rgb(255 255 255 / 0.16);
+}
+:where(.fi-page:has(.wm-calendar-layout)) :where(div, section, form, header) {
+    min-width: 0;
+}
+.wm-calendar-layout {
+    overflow-x: clip;
+}
+
+/* Kalender (K2d): Sammelblock als Liste mit allen Titeln, Feiertage in eigener Optik (Bernstein mit Stern, keine Personenfarbe) */
+.wm-calendar-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 0.0625rem 0.125rem;
+    overflow: hidden;
+    background: var(--gray-50);
+    border-left-color: var(--gray-400);
+}
+.wm-calendar-line {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0.25rem;
+    font: inherit;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    text-align: left;
+    color: var(--gray-900);
+    background: transparent;
+    border: 0;
+    border-radius: 0.1875rem;
+}
+button.wm-calendar-line {
+    cursor: pointer;
+}
+button.wm-calendar-line:hover {
+    background: color-mix(in oklab, var(--wmc, var(--gray-500)) 18%, #fff);
+}
+.wm-calendar-line > .wm-calendar-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+}
+.wm-calendar-line > .wm-calendar-line-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.wm-calendar-line.is-private {
+    font-style: italic;
+    color: var(--gray-600);
+}
+.wm-calendar-line.is-cancelled > .wm-calendar-line-text {
+    text-decoration: line-through;
+}
+.dark .wm-calendar-summary {
+    background: rgb(255 255 255 / 0.05);
+}
+.dark .wm-calendar-line {
+    color: var(--gray-100);
+}
+.dark button.wm-calendar-line:hover {
+    background: color-mix(in oklab, var(--wmc, var(--gray-500)) 30%, var(--gray-900));
+}
+.dark .wm-calendar-line.is-private {
+    color: var(--gray-400);
+}
+.wm-calendar-chip.is-holiday,
+.wm-calendar-banner {
+    color: #713f12;
+    background: #fef9c3;
+    border-left: 3px solid #eab308;
+}
+.wm-calendar-chip.is-holiday .wm-calendar-event-line::before,
+.wm-calendar-banner::before {
+    content: "\2605";
+    margin-right: 0.25rem;
+    color: #a16207;
+}
+.wm-calendar-banner {
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8125rem;
+    border-radius: 0.25rem;
+}
+.dark .wm-calendar-chip.is-holiday,
+.dark .wm-calendar-banner {
+    color: #fef08a;
+    background: rgb(234 179 8 / 0.22);
+    border-left-color: #facc15;
+}
+.dark .wm-calendar-chip.is-holiday .wm-calendar-event-line::before,
+.dark .wm-calendar-banner::before {
+    color: #fde047;
+}
+
+/* Kalender: Rückmeldung, wo ein Klick einen Termin anlegt (Faktura K8, Simon 17.11.2026: „es fehlt ein optisches Feedback“). */
+.wm-calendar-col.is-creatable,
+.wm-calendar-allday-cell.is-creatable,
+.wm-calendar-cell.is-creatable {
+    cursor: copy;
+}
+.wm-calendar-col.is-creatable :is(.wm-calendar-event, .wm-calendar-line),
+.wm-calendar-cell.is-creatable :is(.wm-calendar-chip, .wm-calendar-line, a),
+.wm-calendar-allday-cell.is-creatable .wm-calendar-chip {
+    cursor: pointer;
+}
+.wm-calendar-ghost {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 1px 2px;
+    padding: 0 0.375rem;
+    overflow: hidden;
+    pointer-events: none;
+    border: 1px dashed var(--primary-400);
+    border-radius: 0.375rem;
+    background-color: color-mix(in srgb, var(--primary-500) 10%, transparent);
+    color: var(--primary-700);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    white-space: nowrap;
+}
+.dark .wm-calendar-ghost {
+    border-color: var(--primary-500);
+    background-color: color-mix(in srgb, var(--primary-400) 14%, transparent);
+    color: var(--primary-300);
+}
+.wm-calendar-cell.is-creatable,
+.wm-calendar-allday-cell.is-creatable {
+    position: relative;
+}
+.wm-calendar-cell.is-creatable:hover:not(:has(.wm-calendar-chip:hover, .wm-calendar-line:hover, a:hover))::after,
+.wm-calendar-allday-cell.is-creatable:hover:not(:has(.wm-calendar-chip:hover))::after {
+    content: "+ Termin";
+    position: absolute;
+    right: 0.25rem;
+    bottom: 0.125rem;
+    padding: 0 0.375rem;
+    border: 1px dashed var(--primary-400);
+    border-radius: 0.375rem;
+    background-color: color-mix(in srgb, var(--primary-500) 10%, transparent);
+    color: var(--primary-700);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1rem;
+    pointer-events: none;
+}
+.dark .wm-calendar-cell.is-creatable:hover::after,
+.dark .wm-calendar-allday-cell.is-creatable:hover::after {
+    border-color: var(--primary-500);
+    color: var(--primary-300);
+}
+
+/* Kalender (Faktura K2e, 17.11.2026): Besprechung mehrerer Personen als ein Eintrag mit Punkten aller Beteiligten, weitere Kalender
+   einer Person als kleinerer Unterpunkt, größere Schrift ab 1600 px, Wochenende im Monat deutlicher, keine Lücke über der Auswahl. */
+.wm-calendar-dots-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-right: 0.25rem;
+    vertical-align: middle;
+}
+.wm-calendar-dots-inline .wm-calendar-dot {
+    width: 0.4375rem;
+    height: 0.4375rem;
+}
+.wm-calendar-line .wm-calendar-dot + .wm-calendar-dot {
+    margin-left: -0.25rem;
+}
+.wm-calendar-pick-sub {
+    padding-block: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+.wm-calendar-pick-sub .wm-calendar-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+}
+/* Abstand zur Überschrift kommt einheitlich aus .fi-page-header-main-ctn (unten), keine Krücke mehr. */
+.wm-calendar-cell.is-weekend {
+    background: var(--gray-100);
+}
+.wm-calendar-cell.is-weekend.is-muted {
+    background: var(--gray-50);
+}
+.dark .wm-calendar-cell.is-weekend {
+    background: rgb(255 255 255 / 0.07);
+}
+.dark .wm-calendar-cell.is-weekend.is-muted {
+    background: rgb(255 255 255 / 0.03);
+}
+.wm-calendar-cell.is-weekend.is-today {
+    background: var(--primary-50);
+}
+.dark .wm-calendar-cell.is-weekend.is-today {
+    background: rgb(255 255 255 / 0.08);
+}
+/* Große Bildschirme: nur höhere Monatszellen, Schrift wie sonst (Simon, 17.11.2026: „Text zu groß in Kalender-Badges“). */
+@media (min-width: 1600px) {
+    .wm-calendar-cell {
+        min-height: 8rem;
+    }
+}
+.wm-calendar-pick.is-unreadable {
+    opacity: 0.6;
+    font-style: italic;
+}
+
+/* Kalender: Leiste über dem Raster (Zeitraum, Feiertage, Kalenderwahl) und das Menü „Kalender · n“ (Kundenbereich, K2f, Simon 17.11.2026). */
+.wm-calendar-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+    min-width: 0;
+}
+.wm-calendar-bar-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+.wm-calendar-menu {
+    position: relative;
+}
+.wm-calendar-menu-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.25rem);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    width: 18rem;
+    max-width: calc(100vw - 2rem);
+    max-height: 70vh;
+    padding: 0.375rem;
+    overflow-y: auto;
+    border: 1px solid var(--gray-200);
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow:
+        0 10px 15px -3px rgb(0 0 0 / 0.1),
+        0 4px 6px -4px rgb(0 0 0 / 0.1);
+    font-size: 0.875rem;
+}
+.dark .wm-calendar-menu-panel {
+    border-color: rgb(255 255 255 / 0.1);
+    background: var(--gray-900);
+}
+.wm-calendar-menu-quick {
+    display: flex;
+    gap: 0.375rem;
+    padding: 0.25rem 0.375rem 0.5rem;
+    border-bottom: 1px solid var(--gray-200);
+}
+.dark .wm-calendar-menu-quick {
+    border-bottom-color: rgb(255 255 255 / 0.1);
+}
+.wm-calendar-menu-heading {
+    padding: 0.375rem 0.5rem 0.125rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+}
+.wm-calendar-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.3125rem 0.5rem;
+    font: inherit;
+    text-align: left;
+    color: var(--gray-900);
+    background: transparent;
+    border: 0;
+    border-radius: 0.375rem;
+    cursor: pointer;
+}
+.wm-calendar-menu-item:hover {
+    background: var(--gray-100);
+}
+.wm-calendar-menu-item > .wm-calendar-menu-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.wm-calendar-menu-item > .wm-calendar-menu-check {
+    order: -1;
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--primary-600);
+    visibility: hidden;
+}
+.wm-calendar-menu-item[aria-checked="true"] > .wm-calendar-menu-check {
+    visibility: visible;
+}
+.wm-calendar-menu-item[aria-checked="false"] .wm-calendar-dot {
+    background: var(--gray-300);
+}
+.wm-calendar-menu-item.is-sub {
+    padding-left: 1.75rem;
+    font-size: 0.8125rem;
+}
+.wm-calendar-menu-item.is-unreadable {
+    opacity: 0.6;
+    font-style: italic;
+}
+.dark .wm-calendar-menu-item {
+    color: var(--gray-100);
+}
+.dark .wm-calendar-menu-item:hover {
+    background: rgb(255 255 255 / 0.06);
+}
+.dark .wm-calendar-menu-item[aria-checked="false"] .wm-calendar-dot {
+    background: var(--gray-600);
+}
+@media (max-width: 640px) {
+    .wm-calendar-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .wm-calendar-menu-panel {
+        right: auto;
+        left: 0;
+    }
+}

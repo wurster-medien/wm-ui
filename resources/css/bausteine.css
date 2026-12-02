@@ -1,0 +1,1448 @@
+/*
+ * Kennzahlen-Kacheln (wm-stat, Kundenübersicht in Admin und Portal), aus dem Pilot der Faktura übernommen.
+ */
+.wm-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+}
+.wm-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.05),
+        0 0 0 1px var(--wm-stat-tone, rgb(3 7 18 / 0.05));
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.15s;
+}
+.dark .wm-stat {
+    background: var(--gray-900);
+    box-shadow: 0 0 0 1px var(--wm-stat-tone, rgb(255 255 255 / 0.1));
+}
+a.wm-stat:hover {
+    box-shadow: 0 0 0 2px var(--primary-500);
+}
+.wm-stat-label {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+.wm-stat-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+}
+.wm-stat-sub {
+    font-size: 0.75rem;
+    color: var(--wm-stat-tone, var(--gray-500));
+}
+
+/*
+ * Vorgangsleiste (wm-steps, Faktura Modul 22 „Geführter Vorgang“, Simon 17.11.2026: „möglichst intuitiv“): Stufen mit Punkt und Linie,
+ * Stand als Klasse am <li> (is-done, is-here, is-attention, is-next, is-open, is-skipped, is-restricted), Zeichen und Wort im Text,
+ * Farbe nie allein. Am Rechner nebeneinander, am Handy untereinander mit senkrechter Linie. Die Linie ragt in die Spalte der nächsten
+ * Stufe und liegt deshalb mit z-index über deren Hover-Fläche (sonst verschwand beim Hover die halbe Linie); der nächste Punkt deckt ihr
+ * Ende ab. Die aktuelle Stufe ohne Ring um den Punkt (Simon, 18.11.2026): gefüllter Punkt mit Zahl und fetter Name.
+ */
+.wm-steps-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.wm-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+}
+.wm-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 1.125rem;
+    left: calc(50% + 1.125rem);
+    right: calc(-50% + 0.875rem);
+    border-top: 2px solid var(--gray-200);
+}
+.dark .wm-step:not(:last-child)::after {
+    border-top-color: var(--gray-700);
+}
+.wm-step.is-done:not(:last-child)::after {
+    border-top-color: var(--primary-500);
+}
+.wm-step.is-skipped:not(:last-child)::after,
+.wm-step:has(+ .wm-step.is-skipped)::after {
+    border-top-style: dashed;
+}
+.wm-step-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+    padding: 0.25rem 0.25rem 0.375rem;
+    border-radius: 0.5rem;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+a.wm-step-box:hover {
+    background: var(--gray-50);
+}
+.dark a.wm-step-box:hover {
+    background: rgb(255 255 255 / 0.05);
+}
+a.wm-step-box:focus-visible {
+    outline: 2px solid var(--primary-600);
+    outline-offset: 2px;
+}
+.wm-step-dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 2px solid var(--gray-300);
+    background: #fff;
+    color: var(--gray-500);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+}
+.dark .wm-step-dot {
+    border-color: var(--gray-600);
+    background: var(--gray-900);
+    color: var(--gray-400);
+}
+.wm-step-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.0625rem;
+    min-width: 0;
+    max-width: 100%;
+}
+.wm-step-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--gray-700);
+}
+.dark .wm-step-label {
+    color: var(--gray-200);
+}
+.wm-step-sub {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--gray-500);
+}
+.dark .wm-step-sub {
+    color: var(--gray-400);
+}
+.wm-step.is-done .wm-step-dot {
+    border-color: var(--primary-600);
+    background: var(--primary-600);
+    color: #fff;
+}
+.wm-step.is-here .wm-step-dot {
+    border-color: var(--primary-600);
+    background: var(--primary-600);
+    color: #fff;
+}
+.wm-step.is-here .wm-step-label {
+    font-weight: 700;
+    color: var(--gray-950);
+}
+.dark .wm-step.is-here .wm-step-label {
+    color: #fff;
+}
+.wm-step.is-attention .wm-step-dot {
+    border-color: var(--warning-500);
+    background: var(--warning-500);
+    color: #fff;
+}
+.wm-step.is-attention .wm-step-sub {
+    color: var(--warning-700);
+}
+.dark .wm-step.is-attention .wm-step-sub {
+    color: var(--warning-400);
+}
+.wm-step.is-next .wm-step-dot {
+    border-color: var(--primary-500);
+    color: var(--primary-600);
+}
+.dark .wm-step.is-next .wm-step-dot {
+    color: var(--primary-400);
+}
+.wm-step.is-skipped .wm-step-dot {
+    border-style: dashed;
+    color: var(--gray-400);
+}
+.wm-step.is-skipped .wm-step-label,
+.wm-step.is-restricted .wm-step-label {
+    color: var(--gray-400);
+}
+.wm-step-more {
+    margin-top: -0.125rem;
+}
+@media (max-width: 639px) {
+    .wm-steps-list {
+        grid-auto-flow: row;
+        gap: 0;
+    }
+    .wm-step {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        column-gap: 0.5rem;
+    }
+    .wm-step:not(:last-child)::after {
+        top: 2rem;
+        bottom: -0.25rem;
+        left: 1.125rem;
+        right: auto;
+        border-top: 0;
+        border-left: 2px solid var(--gray-200);
+    }
+    .dark .wm-step:not(:last-child)::after {
+        border-left-color: var(--gray-700);
+    }
+    .wm-step.is-done:not(:last-child)::after {
+        border-left-color: var(--primary-500);
+    }
+    .wm-step.is-skipped:not(:last-child)::after,
+    .wm-step:has(+ .wm-step.is-skipped)::after {
+        border-left-style: dashed;
+    }
+    .wm-step-box {
+        flex: 1 1 0;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 0.625rem;
+        text-align: left;
+        padding: 0.25rem;
+    }
+    .wm-step-text {
+        padding-top: 0.125rem;
+    }
+    .wm-step-label {
+        white-space: normal;
+    }
+    .wm-step-more {
+        margin: 0 0 0.375rem 2.625rem;
+        flex-basis: 100%;
+    }
+}
+
+/*
+ * Möglichkeiten zum Weitermachen (wm-choices, Kasten „Weiter“, Faktura Modul 22): große Karten zum Anklicken mit Symbol, Titel und einem Satz.
+ * Genau eine mit is-main (Hauptweg, gefüllt), gesperrte mit is-locked (grau, Grund im Text, Ausweg als kleiner Knopf darunter).
+ */
+.wm-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem;
+}
+.wm-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: 0;
+    padding: 0.875rem 1rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.05),
+        0 0 0 1px rgb(3 7 18 / 0.1);
+    transition:
+        box-shadow 0.15s,
+        background-color 0.15s;
+}
+.dark .wm-choice {
+    background: var(--gray-900);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.wm-choice:hover {
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.05),
+        0 0 0 2px var(--primary-500);
+}
+.wm-choice:focus-visible {
+    outline: 2px solid var(--primary-600);
+    outline-offset: 2px;
+}
+.wm-choice-icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.0625rem;
+    color: var(--primary-600);
+}
+.dark .wm-choice-icon {
+    color: var(--primary-400);
+}
+.wm-choice-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+}
+.wm-choice-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.wm-choice-hint {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--gray-500);
+}
+.dark .wm-choice-hint {
+    color: var(--gray-400);
+}
+.wm-choice.is-main {
+    background: var(--primary-600);
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.wm-choice.is-main:hover {
+    background: var(--primary-500);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.wm-choice.is-main .wm-choice-icon,
+.wm-choice.is-main .wm-choice-hint {
+    color: rgb(255 255 255 / 0.9);
+}
+.wm-choice.is-locked {
+    cursor: default;
+    background: var(--gray-50);
+    color: var(--gray-500);
+    box-shadow: 0 0 0 1px rgb(3 7 18 / 0.05);
+}
+.dark .wm-choice.is-locked {
+    background: rgb(255 255 255 / 0.03);
+    color: var(--gray-400);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+.wm-choice.is-locked .wm-choice-icon {
+    color: var(--gray-400);
+}
+.wm-choice-way {
+    margin-top: 0.375rem;
+}
+.wm-choices-summary {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+.dark .wm-choices-summary {
+    color: var(--gray-300);
+}
+
+/* ==========================================================================
+   Listen in Kästen (Faktura C1, C2, A2): Budget, Fremdleistungen und verknüpfte Angebote teilen sich dieses Muster.
+   Zeilen mit Trennlinie (.wm-list-item, mit .is-stacked untereinander statt nebeneinander), Hauptspalte, Kopfzeile,
+   Text, gedämpfte Zeile, Fehlerzeile, Knopfreihe und Summenzeile.
+   ========================================================================== */
+.wm-list {
+    display: flex;
+    flex-direction: column;
+}
+.wm-list-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--gray-200);
+}
+.wm-list-item:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+.wm-list-item.is-stacked {
+    display: block;
+}
+.wm-list-main {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+}
+.wm-list-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+.wm-list-text {
+    font-size: 0.875rem;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+.wm-list-meta {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--gray-500);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.wm-list-error {
+    font-size: 0.875rem;
+    color: var(--danger-600);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.wm-list-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.wm-list-item.is-stacked > .wm-list-actions {
+    margin-top: 0.5rem;
+}
+.wm-list-total {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gray-200);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.dark .wm-list-item {
+    border-color: var(--gray-800);
+}
+.dark .wm-list-meta {
+    color: var(--gray-400);
+}
+.dark .wm-list-error {
+    color: var(--danger-400);
+}
+.dark .wm-list-total {
+    border-color: var(--gray-700);
+}
+
+/* ==========================================================================
+   Budget am Projekt (Faktura C1, Kasten "Budget" im Admin: ProjectBudgetBox)
+   ========================================================================== */
+.wm-budget-meter {
+    flex: 2 1 16rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.wm-budget-numbers {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.875rem;
+    white-space: normal;
+}
+.wm-budget-bar {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    border: 0;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: var(--gray-200);
+}
+.wm-budget-bar::-webkit-progress-bar {
+    background: var(--gray-200);
+    border-radius: 9999px;
+}
+.wm-budget-bar::-webkit-progress-value {
+    background: var(--success-500);
+    border-radius: 9999px;
+}
+.wm-budget-bar::-moz-progress-bar {
+    background: var(--success-500);
+    border-radius: 9999px;
+}
+.wm-budget-bar.is-yellow::-webkit-progress-value {
+    background: var(--warning-500);
+}
+.wm-budget-bar.is-yellow::-moz-progress-bar {
+    background: var(--warning-500);
+}
+.wm-budget-bar.is-red::-webkit-progress-value {
+    background: var(--danger-500);
+}
+.wm-budget-bar.is-red::-moz-progress-bar {
+    background: var(--danger-500);
+}
+.wm-budget-bar.is-none::-webkit-progress-value {
+    background: var(--gray-400);
+}
+.wm-budget-bar.is-none::-moz-progress-bar {
+    background: var(--gray-400);
+}
+.wm-budget-times {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+.wm-budget-time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+.dark .wm-budget-bar,
+.dark .wm-budget-bar::-webkit-progress-bar {
+    background: rgb(255 255 255 / 0.1);
+}
+.dark .wm-budget-bar.is-none::-webkit-progress-value {
+    background: var(--gray-500);
+}
+.dark .wm-budget-bar.is-none::-moz-progress-bar {
+    background: var(--gray-500);
+}
+
+/*
+ * Summen und Kalkulation im Angebots-Editor (Faktura A2, Kundenbereich): Blöcke mit Überschrift, Zeilen mit Bezeichnung links
+ * und Betrag rechts, gedämpfte Zeilen für die Umsatzsteuer, Warnung, Hinweis.
+ */
+.wm-totals {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    font-size: 0.875rem;
+}
+.wm-totals-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.wm-totals-title {
+    font-weight: 600;
+}
+.wm-totals-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+.wm-totals-row.is-strong {
+    font-weight: 600;
+}
+.wm-totals-row.is-muted,
+.wm-totals-note {
+    color: var(--gray-500);
+    font-size: 0.8125rem;
+}
+.wm-totals-warning {
+    color: var(--danger-600);
+    font-size: 0.8125rem;
+}
+.dark .wm-totals-row.is-muted,
+.dark .wm-totals-note {
+    color: var(--gray-400);
+}
+.dark .wm-totals-warning {
+    color: var(--danger-400);
+}
+
+/*
+ * Gegliederter Summen-Kasten (Angebot, Vorlage, Rechnung; Simon 17.11.2026: "unstrukturiert und unübersichtlich"): Blöcke durch
+ * Linien getrennt, Überschriften als kleine Kennzeile, die Hauptzahl größer, Summenzeile mit Linie darüber, Interna als getönter
+ * Kasten, der Speicherstand als Fußzeile. Nur mit .is-divided, die übrigen .wm-totals bleiben wie sie sind.
+ */
+.wm-totals.is-divided {
+    gap: 1rem;
+}
+.wm-totals.is-divided > .wm-totals-block + .wm-totals-block:not(.wm-totals-internal) {
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-200);
+}
+.wm-totals-label {
+    margin-bottom: 0.125rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.wm-totals-row.is-lead {
+    font-size: 1rem;
+    font-weight: 600;
+}
+.wm-totals-row.is-total {
+    margin-top: 0.25rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--gray-200);
+    font-weight: 600;
+}
+.wm-totals-row > .is-danger {
+    color: var(--danger-600);
+}
+.wm-totals-internal {
+    padding: 0.875rem 1rem;
+    border: 1px dashed var(--gray-300);
+    border-radius: 0.5rem;
+    background: var(--gray-50);
+}
+.wm-totals-footer {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gray-200);
+    color: var(--gray-500);
+    font-size: 0.75rem;
+}
+.dark .wm-totals.is-divided > .wm-totals-block + .wm-totals-block:not(.wm-totals-internal),
+.dark .wm-totals-row.is-total,
+.dark .wm-totals-footer {
+    border-color: rgb(255 255 255 / 0.1);
+}
+.dark .wm-totals-label,
+.dark .wm-totals-footer {
+    color: var(--gray-400);
+}
+.dark .wm-totals-row > .is-danger {
+    color: var(--danger-400);
+}
+.dark .wm-totals-internal {
+    border-color: rgb(255 255 255 / 0.15);
+    background: rgb(255 255 255 / 0.03);
+}
+
+/*
+ * Mitlaufende Spalte neben dem Inhalt (Summen im Angebots-, Vorlagen- und Rechnungs-Editor, Simon 17.11.2026): Die Spalte bleibt
+ * beim Scrollen unter der Kopfzeile stehen (--wm-thead-top setzt wm-ui.js). Ist sie höher als das Fenster, scrollt sie in sich.
+ * Untereinander (schmale Fenster) wirkt sie nicht, weil die Spalte dann nur so hoch wie ihr Inhalt ist.
+ */
+.wm-sticky-aside {
+    position: sticky;
+    top: calc(var(--wm-thead-top, 4rem) + 1rem);
+    align-self: start;
+    max-height: calc(100dvh - var(--wm-thead-top, 4rem) - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 1px;
+    margin: -1px;
+}
+
+/*
+ * PDF neben den Feldern (Eingangsrechnung, 20.11.2026): füllt die Fensterhöhe unter der Kopfzeile, mindestens 30rem.
+ */
+.wm-pdf-frame {
+    display: block;
+    height: max(30rem, calc(100dvh - var(--wm-thead-top, 4rem) - 9rem));
+}
+
+/*
+ * Farben und Symbole im gegliederten Summen-Kasten (Simon, 17.11.2026: "mehr mit Farben, evtl. Icons, damit man es noch schneller
+ * erfassen kann"): Jeder Block hat einen Ton (.is-tone-primary einmalig, -info laufend, -gray Zwischensummen und erstes Jahr,
+ * -warning Kalkulation), der Symbol der Kennzeile und die Hauptzahl färbt. Die Kalkulation zeigt einen Balken aus Arbeitskosten,
+ * Fremdkosten und Deckungsbeitrag (Breite über --w), Punkte an den Zeilen als Legende und den Deckungsbeitrag als Pille in der
+ * Ampelfarbe (.is-margin-success|warning|danger|gray am Kasten).
+ */
+.wm-totals-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+.wm-totals-label > .fi-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--wm-tone, var(--gray-400));
+}
+.is-tone-primary {
+    --wm-tone: var(--primary-600);
+    --wm-tone-text: var(--primary-700);
+}
+.is-tone-info {
+    --wm-tone: var(--info-600);
+    --wm-tone-text: var(--info-700);
+}
+.is-tone-gray {
+    --wm-tone: var(--gray-400);
+}
+.is-tone-warning {
+    --wm-tone: var(--warning-500);
+}
+.is-tone-success {
+    --wm-tone: var(--success-600);
+}
+.is-tone-danger {
+    --wm-tone: var(--danger-600);
+}
+.wm-totals-row.is-lead > span:last-child {
+    color: var(--wm-tone-text, inherit);
+}
+.wm-totals-internal .wm-totals-row > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.wm-totals-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    border-radius: 9999px;
+    background: var(--gray-300);
+}
+.wm-totals-dot.is-labor,
+.wm-totals-bar > .is-labor {
+    background: var(--gray-400);
+    fill: var(--gray-400);
+}
+.wm-totals-dot.is-external,
+.wm-totals-bar > .is-external {
+    background: var(--warning-400);
+    fill: var(--warning-400);
+}
+.wm-totals-dot.is-margin,
+.wm-totals-bar > .is-margin {
+    background: var(--wm-margin, var(--gray-300));
+    fill: var(--wm-margin, var(--gray-300));
+}
+.wm-totals-bar {
+    display: flex;
+    height: 0.625rem;
+    margin: 0.25rem 0 0.375rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--gray-200);
+}
+.wm-totals-bar > span {
+    width: var(--w, 0);
+}
+/* Anteilsbalken <x-share-bar> (v0.2.56): SVG mit den Breiten als Attribute, Farben über fill der Klasse je Abschnitt. */
+.wm-share-bar {
+    display: block;
+    width: 100%;
+    height: 0.625rem;
+    overflow: hidden;
+    clip-path: inset(0 round 9999px);
+}
+.wm-share-bar > rect {
+    fill: var(--gray-300);
+}
+svg.wm-totals-bar {
+    display: block;
+    width: 100%;
+    clip-path: inset(0 round 9999px);
+}
+.wm-totals-pill {
+    padding: 0.0625rem 0.5rem;
+    border-radius: 9999px;
+    background: var(--wm-margin-bg, transparent);
+    color: var(--wm-margin-text, inherit);
+}
+.is-margin-success {
+    --wm-margin: var(--success-500);
+    --wm-margin-bg: var(--success-50);
+    --wm-margin-text: var(--success-700);
+}
+.is-margin-warning {
+    --wm-margin: var(--warning-500);
+    --wm-margin-bg: var(--warning-50);
+    --wm-margin-text: var(--warning-700);
+}
+.is-margin-danger {
+    --wm-margin: var(--danger-500);
+    --wm-margin-bg: var(--danger-50);
+    --wm-margin-text: var(--danger-700);
+}
+.is-margin-gray {
+    --wm-margin: var(--gray-300);
+    --wm-margin-bg: var(--gray-100);
+    --wm-margin-text: var(--gray-600);
+}
+.dark .is-tone-primary {
+    --wm-tone: var(--primary-400);
+    --wm-tone-text: var(--primary-300);
+}
+.dark .is-tone-info {
+    --wm-tone: var(--info-400);
+    --wm-tone-text: var(--info-300);
+}
+.dark .wm-totals-bar {
+    background: rgb(255 255 255 / 0.1);
+}
+.dark .is-margin-success {
+    --wm-margin-bg: rgb(34 197 94 / 0.15);
+    --wm-margin-text: var(--success-300);
+}
+.dark .is-margin-warning {
+    --wm-margin-bg: rgb(245 158 11 / 0.15);
+    --wm-margin-text: var(--warning-300);
+}
+.dark .is-margin-danger {
+    --wm-margin-bg: rgb(239 68 68 / 0.15);
+    --wm-margin-text: var(--danger-300);
+}
+.dark .is-margin-gray {
+    --wm-margin-bg: rgb(255 255 255 / 0.08);
+    --wm-margin-text: var(--gray-300);
+}
+
+/*
+ * Zusammenfassung vor einem verbindlichen Schritt (v0.2.78, Rechnung ausstellen, Simon 1.12.2026: „erschlägt einen, keine
+ * Struktur, alles gleich monoton“): oben ein getönter Kasten mit dem Wichtigsten (wer links, Betrag groß rechts), darunter
+ * Kacheln mit Kennzeile (.wm-totals-label samt Ton), Wert und grauer Unterzeile, nebeneinander, solange Platz ist.
+ */
+.wm-recap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+}
+.wm-recap-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--primary-200);
+    border-radius: 0.75rem;
+    background: var(--primary-50);
+}
+.wm-recap-hero > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+.wm-recap-hero > div:last-child {
+    align-items: flex-end;
+    text-align: right;
+    margin-left: auto;
+}
+.wm-recap-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.wm-recap-amount {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--primary-700);
+    font-variant-numeric: tabular-nums;
+}
+.wm-recap-sub {
+    color: var(--gray-600);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+.wm-recap-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem;
+}
+.wm-recap-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--gray-200);
+    border-radius: 0.75rem;
+}
+.wm-recap-tile.is-tone-danger {
+    border-color: var(--danger-300);
+    background: var(--danger-50);
+}
+/* Kopf einer Ansicht (v0.2.79, Rechnung im Admin): Stand als Abzeichen über dem Namen, Kacheln in der Seitenspalte zu zweit. */
+.wm-recap-hero .fi-badge {
+    align-self: flex-start;
+}
+.wm-recap-tiles.is-pair {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+.wm-recap-value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.dark .wm-recap-hero {
+    border-color: rgb(255 255 255 / 0.1);
+    background: rgb(255 255 255 / 0.04);
+}
+.dark .wm-recap-amount {
+    color: var(--primary-300);
+}
+.dark .wm-recap-sub {
+    color: var(--gray-400);
+}
+.dark .wm-recap-tile {
+    border-color: rgb(255 255 255 / 0.1);
+}
+.dark .wm-recap-tile.is-tone-danger {
+    border-color: rgb(239 68 68 / 0.4);
+    background: rgb(239 68 68 / 0.08);
+}
+
+/* Blättern durch Zeiträume (<x-period-nav>) und Umschalter für Ansichten (<x-view-toggle>), aus dem Social Hub übernommen (v0.2.42). */
+.wm-period-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.wm-period-nav-month {
+    width: 11rem;
+}
+.wm-period-nav-label {
+    margin-left: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gray-950);
+}
+.dark .wm-period-nav-label {
+    color: #fff;
+}
+.wm-view-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--gray-300);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--gray-700);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 75ms,
+        border-color 75ms,
+        color 75ms;
+}
+.wm-view-toggle:hover {
+    background: var(--gray-50);
+}
+.wm-view-toggle:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+}
+.wm-view-toggle-on {
+    border-color: color-mix(in oklab, var(--primary-500) 55%, transparent);
+    background: color-mix(in oklab, var(--primary-500) 12%, #fff);
+    color: var(--primary-700);
+}
+.wm-view-toggle-on:hover {
+    background: color-mix(in oklab, var(--primary-500) 18%, #fff);
+}
+.dark .wm-view-toggle {
+    border-color: var(--gray-700);
+    background: var(--gray-900);
+    color: var(--gray-200);
+}
+.dark .wm-view-toggle:hover {
+    background: var(--gray-800);
+}
+.dark .wm-view-toggle-on {
+    border-color: color-mix(in oklab, var(--primary-400) 50%, transparent);
+    background: color-mix(in oklab, var(--primary-500) 20%, var(--gray-900));
+    color: var(--primary-300);
+}
+.wm-view-toggle-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+.wm-view-toggle-off-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.wm-view-toggle-off-mark::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1.5px solid var(--gray-400);
+    border-radius: 9999px;
+}
+.dark .wm-view-toggle-off-mark::before {
+    border-color: var(--gray-500);
+}
+
+/*
+ * Ansicht eines Datensatzes mit Seitenspalte (Auftrag und Angebot im Admin, Simon 18.11.2026, Entwurf B): links der Inhalt
+ * (.wm-detail-main, z. B. Positionen), rechts die Angaben (.wm-detail-aside, läuft mit .wm-sticky-aside beim Scrollen mit). Unter
+ * 80rem untereinander, die Angaben dann zuerst. Seitenspalte ein Drittel wie in den Editoren (v0.2.79, Simon 1.12.2026: „die
+ * Seitenleiste ist schmäler als beim Bearbeiten“, vorher fest 22rem).
+ */
+.wm-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    font-size: 0.875rem;
+}
+.wm-detail-main,
+.wm-detail-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+.wm-detail-aside {
+    order: -1;
+}
+@media (min-width: 80rem) {
+    .wm-detail {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    .wm-detail-aside {
+        order: 0;
+    }
+}
+/* Untereinander läuft die Spalte nicht mit (sie steht dann oben und würde den Inhalt beim Scrollen verdecken). */
+@media (max-width: 79.99rem) {
+    .wm-detail-aside.wm-sticky-aside {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+/* Angaben als Liste: Beschriftung klein über dem Wert, Trennlinie dazwischen (statt Beschriftung links und Wert ganz rechts). */
+.wm-facts {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+.wm-fact {
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--gray-100);
+    min-width: 0;
+}
+.wm-fact:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+.wm-fact:last-child {
+    padding-bottom: 0;
+}
+.wm-fact > dt {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    margin-bottom: 0.125rem;
+}
+.wm-fact > dd {
+    margin: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.wm-fact > dd.is-muted {
+    color: var(--gray-500);
+    font-weight: 400;
+}
+.wm-facts.is-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 1rem 1.5rem;
+}
+.wm-facts.is-grid > .wm-fact {
+    padding: 0;
+    border-top: 0;
+}
+.wm-facts + .wm-facts {
+    margin-top: 1rem;
+}
+.dark .wm-fact {
+    border-top-color: rgb(255 255 255 / 0.06);
+}
+.dark .wm-fact > dt,
+.dark .wm-fact > dd.is-muted {
+    color: var(--gray-400);
+}
+
+/*
+ * Positionen als Tabelle (Pos., Bezeichnung, Menge, Einzelpreis, Betrag): Gruppen fett mit Fläche, Summe je Gruppe grau, Beträge
+ * rechtsbündig; am Handy fallen die Spalten mit .is-wide weg. Darunter die Summen rechts (.wm-lines-sums mit .wm-totals-row).
+ */
+.wm-lines {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+.wm-lines th {
+    text-align: start;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    padding: 0 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--gray-200);
+}
+.wm-lines td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+}
+.wm-lines :is(th, td):first-child {
+    padding-inline-start: 0;
+}
+.wm-lines :is(th, td):last-child {
+    padding-inline-end: 0;
+}
+.wm-lines .is-num {
+    text-align: end;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    width: 9rem;
+}
+.wm-lines .is-qty {
+    white-space: nowrap;
+    width: 8rem;
+}
+.wm-lines .is-pos {
+    width: 3rem;
+    color: var(--gray-500);
+    font-variant-numeric: tabular-nums;
+}
+.wm-lines tr.is-group td {
+    font-weight: 600;
+    background: var(--gray-50);
+}
+.wm-lines tr.is-sub td {
+    color: var(--gray-500);
+    font-size: 0.8125rem;
+}
+.wm-lines tr.is-note td {
+    color: var(--gray-500);
+    font-size: 0.8125rem;
+}
+.wm-lines .wm-lines-note {
+    display: block;
+    color: var(--gray-500);
+    font-size: 0.8125rem;
+    font-weight: 400;
+}
+.wm-lines-sums {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+.wm-lines-sums > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: min(20rem, 100%);
+}
+.dark .wm-lines th {
+    color: var(--gray-400);
+    border-bottom-color: rgb(255 255 255 / 0.1);
+}
+.dark .wm-lines td {
+    border-bottom-color: rgb(255 255 255 / 0.06);
+}
+.dark .wm-lines tr.is-group td {
+    background: rgb(255 255 255 / 0.03);
+}
+.dark .wm-lines :is(.is-pos, tr.is-sub td, tr.is-note td, .wm-lines-note) {
+    color: var(--gray-400);
+}
+@media (max-width: 640px) {
+    .wm-lines .is-wide {
+        display: none;
+    }
+}
+
+/*
+ * .wm-lines als Auswertung (v0.2.61, Simon 20.11.2026: „die Seiten sehen nicht schön aus“): breite Tabellen scrollen waagerecht in
+ * .wm-lines-scroll, .is-fluid lässt Betragsspalten so breit wie ihr Inhalt (viele Spalten), die Summenzeile steht im tfoot, Knöpfe je
+ * Zeile rechts in .is-actions, Minusbeträge rot (.is-negative), Balken mit Mindestbreite.
+ */
+.wm-lines-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+.wm-lines.is-fluid .is-num {
+    width: auto;
+}
+.wm-lines.is-fluid :is(th, td):first-child {
+    min-width: 11rem;
+}
+.wm-lines tfoot :is(th, td) {
+    padding: 0.625rem 0.75rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: inherit;
+    border-top: 1px solid var(--gray-300);
+    border-bottom: 0;
+    vertical-align: top;
+}
+.wm-lines .is-negative {
+    color: var(--danger-600);
+}
+.wm-lines .is-actions {
+    width: 1%;
+    text-align: end;
+    white-space: nowrap;
+}
+.wm-lines td.is-actions {
+    padding-block: 0.25rem;
+}
+.wm-lines .is-actions > * + * {
+    margin-inline-start: 0.5rem;
+}
+.wm-lines tr:has(> td.is-actions) > td {
+    vertical-align: middle;
+}
+.wm-lines .wm-budget-bar {
+    min-width: 5rem;
+    margin-top: 0.375rem;
+}
+.dark .wm-lines tfoot :is(th, td) {
+    border-top-color: rgb(255 255 255 / 0.15);
+}
+.dark .wm-lines .is-negative {
+    color: var(--danger-400);
+}
+
+/*
+ * Seiten aus mehreren Blöcken (Auswertungen): .wm-stack setzt Kacheln, Tabellen und Erklärungen mit festem Abstand untereinander,
+ * .wm-stack-block hält Überschrift, Inhalt und Erklärung eines Blocks zusammen. Erklärungen klein und grau (.wm-note), nie als
+ * Fließtext in voller Schrift über die ganze Breite.
+ */
+.wm-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
+}
+.wm-stack-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+}
+.wm-stack-heading {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    color: var(--gray-950);
+}
+.wm-stack-heading.is-sub {
+    font-size: 0.875rem;
+    color: var(--gray-700);
+}
+.wm-note {
+    margin: 0;
+    max-width: 72rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--gray-500);
+}
+.dark .wm-stack-heading {
+    color: #fff;
+}
+.dark .wm-stack-heading.is-sub {
+    color: var(--gray-300);
+}
+.dark .wm-note {
+    color: var(--gray-400);
+}
+
+/*
+ * Balken unten in der Mitte, wenn der Server gerade aktualisiert wird oder ein Fehler keine Filament-Meldung zeigen kann
+ * (wm-ui.js, Simon 25.11.2026: statt der Wartungsseite über der offenen Seite). Dunkel in beiden Designs wie ein Toast,
+ * am Handy über die ganze Breite.
+ */
+.wm-server-banner {
+    position: fixed;
+    z-index: 100;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--gray-900);
+    color: #fff;
+    box-shadow:
+        0 10px 25px -5px rgb(0 0 0 / 0.25),
+        0 0 0 1px rgb(255 255 255 / 0.08);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+.dark .wm-server-banner {
+    background: var(--gray-800);
+}
+.wm-server-banner p {
+    margin: 0;
+    padding-right: 0.25rem;
+}
+.wm-server-banner-spinner {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgb(255 255 255 / 0.25);
+    border-top-color: var(--primary-400);
+    border-radius: 999px;
+    animation: wm-server-spin 0.8s linear infinite;
+}
+.wm-server-banner-action {
+    flex: none;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--primary-600);
+    color: #fff;
+    font-weight: 600;
+}
+.wm-server-banner-action:hover {
+    background: var(--primary-500);
+}
+.wm-server-banner-close {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    color: var(--gray-400);
+    font-size: 1.25rem;
+    line-height: 1;
+}
+.wm-server-banner-close:hover {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+}
+@keyframes wm-server-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wm-server-banner-spinner {
+        animation-duration: 2.4s;
+    }
+}
+@media (max-width: 40rem) {
+    .wm-server-banner {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        width: auto;
+        transform: none;
+    }
+}
+
+/*
+ * Notizen des Teams mit „@“-Erwähnung (Simon, 25.11.2026; Kundenbereich: Kasten „Notizen“ am Projekt): Feld oben, darunter
+ * die Notizen mit Person und Zeit, Erwähnungen hervorgehoben (.wm-mention, auch anderswo im Text nutzbar). Das Menü beim
+ * Tippen von „@“ nimmt die Stile der Auswahlfelder (.wm-select-panel).
+ */
+.wm-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.wm-notes-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.wm-notes-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+.wm-notes-empty {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+.wm-notes-list {
+    display: flex;
+    flex-direction: column;
+}
+.wm-note {
+    padding: 0.625rem 0;
+    border-top: 1px solid rgb(3 7 18 / 0.06);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+.dark .wm-note {
+    border-top-color: rgb(255 255 255 / 0.08);
+}
+.wm-note-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+.wm-note-head b {
+    font-weight: 600;
+    color: var(--gray-700);
+}
+.dark .wm-note-head b {
+    color: var(--gray-200);
+}
+.wm-note-body {
+    margin-top: 0.125rem;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    color: var(--gray-700);
+}
+.dark .wm-note-body {
+    color: var(--gray-200);
+}
+.wm-notes-older > summary {
+    cursor: pointer;
+    padding-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--gray-500);
+}
+.wm-notes-older > summary:hover {
+    color: var(--gray-700);
+}
+.dark .wm-notes-older > summary:hover {
+    color: var(--gray-200);
+}
+.wm-mention {
+    font-weight: 500;
+    color: var(--primary-600);
+}
+.dark .wm-mention {
+    color: var(--primary-400);
+}
