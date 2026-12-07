@@ -689,3 +689,28 @@
 .dark .wm-spam-scale-mark span {
     color: var(--gray-400);
 }
+
+/*
+ * Datei-Upload (FilePond): Bildvorschau hell wie die übrigen Kästen statt im schwarzen Rahmen. Der dunkle Verlauf oben,
+ * der den weißen Dateinamen lesbar machte, fällt weg; Name und Größe stehen dafür auf einem hellen Schild.
+ */
+.fi-fo-file-upload .filepond--image-preview {
+    background: var(--gray-50);
+}
+.fi-fo-file-upload .filepond--image-preview-overlay-idle {
+    display: none;
+}
+.fi-fo-file-upload .filepond--file-info {
+    flex: 0 1 auto;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-md);
+    background: color-mix(in oklab, white 90%, transparent);
+    color: var(--gray-950);
+}
+.dark .fi-fo-file-upload .filepond--image-preview {
+    background: var(--gray-900);
+}
+.dark .fi-fo-file-upload .filepond--file-info {
+    background: color-mix(in oklab, var(--gray-900) 90%, transparent);
+    color: white;
+}
