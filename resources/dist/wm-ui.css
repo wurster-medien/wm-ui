@@ -954,24 +954,29 @@ thead.wm-sticky-box-head {
     text-transform: uppercase;
 }
 
+/* Filament färbt die Zellen des Gruppenkopfs selbst grau, darum der Ton auf den Zellen. */
 .fi-ta-row:has(.wm-todo-group-count[data-group="overdue"]) {
     --wm-group-color: var(--danger-700);
-    background-color: var(--danger-100);
+    --wm-group-bg: var(--danger-100);
 }
 
 .fi-ta-row:has(.wm-todo-group-count[data-group="today"]) {
     --wm-group-color: var(--warning-800);
-    background-color: var(--warning-100);
+    --wm-group-bg: var(--warning-100);
 }
 
 .fi-ta-row:has(.wm-todo-group-count[data-group="overdue"]):where(.dark, .dark *) {
     --wm-group-color: var(--danger-400);
-    background-color: color-mix(in srgb, var(--danger-500) 15%, transparent);
+    --wm-group-bg: color-mix(in srgb, var(--danger-500) 15%, transparent);
 }
 
 .fi-ta-row:has(.wm-todo-group-count[data-group="today"]):where(.dark, .dark *) {
     --wm-group-color: var(--warning-400);
-    background-color: color-mix(in srgb, var(--warning-500) 15%, transparent);
+    --wm-group-bg: color-mix(in srgb, var(--warning-500) 15%, transparent);
+}
+
+.fi-ta-row:has(.wm-todo-group-count:is([data-group="overdue"], [data-group="today"])) > td {
+    background-color: var(--wm-group-bg);
 }
 
 /* Zahl neben der Überschrift statt darunter. */
