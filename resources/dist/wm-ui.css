@@ -817,96 +817,92 @@ thead.wm-sticky-box-head {
 }
 
 /*
- * Liste der To-Dos: Art vorn als farbiges Abzeichen, Zeilen nach Dringlichkeit getönt, Datum groß in „Fällig“, Kopf der Gruppe
- * im Ton der Gruppe mit der Zahl als Abzeichen. Art und Ton setzt die Anwendung (data-kind, data-tone, wm-todo-tone-*).
+ * Liste der To-Dos: Art vorn als ruhiges Abzeichen, Dringlichkeit als Strich links, Datum groß in „Fällig“, Kopf der Gruppe im Ton
+ * der Gruppe mit der Zahl als Abzeichen. Art und Ton setzt die Anwendung (data-kind, data-tone, wm-todo-tone-*).
+ * Die Arten unterscheidet nur ein Punkt in Farben, die nicht mit Rot, Gelb und Grün der Dringlichkeit und des Knopfs „Erledigt“
+ * konkurrieren; Zeilen sind nicht ganz gefärbt.
  */
 .wm-todo-kind {
-    --wm-kind-bg: var(--gray-100);
-    --wm-kind-fg: var(--gray-700);
-    display: inline-block;
-    padding: 0.25rem 0.625rem;
+    --wm-kind-dot: var(--gray-400);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5rem;
+    border: 1px solid var(--gray-200);
     border-radius: 0.375rem;
-    background: var(--wm-kind-bg);
-    color: var(--wm-kind-fg);
+    background: white;
+    color: var(--gray-700);
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 500;
     white-space: nowrap;
 }
 
+.wm-todo-kind::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--wm-kind-dot);
+}
+
 .wm-todo-kind:where(.dark, .dark *) {
-    background: color-mix(in srgb, var(--wm-kind-fg) 30%, transparent);
-    color: color-mix(in srgb, var(--wm-kind-bg) 85%, white);
+    border-color: var(--gray-700);
+    background: transparent;
+    color: var(--gray-200);
 }
 
 .wm-todo-kind[data-kind="anfrage"] {
-    --wm-kind-bg: #dbeafe;
-    --wm-kind-fg: #1e40af;
+    --wm-kind-dot: #3b82f6;
 }
 
 .wm-todo-kind[data-kind="rueckruf"] {
-    --wm-kind-bg: #e0f2fe;
-    --wm-kind-fg: #075985;
+    --wm-kind-dot: #0ea5e9;
 }
 
 .wm-todo-kind[data-kind="nachfassen"] {
-    --wm-kind-bg: #ffedd5;
-    --wm-kind-fg: #9a3412;
+    --wm-kind-dot: #8b5cf6;
 }
 
 .wm-todo-kind[data-kind="umsetzen"] {
-    --wm-kind-bg: #ccfbf1;
-    --wm-kind-fg: #115e59;
+    --wm-kind-dot: #6366f1;
 }
 
 .wm-todo-kind[data-kind="update"] {
-    --wm-kind-bg: #dcfce7;
-    --wm-kind-fg: #166534;
+    --wm-kind-dot: #06b6d4;
 }
 
 .wm-todo-kind[data-kind="domain"] {
-    --wm-kind-bg: #efe7dc;
-    --wm-kind-fg: #6b4423;
+    --wm-kind-dot: #78716c;
 }
 
 .wm-todo-kind[data-kind="rechnung"] {
-    --wm-kind-bg: #ede9fe;
-    --wm-kind-fg: #5b21b6;
+    --wm-kind-dot: #a855f7;
 }
 
 .wm-todo-kind[data-kind="mahnung"] {
-    --wm-kind-bg: #e0e7ff;
-    --wm-kind-fg: #3730a3;
+    --wm-kind-dot: #d946ef;
 }
 
 .wm-todo-kind[data-kind="projekt"] {
-    --wm-kind-bg: #fce7f3;
-    --wm-kind-fg: #9d174d;
+    --wm-kind-dot: #ec4899;
 }
 
 .wm-todo-kind[data-kind="angebot"] {
-    --wm-kind-bg: #fef9c3;
-    --wm-kind-fg: #854d0e;
+    --wm-kind-dot: #1e3a8a;
 }
 
 .wm-todo-kind[data-kind="mail"] {
-    --wm-kind-bg: #f1f5f9;
-    --wm-kind-fg: #334155;
+    --wm-kind-dot: #64748b;
 }
 
-.fi-ta-row.wm-todo-tone-late {
-    background-color: var(--danger-50);
+/* Dringlichkeit als Strich am Anfang der Zeile, auch an der Zeile der Anfrage über einem Bündel (ein einfaches tr). */
+tr.wm-todo-tone-late > td:first-child {
+    box-shadow: inset 3px 0 0 var(--danger-500);
 }
 
-.fi-ta-row.wm-todo-tone-today {
-    background-color: var(--warning-50);
-}
-
-.fi-ta-row.wm-todo-tone-late:where(.dark, .dark *) {
-    background-color: color-mix(in srgb, var(--danger-500) 8%, transparent);
-}
-
-.fi-ta-row.wm-todo-tone-today:where(.dark, .dark *) {
-    background-color: color-mix(in srgb, var(--warning-500) 8%, transparent);
+tr.wm-todo-tone-today > td:first-child {
+    box-shadow: inset 3px 0 0 var(--warning-400);
 }
 
 .wm-todo-due {
@@ -957,22 +953,22 @@ thead.wm-sticky-box-head {
 /* Filament färbt die Zellen des Gruppenkopfs selbst grau, darum der Ton auf den Zellen. */
 .fi-ta-row:has(.wm-todo-group-count[data-group="overdue"]) {
     --wm-group-color: var(--danger-700);
-    --wm-group-bg: var(--danger-100);
+    --wm-group-bg: var(--danger-50);
 }
 
 .fi-ta-row:has(.wm-todo-group-count[data-group="today"]) {
     --wm-group-color: var(--warning-800);
-    --wm-group-bg: var(--warning-100);
+    --wm-group-bg: var(--warning-50);
 }
 
 .fi-ta-row:has(.wm-todo-group-count[data-group="overdue"]):where(.dark, .dark *) {
     --wm-group-color: var(--danger-400);
-    --wm-group-bg: color-mix(in srgb, var(--danger-500) 15%, transparent);
+    --wm-group-bg: color-mix(in srgb, var(--danger-500) 10%, transparent);
 }
 
 .fi-ta-row:has(.wm-todo-group-count[data-group="today"]):where(.dark, .dark *) {
     --wm-group-color: var(--warning-400);
-    --wm-group-bg: color-mix(in srgb, var(--warning-500) 15%, transparent);
+    --wm-group-bg: color-mix(in srgb, var(--warning-500) 10%, transparent);
 }
 
 .fi-ta-row:has(.wm-todo-group-count:is([data-group="overdue"], [data-group="today"])) > td {
