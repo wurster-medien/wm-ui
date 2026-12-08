@@ -573,3 +573,189 @@ thead.wm-sticky-box-head {
 .dark .fi-ta-table > thead:is(.wm-sticky-page, .wm-sticky-box-head) > tr.fi-ta-table-head-groups-row {
     background-color: var(--gray-900);
 }
+
+/*
+ * Liste der To-Dos: Art vorn als farbiges Abzeichen, Zeilen nach Dringlichkeit getönt, Datum groß in „Fällig“, Kopf der Gruppe
+ * im Ton der Gruppe mit der Zahl als Abzeichen. Art und Ton setzt die Anwendung (data-kind, data-tone, wm-todo-tone-*).
+ */
+.wm-todo-kind {
+    --wm-kind-bg: var(--gray-100);
+    --wm-kind-fg: var(--gray-700);
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    background: var(--wm-kind-bg);
+    color: var(--wm-kind-fg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.wm-todo-kind:where(.dark, .dark *) {
+    background: color-mix(in srgb, var(--wm-kind-fg) 30%, transparent);
+    color: color-mix(in srgb, var(--wm-kind-bg) 85%, white);
+}
+
+.wm-todo-kind[data-kind="anfrage"] {
+    --wm-kind-bg: #dbeafe;
+    --wm-kind-fg: #1e40af;
+}
+
+.wm-todo-kind[data-kind="rueckruf"] {
+    --wm-kind-bg: #e0f2fe;
+    --wm-kind-fg: #075985;
+}
+
+.wm-todo-kind[data-kind="nachfassen"] {
+    --wm-kind-bg: #ffedd5;
+    --wm-kind-fg: #9a3412;
+}
+
+.wm-todo-kind[data-kind="umsetzen"] {
+    --wm-kind-bg: #ccfbf1;
+    --wm-kind-fg: #115e59;
+}
+
+.wm-todo-kind[data-kind="update"] {
+    --wm-kind-bg: #dcfce7;
+    --wm-kind-fg: #166534;
+}
+
+.wm-todo-kind[data-kind="domain"] {
+    --wm-kind-bg: #efe7dc;
+    --wm-kind-fg: #6b4423;
+}
+
+.wm-todo-kind[data-kind="rechnung"] {
+    --wm-kind-bg: #ede9fe;
+    --wm-kind-fg: #5b21b6;
+}
+
+.wm-todo-kind[data-kind="mahnung"] {
+    --wm-kind-bg: #e0e7ff;
+    --wm-kind-fg: #3730a3;
+}
+
+.wm-todo-kind[data-kind="projekt"] {
+    --wm-kind-bg: #fce7f3;
+    --wm-kind-fg: #9d174d;
+}
+
+.wm-todo-kind[data-kind="angebot"] {
+    --wm-kind-bg: #fef9c3;
+    --wm-kind-fg: #854d0e;
+}
+
+.wm-todo-kind[data-kind="mail"] {
+    --wm-kind-bg: #f1f5f9;
+    --wm-kind-fg: #334155;
+}
+
+.fi-ta-row.wm-todo-tone-late {
+    background-color: var(--danger-50);
+}
+
+.fi-ta-row.wm-todo-tone-today {
+    background-color: var(--warning-50);
+}
+
+.fi-ta-row.wm-todo-tone-late:where(.dark, .dark *) {
+    background-color: color-mix(in srgb, var(--danger-500) 8%, transparent);
+}
+
+.fi-ta-row.wm-todo-tone-today:where(.dark, .dark *) {
+    background-color: color-mix(in srgb, var(--warning-500) 8%, transparent);
+}
+
+.wm-todo-due {
+    --wm-due-color: var(--gray-950);
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.15;
+    color: var(--wm-due-color);
+    white-space: nowrap;
+}
+
+.wm-todo-due:where(.dark, .dark *) {
+    --wm-due-color: var(--gray-100);
+}
+
+.wm-todo-due[data-tone="late"] {
+    --wm-due-color: var(--danger-700);
+}
+
+.wm-todo-due[data-tone="today"] {
+    --wm-due-color: var(--warning-800);
+}
+
+.wm-todo-due[data-tone="late"]:where(.dark, .dark *) {
+    --wm-due-color: var(--danger-400);
+}
+
+.wm-todo-due[data-tone="today"]:where(.dark, .dark *) {
+    --wm-due-color: var(--warning-400);
+}
+
+.wm-todo-due:is([data-tone="later"], [data-tone="none"], [data-tone="done"]) {
+    --wm-due-color: var(--gray-500);
+}
+
+.wm-todo-due-date {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.wm-todo-due-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.fi-ta-row:has(.wm-todo-group-count[data-group="overdue"]) {
+    --wm-group-color: var(--danger-700);
+    background-color: var(--danger-100);
+}
+
+.fi-ta-row:has(.wm-todo-group-count[data-group="today"]) {
+    --wm-group-color: var(--warning-800);
+    background-color: var(--warning-100);
+}
+
+.fi-ta-row:has(.wm-todo-group-count[data-group="overdue"]):where(.dark, .dark *) {
+    --wm-group-color: var(--danger-400);
+    background-color: color-mix(in srgb, var(--danger-500) 15%, transparent);
+}
+
+.fi-ta-row:has(.wm-todo-group-count[data-group="today"]):where(.dark, .dark *) {
+    --wm-group-color: var(--warning-400);
+    background-color: color-mix(in srgb, var(--warning-500) 15%, transparent);
+}
+
+/* Zahl neben der Überschrift statt darunter. */
+.fi-ta-group-header:has(.wm-todo-group-count) > div:has(> .fi-ta-group-heading) {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.fi-ta-group-header:has(.wm-todo-group-count) .fi-ta-group-heading {
+    font-weight: 700;
+    color: var(--wm-group-color, inherit);
+}
+
+.wm-todo-group-count {
+    display: inline-block;
+    padding: 0 0.5rem;
+    border: 1px solid var(--gray-200);
+    border-radius: 999px;
+    background: white;
+    color: var(--wm-group-color, var(--gray-600));
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.wm-todo-group-count:where(.dark, .dark *) {
+    border-color: var(--gray-700);
+    background: var(--gray-900);
+}
