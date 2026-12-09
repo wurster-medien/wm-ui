@@ -191,6 +191,38 @@
     }
 }
 
+/*
+ * Glocke oben rechts als runder Knopf mit Fläche, in Höhe und Art der grauen Knöpfe daneben (Suchen, Problem melden),
+ * damit sie neben ihnen und dem runden Avatar nicht als nacktes Icon steht.
+ */
+.fi-topbar-database-notifications-btn.fi-icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    outline: 1px solid rgb(3 7 18 / 0.1);
+    outline-offset: -1px;
+}
+
+.fi-topbar-database-notifications-btn.fi-icon-btn:hover {
+    background-color: var(--gray-50);
+}
+
+.fi-topbar-database-notifications-btn.fi-icon-btn:focus-visible {
+    outline: 2px solid var(--primary-600);
+    outline-offset: 2px;
+}
+
+.fi-topbar-database-notifications-btn.fi-icon-btn:where(.dark, .dark *) {
+    background-color: rgb(255 255 255 / 0.05);
+    outline-color: rgb(255 255 255 / 0.2);
+}
+
+.fi-topbar-database-notifications-btn.fi-icon-btn:where(.dark, .dark *):hover {
+    background-color: rgb(255 255 255 / 0.1);
+}
+
 /* Alle Seiten: Abstand zwischen Überschrift und Inhalt kleiner (Filament 2rem → 1.25rem). */
 .fi-page-header-main-ctn {
     row-gap: 1.25rem;
