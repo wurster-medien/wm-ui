@@ -222,7 +222,8 @@
 /*
  * Kopf der Seite ab Desktop in zwei Spalten, damit die Knöpfe nicht je nach Länge des Titels mal rechts und mal darunter stehen:
  * links Brotkrumen und Titel, der umbricht, rechts die Knöpfe, rechtsbündig und bei Bedarf in mehreren Reihen.
- * Der Titel behält mindestens 40 % der Breite, die Knöpfe nehmen sonst so viel, wie sie brauchen.
+ * Der Titel ist so breit wie sein Text, höchstens die halbe Breite, und bricht immer an derselben Stelle um, egal wie viele
+ * Knöpfe die Seite hat; die Knöpfe teilen sich den Rest.
  */
 @media (width >= 64rem) {
     .fi-header:has(> .fi-header-actions-ctn) {
@@ -230,12 +231,12 @@
         column-gap: 2rem;
     }
     .fi-header:has(> .fi-header-actions-ctn) > div:first-child:not(.fi-header-actions-ctn) {
-        flex: 1 1 0%;
-        min-width: 40%;
+        flex: 0 1 auto;
+        max-width: 50%;
         width: auto;
     }
     .fi-header > .fi-header-actions-ctn {
-        flex: 0 1 auto;
+        flex: 1 1 0%;
         min-width: 0;
     }
     .fi-header > .fi-header-actions-ctn > .fi-ac {
