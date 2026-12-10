@@ -220,6 +220,30 @@
 }
 
 /*
+ * Kopf der Seite ab Desktop in zwei Spalten, damit die Knöpfe nicht je nach Länge des Titels mal rechts und mal darunter stehen:
+ * links Brotkrumen und Titel, der umbricht, rechts die Knöpfe, rechtsbündig und bei Bedarf in mehreren Reihen.
+ * Der Titel behält mindestens 40 % der Breite, die Knöpfe nehmen sonst so viel, wie sie brauchen.
+ */
+@media (width >= 64rem) {
+    .fi-header:has(> .fi-header-actions-ctn) {
+        flex-wrap: nowrap;
+        column-gap: 2rem;
+    }
+    .fi-header:has(> .fi-header-actions-ctn) > div:first-child:not(.fi-header-actions-ctn) {
+        flex: 1 1 0%;
+        min-width: 40%;
+        width: auto;
+    }
+    .fi-header > .fi-header-actions-ctn {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+    .fi-header > .fi-header-actions-ctn > .fi-ac {
+        justify-content: flex-end;
+    }
+}
+
+/*
  * Mitlaufende Formular-Knöpfe, rechts unten: Filament schaltet die Leiste per
  * Skript zwischen fest am Bildschirmrand und ihrem Platz um, beim Ankommen am Ende sprang sie. Hier reines CSS-Sticky: die Knöpfe
  * kleben rechts unten und laufen am Ende des Formulars ohne Sprung an ihren Platz; der Kasten sieht in beiden Lagen gleich aus.
