@@ -1431,7 +1431,7 @@ tr.wm-todo-tone-today > td:first-child {
  * Repeater in "Details" (zum Beispiel der Kalkulator) nicht getroffen wird. Die Summe steht rechts, mit tabellarischen Ziffern.
  */
 :root {
-    --wm-line-start: 6rem;
+    --wm-line-start: 4rem;
     --wm-line-end: 4rem;
     --wm-line-pad: 0.75rem;
     --wm-line-gap: 0.5rem;
