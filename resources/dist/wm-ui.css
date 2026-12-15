@@ -1484,6 +1484,49 @@ tr.wm-todo-tone-today > td:first-child {
     font-weight: 600;
     padding-top: 0.5rem;
 }
+/*
+ * Summe einer Position zum Eintragen: leer steht die gerechnete Summe als Platzhalter, deshalb in voller Farbe und fett
+ * statt grau; eine eingetragene rechnet den Einzelpreis.
+ */
+.wm-line-total {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+.wm-line-total::placeholder {
+    color: var(--gray-950);
+    opacity: 1;
+}
+.dark .wm-line-total::placeholder {
+    color: var(--gray-50);
+}
+/*
+ * Knopf „Details“ einer Zeile: eine Zeile über die ganze Breite der Spalte, zu langer Text endet mit „…“ (der Tooltip
+ * zeigt ihn ganz). Das Symbol vorn zeigt eine hinterlegte Beschreibung.
+ */
+.wm-line-details .fi-ac {
+    width: 100%;
+}
+.wm-line-details .fi-btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+}
+.wm-line-details-text {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.wm-line-details-mark {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    color: var(--primary-600);
+}
+.dark .wm-line-details-mark {
+    color: var(--primary-400);
+}
 /* Zeile „Seitenumbruch“: gestrichelte Linie über die Breite mit der Beschriftung in der Mitte, auf Höhe der Pfeile. */
 .wm-line-page-break {
     display: flex;
