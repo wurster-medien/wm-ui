@@ -757,3 +757,15 @@
     background: color-mix(in oklab, var(--gray-900) 90%, transparent);
     color: white;
 }
+
+/* Ziehgriff (Ui::dragHandleIcon): füllt das Icon-Feld von Filament, der Zeiger zeigt, dass man greifen kann. */
+.fi-icon > .wm-drag-handle {
+    width: 100%;
+    height: 100%;
+}
+[x-sortable-handle] {
+    cursor: grab;
+}
+[x-sortable-handle]:active {
+    cursor: grabbing;
+}

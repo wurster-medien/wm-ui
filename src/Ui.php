@@ -6,15 +6,20 @@ use Filament\Actions\Action;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\View\FormsIconAlias;
 use Filament\Pages\BasePage;
 use Filament\Panel;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
+use Filament\Support\Facades\FilamentIcon;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Table;
+use Filament\Tables\View\TablesIconAlias;
 use Filament\Tables\View\TablesRenderHook;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Support\HtmlString;
 
 /**
  * Das eine Design aller Filament-Plattformen. Gleich für alle: Farben, Knöpfe (ActionStyle), Klick auf die Zeile
@@ -112,5 +117,25 @@ final class Ui
                 ],
                 merge: true,
             ));
+
+        /**
+         * Ziehgriff jeder sortierbaren Liste (Repeater, Bausteine, Schlüssel-Wert, Tabellen) mit sechs Punkten wie heute üblich statt
+         * Pfeilen hoch und runter (Simon, 15.12.2026: „nutzt man zum verschieben nicht inzwischen eher das icon?“). Heroicons hat
+         * keinen solchen Griff, deshalb ein eigenes SVG.
+         */
+        FilamentIcon::register(array_fill_keys([
+            FormsIconAlias::COMPONENTS_REPEATER_ACTIONS_REORDER,
+            FormsIconAlias::COMPONENTS_BUILDER_ACTIONS_REORDER,
+            FormsIconAlias::COMPONENTS_KEY_VALUE_ACTIONS_REORDER,
+            TablesIconAlias::REORDER_HANDLE,
+        ], self::dragHandleIcon()));
+    }
+
+    /** Sechs Punkte in zwei Spalten, in der Farbe des Textes und so groß wie die anderen Icons. */
+    public static function dragHandleIcon(): Htmlable
+    {
+        return new HtmlString('<svg class="wm-drag-handle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">'
+            .'<circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/>'
+            .'<circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>');
     }
 }
