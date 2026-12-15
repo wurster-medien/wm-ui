@@ -1489,6 +1489,7 @@ tr.wm-todo-tone-today > td:first-child {
  * statt grau; eine eingetragene rechnet den Einzelpreis.
  */
 .wm-line-total {
+    padding-inline: 0.5rem;
     text-align: end;
     font-variant-numeric: tabular-nums;
     font-weight: 700;
@@ -1581,18 +1582,18 @@ tr.wm-todo-tone-today > td:first-child {
 }
 /*
  * Ab xl sind die zwölf Spalten des Rasters nicht mehr gleich breit (die Bezeichnung war bei 80rem zu schmal): die
- * drei der Bezeichnung bekommen den Platz, Menge und Einzelpreis brauchen für ihre Zahlen weniger. Kopf und Zeilen teilen die
- * Aufteilung, die Spannen der Felder (3, 2, 2, 3, 2) bleiben im Formular. Darunter bleibt es gleichmäßig, sonst werden die
- * Zahlenfelder zu eng.
+ * drei der Bezeichnung bekommen den Platz, Menge und Einzelpreis brauchen für ihre Zahlen weniger, die Summe ist ein Feld und
+ * braucht Platz für Beträge wie 12.345,67 €. Kopf und Zeilen teilen die Aufteilung, die Spannen der Felder (3, 2, 2, 3, 2)
+ * bleiben im Formular. Darunter bleibt es gleichmäßig, sonst werden die Zahlenfelder zu eng.
  */
 @media (width >= 80rem) {
     .wm-line > .fi-grid.fi-grid.fi-grid,
     .wm-line-head.fi-grid.fi-grid.fi-grid,
     .wm-line-head > .fi-grid.fi-grid.fi-grid {
-        grid-template-columns: repeat(3, minmax(0, 2.15fr)) repeat(2, minmax(0, 0.75fr)) repeat(
-                2,
-                minmax(0, 1.4fr)
-            ) repeat(3, minmax(0, 0.8fr)) repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1.8fr)) repeat(2, minmax(0, 0.75fr)) repeat(2, minmax(0, 1.4fr)) repeat(
+                3,
+                minmax(0, 0.85fr)
+            ) repeat(2, minmax(0, 1.25fr));
     }
 }
 .dark .wm-line-head {
