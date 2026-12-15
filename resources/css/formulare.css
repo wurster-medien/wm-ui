@@ -362,21 +362,24 @@
 }
 
 /*
- * Kompakte Zeilen im Angebots-Editor: Eine Position ist eine Zeile. Ziehgriff und Pfeile links, Felder in der Mitte,
- * Löschen rechts; die Kopfzeile des Repeaters wird zur Randspalte der Zeile. Spaltenköpfe (.wm-line-head) stehen im selben
- * Raster über der Liste, erst ab sm; darunter stehen die Beschriftungen an den Feldern und die Felder stapeln sich. Ab sm sind
- * die Beschriftungen nur optisch verborgen (Screenreader lesen sie). Nur direkte Kinder des Repeaters und der Zeile, damit ein
- * Repeater in "Details" (zum Beispiel der Kalkulator) nicht getroffen wird. Die Summe steht rechts, mit tabellarischen Ziffern.
+ * Kompakte Zeilen im Angebots- und Rechnungs-Editor: Eine Position ist eine Zeile, die Felder reichen bis zum rechten Rand.
+ * Alle Knöpfe der Zeile stehen links in einer Randspalte auf zwei Ebenen: oben Ziehgriff und Pfeile auf Höhe der ersten
+ * Feldzeile, darunter Auswählen und Löschen auf Höhe der zweiten (Details), damit Löschen nicht neben den Pfeilen liegt. Die
+ * Kopfzeile des Repeaters wird zur Randspalte. Spaltenköpfe (.wm-line-head) stehen im selben Raster über der Liste, erst ab
+ * sm; darunter stehen die Beschriftungen an den Feldern und die Felder stapeln sich. Ab sm sind die Beschriftungen nur optisch
+ * verborgen (Screenreader lesen sie). Nur direkte Kinder des Repeaters und der Zeile, damit ein Repeater in "Details" (zum
+ * Beispiel der Kalkulator) nicht getroffen wird. Die Summe steht rechts, mit tabellarischen Ziffern.
  */
 :root {
     --wm-line-start: 4rem;
-    --wm-line-end: 4rem;
+    --wm-line-first: 3rem;
     --wm-line-pad: 0.75rem;
     --wm-line-gap: 0.5rem;
 }
 .wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-item.fi-fo-repeater-item-has-header {
     display: grid;
-    grid-template-columns: var(--wm-line-start) minmax(0, 1fr) var(--wm-line-end);
+    grid-template-columns: var(--wm-line-start) minmax(0, 1fr);
+    grid-template-rows: var(--wm-line-first) auto;
     align-items: start;
     column-gap: var(--wm-line-gap);
     padding: 0.5rem var(--wm-line-pad);
@@ -396,31 +399,34 @@
     gap: 0.125rem;
     padding-top: 0.25rem;
 }
-/* Rechte Randspalte: Auswählen zum Löschen und Löschen nebeneinander, bündig rechts. */
+/* Unter den Pfeilen: Auswählen und Löschen nebeneinander, bündig links. */
 .wm-offer-lines
     > .fi-fo-repeater-items
     > .fi-fo-repeater-item
     > .fi-fo-repeater-item-header
     > .fi-fo-repeater-item-header-end-actions {
-    grid-column: 3;
-    grid-row: 1;
+    grid-column: 1;
+    grid-row: 2;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 0.25rem;
     padding-top: 0.25rem;
 }
 .wm-offer-lines > .fi-fo-repeater-items > .fi-fo-repeater-item-has-header > .fi-fo-repeater-item-content {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 1 / span 2;
     border-top: 0;
     padding: 0;
 }
+/* Über die ganze Zelle und rechtsbündig wie die Summe der Positionen darunter (Text von Filament ist sonst inline-block). */
 .wm-line-sum {
+    display: block;
     text-align: end;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
     padding-top: 0.5rem;
+    padding-inline-end: calc(0.5rem + 1px);
 }
 /*
  * Summe einer Position zum Eintragen: leer steht die gerechnete Summe als Platzhalter, deshalb in voller Farbe und fett
@@ -431,6 +437,13 @@
     text-align: end;
     font-variant-numeric: tabular-nums;
     font-weight: 700;
+    /* Ohne Pfeile des Zahlenfelds, sonst steht die Summe um deren Breite links von der Zwischensumme der Gruppe. */
+    appearance: textfield;
+}
+.wm-line-total::-webkit-inner-spin-button,
+.wm-line-total::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
 }
 .wm-line-total::placeholder {
     color: var(--gray-950);
@@ -496,7 +509,7 @@
 @media (width >= 40rem) {
     .wm-line-head {
         display: block;
-        padding: 0 calc(var(--wm-line-pad) + 1px + var(--wm-line-end) + var(--wm-line-gap)) 0.25rem
+        padding: 0 calc(var(--wm-line-pad) + 1px) 0.25rem
             calc(var(--wm-line-pad) + 1px + var(--wm-line-start) + var(--wm-line-gap));
         font-size: 0.8125rem;
         font-weight: 500;
