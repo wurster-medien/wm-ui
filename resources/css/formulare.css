@@ -1,3 +1,12 @@
+/*
+ * Knöpfe neben der Beschriftung eines Feldes (Hint-Actions wie „Vorschlag“ oder „Ändern“) sind 28 px hoch, die Beschriftung
+ * 20 px: ohne Ausgleich rutscht jedes Feld mit Knopf tiefer als seine Nachbarn in der Zeile. Der Knopf ragt je 4 px über
+ * und unter die Beschriftung, ohne ihre Zeile höher zu machen.
+ */
+.fi-fo-field-label-ctn > .fi-sc:has(.fi-btn) {
+    margin-block: -0.25rem;
+}
+
 /* Datumsauswahl und Zeitraum (WmDatePicker, x-date-range-picker). */
 .fi-fo-date-time-picker .fi-fo-date-time-picker-panel-header {
     gap: 0.25rem;
