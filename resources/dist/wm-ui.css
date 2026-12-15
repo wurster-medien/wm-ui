@@ -127,6 +127,15 @@
 }
 
 /*
+ * Knöpfe neben der Beschriftung eines Feldes („Vorschlag“, „Ändern“, Hint-Actions) sind 28 px hoch, die Beschriftung 20 px:
+ * ohne Ausgleich rutscht jedes Feld mit Knopf 8 px tiefer als seine Nachbarn in der Zeile (Simon, 15.12.2026: „die felder
+ * springen wegen den buttons“). Der Knopf ragt je 4 px über und unter die Zeile der Beschriftung, ohne sie höher zu machen.
+ */
+.fi-fo-field-label-ctn > .fi-sc:has(.fi-btn) {
+    margin-block: -0.25rem;
+}
+
+/*
  * Aktiver Reiter deutlicher, damit man überall sieht, wo man ist: getönt in der
  * Hauptfarbe mit Rahmen wie die Soft-Buttons und fette Schrift statt nur grau hinterlegt, für alle Reiter (fi-tabs).
  */
