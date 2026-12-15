@@ -71,7 +71,8 @@ final class Ui
          * Aktionen je Zeile erscheinen als Buttons statt als Links, Icon-Buttons bleiben.
          */
         Table::configureUsing(fn (Table $table): Table => $table
-            ->modifyUngroupedRecordActionsUsing(fn (Action $action): Action => $action->isLink() ? $action->button() : $action)
+            ->modifyUngroupedRecordActionsUsing(fn (Action $action): Action => ($action->isLink() ? $action->button() : $action)
+                ->extraAttributes(self::staysEnabledWhileLoading(...), merge: true))
             ->deferFilters(false)
             ->filtersLayout(FiltersLayout::Hidden)
             ->hiddenFilterIndicators()
@@ -137,5 +138,19 @@ final class Ui
         return new HtmlString('<svg class="wm-drag-handle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-slot="icon">'
             .'<circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/>'
             .'<circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>');
+    }
+
+    /**
+     * Knöpfe je Zeile, die einen Dialog öffnen, bleiben beim Laden kräftig: Filament hängt an sie
+     * `wire:loading.class="fi-disabled"` ohne `wire:target`, Livewire nimmt dann den Namen `mountAction` als Ziel, und jeder
+     * Dialog-Knopf der Tabelle wurde blass, sobald irgendein Dialog öffnete. Ein eigenes `wire:target` lässt Filament nicht
+     * zu (sein leerer Wert gewinnt beim Zusammenführen), Klassen hängt es an: `fi-force-enabled` hebt das Blasse auf. Der
+     * geklickte Knopf zeigt weiter seinen Kreisel, wirklich gesperrte Knöpfe bleiben blass.
+     *
+     * @return array<string, string>
+     */
+    public static function staysEnabledWhileLoading(Action $action): array
+    {
+        return ! $action->isDisabled() && str_starts_with((string) $action->getLivewireClickHandler(), 'mountAction(') ? ['class' => 'fi-force-enabled'] : [];
     }
 }
