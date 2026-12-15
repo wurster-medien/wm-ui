@@ -3248,8 +3248,14 @@ svg.wm-totals-bar {
     flex-direction: column;
 }
 /* Eine Notiz im Verlauf; .wm-note allein ist die graue Erklärung unter einem Block (oben). */
+/*
+ * Volle Breite wie das Feld darüber, damit Zeit und Knopf rechts mit „Speichern“ abschließen. Der Innenabstand links und
+ * rechts gibt der grauen Fläche beim Überfahren (klickbarer Eintrag, data-wm-row) Luft um den Text.
+ */
 .wm-notes-list > .wm-note {
-    padding: 0.625rem 0;
+    max-width: none;
+    margin-inline: -0.5rem;
+    padding: 0.625rem 0.5rem;
     border-top: 1px solid rgb(3 7 18 / 0.06);
     font-size: 0.875rem;
     line-height: 1.25rem;
@@ -3268,6 +3274,15 @@ svg.wm-totals-bar {
 .wm-note-head b {
     font-weight: 600;
     color: var(--gray-700);
+}
+/* Zeit und Person rechts im Kopf, dahinter ein Knopf (Bearbeiten) in derselben Zeile, ohne sie höher zu machen. */
+.wm-note-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+.wm-note-meta .fi-icon-btn {
+    margin-block: -0.375rem;
 }
 .dark .wm-note-head b {
     color: var(--gray-200);
