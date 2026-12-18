@@ -963,7 +963,7 @@ tr.wm-todo-tone-today > td:first-child {
 /* Zeilen der Gruppe „Später“ treten zurück, beim Überfahren oder mit Fokus darin wieder voll. Gemeint ist die Gruppe,
    nicht der eigene Termin: ein Bündel unter „Heute“ bleibt ganz sichtbar, auch wenn eines seiner To-Dos später fällig ist. */
 tr.wm-todo-in-later {
-    opacity: 0.55;
+    opacity: 0.4;
     transition: opacity 150ms ease;
 }
 
