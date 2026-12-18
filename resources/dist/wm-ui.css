@@ -6526,6 +6526,12 @@ button.wm-calendar-line:hover {
     gap: 0 0.5rem;
     align-items: baseline;
 }
+/* Lange Namen (Landschaftserhaltungsverband …) brechen um, statt über Dauer und Tage zu laufen. */
+.wm-plan-name > strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
 .wm-plan-name > span {
     color: var(--wm-day-muted);
     font-size: 0.75rem;
@@ -6640,7 +6646,7 @@ button.wm-calendar-line:hover {
 }
 .wm-plan-lanes {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
     gap: 1rem;
     align-items: start;
 }
@@ -6757,7 +6763,7 @@ button.wm-calendar-line:hover {
 }
 /* Auf „Alle“ brauchen die Spalten der Personen die Breite, die Kästen rechts stehen darunter nebeneinander. */
 .wm-plan-layout[data-team] .wm-plan-side {
-    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
     align-items: start;
 }
 @container wm-day (width >= 64rem) {
