@@ -668,6 +668,103 @@ window.WmDatePicker ??= (() => {
 })()
 
 /*
+ * Auf- und zugeklappte Gruppen bleiben (Simon, 18.12.2026: „merken, ob gruppe offen/geschlossen ist“): Filament hält sie nur
+ * im Browser (groupVisibility in filamentTable) und vergisst sie beim Neuladen. Nach jedem Klick auf einen Gruppenkopf steht
+ * die Liste im localStorage, beim Laden kommt sie zurück. Je Seite (UUIDs zählen nicht, alle Firmen teilen sich eine Seite),
+ * Livewire-Komponente und Grundstellung: groupVisibility nennt die Ausnahmen von der Grundstellung, und eine Seite, die
+ * Gruppen gezielt aufklappt (Posten einer Firma), hat eine andere Grundstellung und damit einen eigenen Stand.
+ */
+;(() => {
+    if (window.wmGroupMemory) {
+        return
+    }
+
+    window.wmGroupMemory = true
+
+    const STORAGE_KEY = 'wm-table-groups'
+    const MAX_ENTRIES = 200
+    const TOGGLE = '[x-on\\:click*="toggleCollapseGroup"]'
+    const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi
+    // Nie Titel einer Gruppe: ist er zugeklappt, sind Gruppen ohne Ausnahme zugeklappt.
+    const PROBE = '\u0000wm-probe'
+
+    const read = () => {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}
+        } catch {
+            return {}
+        }
+    }
+
+    const write = (entries) => {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entries))
+        } catch {
+            // Voller oder gesperrter Speicher: dann vergisst die Seite die Gruppen wie bisher.
+        }
+    }
+
+    const dataOf = (table) => (table._x_dataStack && window.Alpine ? window.Alpine.$data(table) : null)
+
+    const keyOf = (table, data) => {
+        const component = table.closest('[wire\\:id]')
+        const tables = component ? [...component.querySelectorAll('.fi-ta')] : []
+
+        return [
+            location.pathname.replace(UUID, '*'),
+            component?.getAttribute('wire:name') || '',
+            Math.max(0, tables.indexOf(table)),
+            data.isGroupCollapsed(PROBE) ? 'zu' : 'auf',
+        ].join('|')
+    }
+
+    const restore = () => {
+        const entries = read()
+
+        document.querySelectorAll('.fi-ta').forEach((table) => {
+            const data = dataOf(table)
+
+            if (! data || table.wmGroupsRestored || typeof data.isGroupCollapsed !== 'function') {
+                return
+            }
+
+            table.wmGroupsRestored = true
+            const stored = entries[keyOf(table, data)]
+
+            if (Array.isArray(stored)) {
+                data.groupVisibility = [...stored]
+            }
+        })
+    }
+
+    document.addEventListener('click', (event) => {
+        const toggle = event.target instanceof Element ? event.target.closest(TOGGLE) : null
+        const table = toggle?.closest('.fi-ta')
+        const data = table ? dataOf(table) : null
+
+        if (! data || typeof data.isGroupCollapsed !== 'function') {
+            return
+        }
+
+        const entries = read()
+        const key = keyOf(table, data)
+
+        delete entries[key]
+        entries[key] = [...data.groupVisibility]
+
+        const keys = Object.keys(entries)
+
+        keys.slice(0, Math.max(0, keys.length - MAX_ENTRIES)).forEach((old) => delete entries[old])
+        write(entries)
+    })
+
+    // Nach dem Start von Alpine, nach jedem Seitenwechsel und wenn Livewire eine Tabelle neu einsetzt.
+    document.addEventListener('alpine:initialized', () => queueMicrotask(restore))
+    document.addEventListener('livewire:navigated', () => queueMicrotask(restore))
+    document.addEventListener('livewire:init', () => window.Livewire.hook('morphed', () => queueMicrotask(restore)))
+})()
+
+/*
  * Abfragen im Hintergrund (wire:poll): Am Handy scheitert leicht eine, wenn es aufwacht oder die App wechselt, die nächste
  * klappt wieder. Dafür keine Meldung „Fehler beim Laden der Seite“ (Simon, 3.11.2026), die gilt nur, wenn jemand etwas
  * getan hat. Eine abgelaufene Sitzung lädt die Seite neu, statt die Fehlerseite über die Liste zu legen; der Status ist dabei
