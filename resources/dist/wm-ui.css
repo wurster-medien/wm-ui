@@ -6357,10 +6357,10 @@ button.wm-calendar-line:hover {
 }
 
 /*
- * Tagesplan auf „Mein Tag“ (.wm-plan, zusammen mit .wm-day am Widget): links der Plan als Liste nach Uhrzeit, rechts eine
- * breite Spalte mit „Heute“, „Wir warten auf sie“ und „Zu erledigen“. Die Höhe eines Blocks folgt seiner Dauer über data-size
- * (xs bis xl), weil Ansichten keine style-Attribute tragen; Mittag und Termine sind eigene Zeilen (data-type). Kürzel der
- * Firmen in acht festen Farben (data-tone 1 bis 8, je Name immer dieselbe). Auf „Alle“ je Person eine Spalte (.wm-plan-lane,
+ * Tagesplan auf „Mein Tag“ (.wm-plan, zusammen mit .wm-day am Widget): links der Plan als Liste nach Uhrzeit und darunter
+ * „Zu erledigen“, rechts eine breite Spalte (zwei Fünftel) mit „Heute“ und „Wir warten auf sie“. Die Höhe eines Blocks folgt
+ * seiner Dauer über data-size (xs bis xl), weil Ansichten keine style-Attribute tragen; Mittag und Termine sind eigene Zeilen
+ * (data-type, Termine anderer als „other“ grau). Kürzel der Firmen in acht festen Farben (data-tone 1 bis 8, je Name immer dieselbe). Auf „Alle“ je Person eine Spalte (.wm-plan-lane,
  * data-compact an der Liste).
  */
 .wm-plan-layout {
@@ -6761,6 +6761,12 @@ button.wm-calendar-line:hover {
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
 }
+/* „Zu erledigen“ unter dem Plan: in der breiten linken Spalte mehrere Einträge nebeneinander. */
+.wm-plan-notices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    column-gap: 1.5rem;
+}
 /* Auf „Alle“ brauchen die Spalten der Personen die Breite, die Kästen rechts stehen darunter nebeneinander. */
 .wm-plan-layout[data-team] .wm-plan-side {
     grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
@@ -6768,7 +6774,8 @@ button.wm-calendar-line:hover {
 }
 @container wm-day (width >= 64rem) {
     .wm-plan-layout:not([data-team]) {
-        grid-template-columns: minmax(0, 1fr) 26rem;
+        /* Rechte Spalte deutlich breit: zwei Fünftel, mindestens 26rem. */
+        grid-template-columns: minmax(0, 3fr) minmax(26rem, 2fr);
     }
 }
 @container wm-day (width < 40rem) {
