@@ -6355,3 +6355,432 @@ button.wm-calendar-line:hover {
 .wm-team-cal-free .wm-team-cal-mark {
     opacity: 0.35;
 }
+
+/*
+ * Tagesplan auf „Mein Tag“ (.wm-plan, zusammen mit .wm-day am Widget): links der Plan als Liste nach Uhrzeit, rechts eine
+ * breite Spalte mit „Heute“, „Wir warten auf sie“ und „Zu erledigen“. Die Höhe eines Blocks folgt seiner Dauer über data-size
+ * (xs bis xl), weil Ansichten keine style-Attribute tragen; Mittag und Termine sind eigene Zeilen (data-type). Kürzel der
+ * Firmen in acht festen Farben (data-tone 1 bis 8, je Name immer dieselbe). Auf „Alle“ je Person eine Spalte (.wm-plan-lane,
+ * data-compact an der Liste).
+ */
+.wm-plan-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+.wm-plan-left,
+.wm-plan-side {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+.wm-plan-list {
+    display: grid;
+    gap: 0.375rem;
+    padding: 0.75rem;
+    background: var(--wm-day-card);
+    border: 1px solid var(--wm-day-line);
+    border-radius: 0.75rem;
+}
+.wm-plan-lane .wm-plan-list {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+.wm-plan-now {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.125rem;
+    color: var(--danger-600);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.wm-plan-now::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--danger-500);
+}
+.wm-plan-row {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 0.625rem;
+    min-height: 3.25rem;
+}
+.wm-plan-row[data-size="xs"] {
+    min-height: 2.75rem;
+}
+.wm-plan-row[data-size="m"] {
+    min-height: 4.5rem;
+}
+.wm-plan-row[data-size="l"] {
+    min-height: 6.5rem;
+}
+.wm-plan-row[data-size="xl"] {
+    min-height: 8.5rem;
+}
+.wm-plan-time {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+.wm-plan-time small {
+    color: var(--wm-day-muted);
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+.wm-plan-block {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--wm-day-line);
+    border-left: 3px solid var(--primary-500);
+    border-radius: 0.625rem;
+    background: var(--wm-day-card);
+}
+.wm-plan-block:hover {
+    border-color: var(--gray-400);
+    border-left-color: var(--primary-500);
+}
+.wm-plan-row[data-first] .wm-plan-block {
+    border-left-color: var(--warning-500);
+}
+.wm-plan-row[data-late] .wm-plan-block {
+    border-left-color: var(--danger-500);
+}
+.wm-plan-slot {
+    display: flex;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    border: 1px dashed var(--wm-day-line);
+    border-radius: 0.625rem;
+    color: var(--wm-day-muted);
+}
+.wm-plan-row[data-type="appt"] .wm-plan-slot {
+    border-style: solid;
+    border-color: var(--info-200);
+    background: var(--info-50);
+    color: var(--info-700);
+    font-weight: 600;
+}
+.dark .wm-plan-row[data-type="appt"] .wm-plan-slot {
+    border-color: color-mix(in srgb, var(--info-400) 35%, transparent);
+    background: color-mix(in srgb, var(--info-400) 12%, transparent);
+    color: var(--info-300);
+}
+.wm-plan-ini {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: var(--gray-500);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+.wm-plan-ini[data-tone="1"] {
+    background: #0f766e;
+}
+.wm-plan-ini[data-tone="2"] {
+    background: #b45309;
+}
+.wm-plan-ini[data-tone="3"] {
+    background: #7c3aed;
+}
+.wm-plan-ini[data-tone="4"] {
+    background: #2563eb;
+}
+.wm-plan-ini[data-tone="5"] {
+    background: #15803d;
+}
+.wm-plan-ini[data-tone="6"] {
+    background: #be123c;
+}
+.wm-plan-ini[data-tone="7"] {
+    background: #475569;
+}
+.wm-plan-ini[data-tone="8"] {
+    background: #0e7490;
+}
+.wm-plan-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+.wm-plan-name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    align-items: baseline;
+}
+.wm-plan-name > span {
+    color: var(--wm-day-muted);
+    font-size: 0.75rem;
+}
+.wm-plan-what {
+    overflow-wrap: break-word;
+}
+.wm-plan-sub {
+    color: var(--wm-day-muted);
+    font-size: 0.78rem;
+    overflow-wrap: break-word;
+}
+.wm-plan-more {
+    font-size: 0.78rem;
+    color: var(--primary-700) !important;
+}
+.wm-plan-more::before {
+    content: "+ ";
+}
+.dark .wm-plan-more {
+    color: var(--primary-400) !important;
+}
+.wm-plan-end {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.375rem;
+    max-width: 50%;
+}
+.wm-plan-dur {
+    color: var(--wm-day-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.wm-plan-actions {
+    display: flex;
+    gap: 0.375rem;
+}
+.wm-plan-list[data-compact] {
+    gap: 0.25rem;
+}
+.wm-plan-list[data-compact] .wm-plan-row {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.5rem;
+    min-height: 0;
+}
+.wm-plan-list[data-compact] .wm-plan-time {
+    padding-top: 0.375rem;
+    font-size: 0.78rem;
+}
+.wm-plan-list[data-compact] .wm-plan-time small {
+    display: none;
+}
+.wm-plan-list[data-compact] .wm-plan-block {
+    gap: 0.5rem;
+    padding: 0.375rem 0.5rem;
+}
+.wm-plan-list[data-compact] .wm-plan-ini {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.62rem;
+}
+.wm-plan-list[data-compact] .wm-plan-end {
+    flex-direction: column;
+    align-items: flex-end;
+    flex: none;
+    max-width: none;
+}
+.wm-plan-list[data-compact] .wm-plan-what {
+    color: var(--wm-day-muted);
+    font-size: 0.78rem;
+}
+.wm-plan-list[data-compact] .wm-plan-slot {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.78rem;
+}
+.wm-plan-empty {
+    margin: 0;
+    padding: 0.5rem 0;
+    color: var(--wm-day-muted);
+}
+.wm-plan-over {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border: 1px dashed var(--wm-day-line);
+    border-radius: 0.75rem;
+}
+.wm-plan-over h4 {
+    margin: 0.25rem 0 0.125rem;
+    font-weight: 700;
+}
+.wm-plan-over h4 span,
+.wm-plan-head > span:not(.wm-plan-ini) {
+    color: var(--wm-day-muted);
+    font-weight: 500;
+}
+.wm-plan-overrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+    border-top: 1px solid var(--wm-day-soft);
+}
+.wm-plan-overrow > :last-child {
+    flex: none;
+    color: var(--wm-day-muted);
+    font-size: 0.78rem;
+}
+.wm-plan-lanes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+.wm-plan-lane,
+.wm-plan-box {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem;
+}
+.wm-plan-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+.wm-plan-head > a:last-child {
+    margin-left: auto;
+    color: var(--primary-700) !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.dark .wm-plan-head > a:last-child {
+    color: var(--primary-400) !important;
+}
+.wm-plan-lane .wm-plan-head > span:not(.wm-plan-ini) {
+    margin-left: auto;
+    font-size: 0.78rem;
+}
+.wm-plan-kv {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+}
+.wm-plan-kv span {
+    color: var(--wm-day-muted);
+}
+.wm-plan-kv strong {
+    font-variant-numeric: tabular-nums;
+}
+.wm-plan-meter {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+}
+.wm-plan-meter rect {
+    fill: var(--gray-200);
+}
+.wm-plan-meter rect[data-tone="done"] {
+    fill: var(--primary-600);
+}
+.wm-plan-meter rect[data-tone="plan"] {
+    fill: var(--primary-300);
+}
+.wm-plan-meter rect[data-tone="danger"] {
+    fill: var(--danger-500);
+}
+.dark .wm-plan-meter rect:not([data-tone]) {
+    fill: var(--gray-700);
+}
+.wm-plan-note {
+    margin: 0;
+    color: var(--wm-day-muted);
+    font-size: 0.8rem;
+}
+.wm-plan-them,
+.wm-plan-notice {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+    padding: 0.375rem 0;
+    border-top: 1px solid var(--wm-day-soft);
+}
+.wm-plan-them:hover .wm-plan-name strong,
+.wm-plan-notice[href]:hover strong {
+    text-decoration: underline;
+}
+.wm-plan-them .wm-plan-name {
+    justify-content: space-between;
+}
+.wm-plan-them[data-planned] .wm-plan-ini {
+    background: var(--gray-400);
+}
+.wm-plan-wait {
+    display: block;
+    width: 100%;
+    height: 0.25rem;
+    margin-top: 0.25rem;
+}
+.wm-plan-wait rect {
+    fill: var(--wm-day-soft);
+}
+.wm-plan-wait rect[data-fill] {
+    fill: var(--warning-500);
+}
+.wm-plan-them[data-planned] .wm-plan-wait rect[data-fill] {
+    fill: var(--gray-400);
+}
+.wm-plan-dot {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: var(--wm-tone, var(--gray-400));
+}
+.wm-plan-notice .wm-plan-sub {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+}
+/* Auf „Alle“ brauchen die Spalten der Personen die Breite, die Kästen rechts stehen darunter nebeneinander. */
+.wm-plan-layout[data-team] .wm-plan-side {
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    align-items: start;
+}
+@container wm-day (width >= 64rem) {
+    .wm-plan-layout:not([data-team]) {
+        grid-template-columns: minmax(0, 1fr) 26rem;
+    }
+}
+@container wm-day (width < 40rem) {
+    .wm-plan-block {
+        flex-wrap: wrap;
+    }
+    .wm-plan-end {
+        justify-content: flex-start;
+        max-width: none;
+        width: 100%;
+        padding-left: 2.75rem;
+    }
+    .wm-plan-row {
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+        gap: 0.375rem;
+        min-height: 0;
+    }
+    .wm-plan-list {
+        padding: 0.5rem;
+    }
+}
