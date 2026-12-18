@@ -6457,6 +6457,10 @@ button.wm-calendar-line:hover {
 .wm-plan-row[data-late] .wm-plan-block {
     border-left-color: var(--danger-500);
 }
+/* Die Sache, an der die Zeit gerade läuft. */
+.wm-plan-row[data-running] .wm-plan-block {
+    border-left-color: var(--success-500);
+}
 .wm-plan-slot {
     display: flex;
     align-items: center;
